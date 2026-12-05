@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>삿포로 겨울 여행</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #eef3f9; --surface: #fcfcfb; --surface2: #eef1f5; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --line: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6; --accent-soft: #dfeaf9; --ref: #b9bec7;
+    --good: #0ca30c; --warn: #fab219; --critical: #d03b3b; --warn-bg: #fff4d6; --good-bg: #e3f6e3;
+    --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100; --c5: #e87ba4; --c6: #008300; --c7: #6250d6;
+    --night: #17355e; --day: #cfe6fb; --dusk: #f3a66b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0d0d0d; --surface: #1a1a19; --surface2: #242423; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
+      --line: #2c2c2a; --axis: #383835; --accent: #3987e5; --accent-soft: #17273d; --ref: #55585e;
+      --warn-bg: #2e2710; --good-bg: #12290f;
+      --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500; --c5: #d55181; --c6: #008300; --c7: #9085e9;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+  a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #0c1c38 0%, #17355e 55%, #2b5a94 100%); }
+  .hero .inner { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-top: 38px; padding-bottom: 150px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; font-size: 40px; letter-spacing: -.03em; line-height: 1.15; }
+  .hero .sub { margin: 6px 0 0; opacity: .85; font-size: 15px; }
+  .route { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; background: #ffffff1c; border: 1px solid #ffffff33; border-radius: 30px; padding: 6px 16px; }
+  .route b { font-size: 15px; }
+  .route .ln { width: 70px; border-top: 2px dashed #ffffff99; position: relative; }
+  .route .ln::after { content: "✈"; position: absolute; left: 50%; top: -13px; transform: translateX(-50%); font-size: 15px; }
+  .dday { text-align: right; }
+  .dday .n { font-size: 68px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .dday .c { opacity: .85; font-size: 14px; margin-top: 4px; }
+  .scene { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 170px; z-index: 1; display: block; }
+  .flake { position: absolute; top: -10px; background: #fff; border-radius: 50%; opacity: .8; animation: fall linear infinite; z-index: 1; }
+  @keyframes fall { to { transform: translate(30px, 420px); } }
+  @media (prefers-reduced-motion: reduce) { .flake { animation: none; } }
+  .controls { position: relative; z-index: 3; margin-top: -36px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; box-shadow: 0 6px 22px #0b1c3822; }
+  .panel label { display: flex; flex-direction: column; font-size: 12px; color: var(--ink2); gap: 3px; }
+  .panel input, .panel select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); }
+  .panel .hint { font-size: 12.5px; color: var(--muted); margin-left: auto; align-self: center; }
+
+  nav { position: sticky; top: 0; z-index: 6; background: var(--page); border-bottom: 1px solid var(--line); margin-top: 14px; }
+  nav .wrap { display: flex; gap: 2px; overflow-x: auto; }
+  nav a { padding: 10px 12px; color: var(--ink2); white-space: nowrap; font-size: 14px; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  section { margin-top: 40px; scroll-margin-top: 54px; }
+  .eyebrow { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+  h2 { font-size: 24px; margin: 0 0 4px; letter-spacing: -.02em; }
+  .lead { color: var(--ink2); margin: 0 0 16px; font-size: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 14px; }
+  .gd { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 14px; }
+  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .g4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .small { font-size: 12.5px; color: var(--muted); }
+
+  /* stat tiles */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 20px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+  .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; font-size: 22px; flex: none; }
+  .tile .k { font-size: 12px; color: var(--ink2); }
+  .tile .v { font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+  .tile .s { font-size: 12px; color: var(--muted); }
+  .meter { height: 6px; border-radius: 3px; background: var(--accent-soft); margin-top: 5px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+
+  /* event calendar */
+  .gantt { --lab: 168px; }
+  .gtracks { position: relative; margin-left: var(--lab); }
+  .grow { position: relative; height: 38px; border-top: 1px solid var(--line); }
+  .grow .lab { position: absolute; left: calc(-1 * var(--lab)); width: calc(var(--lab) - 10px); top: 8px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gbar { position: absolute; top: 10px; height: 18px; background: var(--accent); border-radius: 4px; min-width: 4px; }
+  .gbar.cut { border-radius: 4px 0 0 4px; } .gbar.cutl { border-radius: 0 4px 4px 0; } .gbar.cut.cutl { border-radius: 0; }
+  .gbar.warn { background: var(--warn); }
+  .gdate { position: absolute; top: 9px; font-size: 12px; color: var(--ink2); white-space: nowrap; padding-left: 6px; }
+  .gaxis { position: relative; height: 22px; border-top: 1px solid var(--axis); }
+  .gaxis span { position: absolute; top: 3px; font-size: 11.5px; color: var(--muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  .gtick { position: absolute; top: 0; bottom: 22px; width: 1px; background: var(--line); }
+  .trip { position: absolute; top: -22px; bottom: 22px; background: color-mix(in srgb, var(--c2) 16%, transparent); border-left: 2px solid var(--c2); border-right: 2px solid var(--c2); z-index: 2; pointer-events: none; }
+  .trip span { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--c2); color: #fff; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+  .see { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface2); }
+  .pill.yes { background: var(--good-bg); border-color: transparent; } .pill.no { color: var(--muted); } .pill.caution { background: var(--warn-bg); border-color: transparent; }
+
+  /* flights */
+  .cols { display: flex; align-items: flex-end; gap: 6px; height: 190px; padding-top: 22px; border-bottom: 1px solid var(--axis); }
+  .col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: pointer; position: relative; min-width: 0; }
+  .col i { display: block; width: 100%; max-width: 46px; background: var(--ref); border-radius: 4px 4px 0 0; }
+  .col.sel i { background: var(--accent); } .col:hover i { filter: brightness(1.15); }
+  .col b { font-size: 11.5px; font-weight: 600; white-space: nowrap; margin-bottom: 3px; font-variant-numeric: tabular-nums; }
+  .col.none i { background: none; border: 1px dashed var(--axis); border-bottom: none; }
+  .colx { display: flex; gap: 6px; } .colx span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.3; padding-top: 4px; min-width: 0; }
+  .colx span.sel { color: var(--ink); font-weight: 700; }
+  .fl { position: relative; display: flex; flex-direction: column; }
+  .fl.best { border: 2px solid var(--accent); }
+  .fl .tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 10px; background: var(--surface2); margin-bottom: 8px; }
+  .fl.best .tag { background: var(--accent); color: #fff; }
+  .fl h3 { margin: 0 0 10px; font-size: 17px; }
+  .leg2 { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; padding: 8px 0; border-top: 1px dashed var(--line); }
+  .leg2 .hd { grid-column: 1 / -1; font-size: 12px; color: var(--ink2); }
+  .leg2 .tm { font-size: 21px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .leg2 .ap { font-size: 11.5px; color: var(--muted); }
+  .leg2 .mid { border-top: 2px dashed var(--axis); position: relative; height: 0; } .leg2 .mid::after { content: "✈"; position: absolute; left: 50%; top: -12px; transform: translateX(-50%); font-size: 14px; color: var(--ink2); background: var(--surface); padding: 0 4px; }
+  .fl .price { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); } .fl .price b { font-size: 26px; letter-spacing: -.02em; } .fl .price span { color: var(--ink2); font-size: 13px; }
+  .fl p { font-size: 13.5px; color: var(--ink2); margin: 8px 0 12px; flex: 1; }
+  .btn { font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--accent); background: none; color: var(--accent); cursor: pointer; }
+  .btn:hover, .fl.best .btn { background: var(--accent); color: #fff; }
+
+  /* weather */
+  .temps { position: relative; margin: 6px 0 0 64px; }
+  .trow { position: relative; height: 40px; }
+  .trow .lab { position: absolute; left: -64px; top: 9px; font-size: 13.5px; }
+  .tbar { position: absolute; top: 11px; height: 16px; border-radius: 4px; background: var(--accent); }
+  .tbar.ref { background: var(--ref); }
+  .tdot { position: absolute; top: 9px; width: 4px; height: 20px; background: var(--surface); border-radius: 2px; }
+  .tval { position: absolute; top: 9px; font-size: 12.5px; white-space: nowrap; padding-left: 8px; font-variant-numeric: tabular-nums; }
+  .zero { position: absolute; top: 0; bottom: 20px; width: 1px; background: var(--axis); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .fact { text-align: center; padding: 10px 4px; }
+  .fact .e { font-size: 30px; line-height: 1.2; } .fact .n { white-space: nowrap; font-size: 26px; font-weight: 700; letter-spacing: -.02em; } .fact .t { font-size: 12.5px; color: var(--ink2); }
+
+  /* map */
+  .map svg { width: 100%; max-width: 920px; height: auto; display: block; margin: 0 auto; }
+  .map .land { fill: var(--surface2); } .map .ln { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; }
+  .map .ln.dim { stroke: var(--axis); stroke-dasharray: 2 7; } .map .air { stroke: var(--c2); stroke-width: 2.5; stroke-dasharray: 7 7; fill: none; }
+  .map .node { fill: var(--surface); stroke: var(--accent); stroke-width: 3; } .map .node.dim { stroke: var(--axis); } .map .node.hub { fill: var(--accent); }
+  .map text { fill: var(--ink); font-size: 14px; font-weight: 700; } .map text.t { fill: var(--ink2); font-size: 12px; font-weight: 400; } .map text.dimt { fill: var(--muted); font-weight: 400; }
+  .map .badge { fill: var(--c2); } .map text.b { fill: #fff; font-size: 11px; font-weight: 700; }
+
+  /* days */
+  .day .date { color: var(--accent); font-weight: 700; font-size: 13px; }
+  .day h3 { margin: 0 0 10px; font-size: 18px; letter-spacing: -.01em; }
+  .ruler { position: relative; height: 40px; border-radius: 10px; margin-bottom: 20px;
+    background: linear-gradient(90deg, var(--night) 0%, var(--night) 3%, var(--dusk) 6%, var(--day) 11%, var(--day) 57%, var(--dusk) 62%, var(--night) 67%, var(--night) 100%); }
+  .ruler .pin { position: absolute; top: 5px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 16px; box-shadow: 0 1px 4px #0005; }
+  .ruler .hr { position: absolute; top: 43px; font-size: 10.5px; color: var(--muted); transform: translateX(-50%); }
+  .stops { list-style: none; margin: 0; padding: 0; }
+  .stops li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); }
+  .stops .e { font-size: 20px; text-align: center; line-height: 1.5; }
+  .stops .t { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stops .h { font-weight: 600; } .stops .d { font-size: 13.5px; color: var(--ink2); }
+  .swap { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+  .swap .card { padding: 14px 16px; } .swap .e { font-size: 26px; } .swap b { display: block; } .swap span { font-size: 13px; color: var(--ink2); }
+
+  /* booking */
+  .steps { display: flex; overflow-x: auto; padding: 6px 0 14px; }
+  .step { flex: 1; min-width: 118px; text-align: center; position: relative; }
+  .step::before { content: ""; position: absolute; top: 22px; left: -50%; right: 50%; height: 3px; background: var(--line); }
+  .step:first-child::before { display: none; }
+  .step.done::before { background: var(--accent); }
+  .step .dot { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; font-size: 21px; background: var(--surface); border: 3px solid var(--line); }
+  .step.done .dot { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .step.late .dot { border-color: var(--warn); }
+  .step .n { font-weight: 700; font-size: 13.5px; margin-top: 6px; } .step .w { font-size: 12px; color: var(--ink2); }
+  .step.off { opacity: .4; }
+  .book h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .book .when { font-size: 12.5px; color: var(--ink2); margin: 2px 0 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a { font-size: 13px; padding: 4px 11px; border-radius: 20px; background: var(--accent-soft); color: var(--ink); }
+  .links a:hover { background: var(--accent); color: #fff; text-decoration: none; }
+  .done-l { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; cursor: pointer; }
+  input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); flex: none; }
+
+  /* budget */
+  .big { font-size: 44px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  .seg { display: flex; gap: 2px; height: 26px; margin: 16px 0 12px; }
+  .seg i { display: block; height: 100%; min-width: 3px; }
+  .seg i:first-child { border-radius: 4px 0 0 4px; } .seg i:last-child { border-radius: 0 4px 4px 0; }
+  .seg i:hover { filter: brightness(1.12); }
+  .leg { display: grid; grid-template-columns: 14px 1fr auto auto; gap: 4px 10px; align-items: center; font-size: 14px; }
+  .leg i { width: 12px; height: 12px; border-radius: 3px; }
+  .leg .a { font-variant-numeric: tabular-nums; text-align: right; } .leg .p { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; width: 42px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-weight: 600; color: var(--ink2); font-size: 12px; padding: 5px; border-bottom: 1px solid var(--axis); }
+  td { padding: 5px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td input { width: 86px; font: inherit; text-align: right; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface2); color: var(--ink); }
+  td .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12.5px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; z-index: 9; }
+
+  /* packing */
+  .pack h3 { font-size: 15px; margin: 0 0 4px; display: flex; justify-content: space-between; } .pack h3 span { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .chipb { font: inherit; font-size: 13.5px; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); cursor: pointer; }
+  .chipb.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chipb.on::before { content: "✓ "; }
+
+  /* places & tips */
+  .place { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; }
+  .place .e { font-size: 30px; line-height: 1.1; } .place b { display: block; } .place span { font-size: 13px; color: var(--ink2); }
+  .gtitle { font-size: 15px; font-weight: 700; margin: 18px 0 8px; }
+  .sos { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14px; }
+  footer { margin: 44px 0 70px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  footer a { color: var(--ink2); }
+  @media (max-width: 620px) { .hero h1 { font-size: 30px; } .dday .n { font-size: 48px; } .gantt { --lab: 112px; } .big { font-size: 34px; } .facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="wrap inner">
+    <div>
+      <h1>삿포로 겨울 여행</h1>
+      <p class="sub">둘이서 가는 1월의 홋카이도</p>
+      <div class="route"><b>인천</b><span class="ln"></span><b>삿포로</b><span>직항 약 3시간</span></div>
+    </div>
+    <div class="dday"><div class="n" id="dday"></div><div class="c" id="ddaycap"></div></div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1040" cy="26" r="20" fill="#fff6c9" opacity=".9"/>
+    <path d="M0 112 Q150 52 320 97 T640 87 T960 102 T1200 72 V170 H0Z" fill="#234b7a"/>
+    <g fill="#12294a">
+      <rect x="150" y="96" width="34" height="60"/><rect x="190" y="80" width="26" height="76"/><rect x="222" y="104" width="40" height="52"/>
+      <rect x="292" y="92" width="30" height="64"/><path d="M286 92 L307 70 L328 92Z"/><rect x="302" y="56" width="10" height="18"/><path d="M299 56 L307 46 L315 56Z"/>
+      <rect x="560" y="88" width="44" height="68"/><rect x="610" y="100" width="30" height="56"/><rect x="646" y="76" width="36" height="80"/>
+      <path d="M812 156 L820 44 L828 44 L836 156Z"/><rect x="813" y="78" width="22" height="12"/><rect x="822.5" y="22" width="3" height="24"/>
+      <rect x="880" y="98" width="38" height="58"/><rect x="924" y="84" width="28" height="72"/>
+    </g>
+    <g fill="#ffd978">
+      <rect x="158" y="106" width="5" height="6"/><rect x="170" y="118" width="5" height="6"/><rect x="197" y="92" width="5" height="6"/><rect x="232" y="114" width="5" height="6"/><rect x="246" y="126" width="5" height="6"/>
+      <rect x="304" y="100" width="6" height="7"/><rect x="570" y="98" width="5" height="6"/><rect x="586" y="112" width="5" height="6"/><rect x="656" y="88" width="5" height="6"/><rect x="668" y="104" width="5" height="6"/>
+      <rect x="820" y="81" width="8" height="5"/><rect x="890" y="108" width="5" height="6"/><rect x="932" y="96" width="5" height="6"/>
+    </g>
+    <g fill="#1b3d68">
+      <path d="M60 150 L78 100 L96 150Z M66 122 L78 84 L90 122Z"/><path d="M420 150 L436 106 L452 150Z M425 124 L436 92 L447 124Z"/>
+      <path d="M470 152 L490 96 L510 152Z M477 120 L490 80 L503 120Z"/><path d="M720 150 L736 104 L752 150Z M725 122 L736 90 L747 122Z"/>
+      <path d="M1010 150 L1030 96 L1050 150Z M1017 120 L1030 80 L1043 120Z"/><path d="M1090 152 L1106 108 L1122 152Z M1095 126 L1106 94 L1117 126Z"/>
+    </g>
+    <path d="M0 142 Q200 112 420 137 T820 132 T1200 142 V170 H0Z" style="fill:var(--page)"/>
+  </svg>
+</header>
+
+<div class="wrap controls">
+  <div class="panel">
+    <label>출발일 <input type="date" id="start"></label>
+    <label>기간 <select id="nights"><option value="3">3박 4일</option><option value="4">4박 5일 (온천 료칸 1박)</option></select></label>
+    <label>인원 <input type="number" id="people" min="1" max="6" style="width:70px"></label>
+    <label>환율 (100엔 = ? 원) <input type="number" id="rate" min="500" max="1500" style="width:110px"></label>
+    <span class="hint">바꾸면 아래 그림과 숫자가 함께 바뀝니다</span>
+  </div>
+</div>
+<nav><div class="wrap">
+  <a href="#when">언제 갈까</a><a href="#air">항공권</a><a href="#map">이동 약도</a><a href="#plan">일정</a><a href="#book">예약</a><a href="#budget">예산</a><a href="#pack">준비물</a><a href="#food">맛집·스폿</a><a href="#tips">겨울 팁</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="tiles" id="tiles"></div>
+
+  <section id="when">
+    <div class="eyebrow">WHEN</div>
+    <h2>언제 갈까</h2>
+    <p class="lead">주황색 띠가 우리 여행 기간입니다. 출발일을 바꾸면 띠가 움직여 어떤 행사와 겹치는지 보입니다.</p>
+    <div class="card">
+      <div class="gantt"><div class="gtracks" id="gantt"></div></div>
+      <div class="see" id="see"></div>
+    </div>
+    <div class="g2" style="margin-top:14px">
+      <div class="card">
+        <div class="gtitle" style="margin-top:0">1월 기온 (평년, ℃)</div>
+        <div class="temps" id="temps"></div>
+        <p class="small" style="margin:6px 0 0">막대는 아침 최저~낮 최고, 흰 눈금은 하루 평균입니다. 서울보다 조금 더 춥고, 한파 때는 -10℃ 아래로 내려갑니다.</p>
+      </div>
+      <div class="card">
+        <div class="gtitle" style="margin-top:0">겨울 삿포로는 이렇습니다</div>
+        <div class="facts">
+          <div class="fact"><div class="e">❄️</div><div class="n">137cm</div><div class="t">1월 한 달 동안 내리는 눈</div></div>
+          <div class="fact"><div class="e">🌇</div><div class="n">16:30</div><div class="t">해 지는 시각. 17시면 깜깜</div></div>
+          <div class="fact"><div class="e">☀️</div><div class="n">9시간 반</div><div class="t">낮 길이 (해 뜸 7시)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="air">
+    <div class="eyebrow">FLIGHT</div>
+    <h2>항공권 추천</h2>
+    <p class="lead">2026년 12월 4일 17시 45분에 조회한 실제 가격입니다. 인천–신치토세 직항, 1인 왕복, 위탁 수하물 15kg 포함 요금 기준.</p>
+    <div class="card">
+      <div class="gtitle" style="margin-top:0">출발일별 3박 왕복 최저가 (1인) <span class="small" style="font-weight:400">· 막대를 누르면 그 날짜로 바뀝니다</span></div>
+      <div class="cols" id="fare"></div><div class="colx" id="farex"></div>
+      <p class="small" style="margin:10px 0 0" id="farenote"></p>
+    </div>
+    <div class="g3" id="flights" style="margin-top:14px"></div>
+    <div class="card" style="margin-top:14px"><div class="see" style="margin-top:0">
+      <span class="pill caution">⚠ 가격은 계속 바뀝니다. 예약 직전에 다시 확인하세요</span>
+      <span class="pill">가는 편과 오는 편의 항공사가 달라 편도 두 장을 따로 삽니다</span>
+      <span class="pill">같은 항공사로 맞추려면 오는 편을 트리니티 18:20으로 (1인 약 5만 원 더)</span>
+      <span class="pill">트리니티항공 = 옛 티웨이항공</span>
+    </div></div>
+  </section>
+
+  <section id="map">
+    <div class="eyebrow">ROUTE</div>
+    <h2>이동 약도</h2>
+    <p class="lead">삿포로에 묵으면서 하루씩 다녀오는 구조입니다. 실제 지도가 아닌 약도이고, 주황 숫자는 가는 날입니다.</p>
+    <div class="card map" id="mapbox"></div>
+  </section>
+
+  <section id="plan">
+    <div class="eyebrow">ITINERARY</div>
+    <h2>일정</h2>
+    <p class="lead">띠는 하루의 밝기입니다(하늘색 = 낮, 남색 = 밤). 바깥 구경은 낮에, 야경과 식사는 저녁에 몰았습니다. 파란 글씨를 누르면 지도가 열립니다.</p>
+    <div class="gd" id="days"></div>
+    <div class="gtitle">하루를 바꿔 넣고 싶다면</div>
+    <div class="swap">
+      <div class="card"><div class="e">♨️</div><b>조잔케이 온천 당일치기</b><span>삿포로역에서 버스 60분. 당일 입욕 + 저녁 유키토로. 3박 일정에서 비에이 투어 대신.</span></div>
+      <div class="card"><div class="e">⛷️</div><b>스키 · 눈놀이</b><span>삿포로 테이네(시내에서 40분), 삿포로 국제 스키장. 장비와 옷을 빌릴 수 있습니다.</span></div>
+      <div class="card"><div class="e">🌋</div><b>노보리베츠 온천</b><span>JR 특급 75분. 지옥계곡 산책. 에어리어 패스(4일 ¥10,000)와 비교해 보세요.</span></div>
+      <div class="card"><div class="e">🐧</div><b>아사히야마 동물원</b><span>아사히카와(특급 85분). 겨울에만 하는 펭귄 산책. 비에이 투어에 포함된 상품도 있습니다.</span></div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="eyebrow">BOOKING</div>
+    <h2>예약 순서</h2>
+    <p class="lead">왼쪽부터 차례로 예약합니다. 예약하고 아래 카드에서 체크하면 동그라미가 채워집니다.</p>
+    <div class="card"><div class="steps" id="steps"></div></div>
+    <div class="g3" id="booking" style="margin-top:14px"></div>
+  </section>
+
+  <section id="budget">
+    <div class="eyebrow">BUDGET</div>
+    <h2>예산</h2>
+    <p class="lead">금액은 <b>어림값</b>입니다. 오른쪽 표의 숫자를 실제 견적으로 고치면 그림이 바로 바뀝니다.</p>
+    <div class="g2">
+      <div class="card">
+        <div class="small" id="bcap"></div>
+        <div class="big" id="btotal"></div>
+        <div class="small" id="bsub" style="font-size:14px;color:var(--ink2)"></div>
+        <div class="seg" id="seg"></div>
+        <div class="leg" id="leg"></div>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>항목</th><th class="num">단가</th><th class="num">계산</th><th class="num">합계 (원)</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="small" style="margin:10px 0 0"><a href="#" id="reset">기본값으로 되돌리기</a> · 고친 값은 이 브라우저에 저장됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pack">
+    <div class="eyebrow">PACKING</div>
+    <h2>준비물</h2>
+    <p class="lead">챙긴 것을 누르면 파랗게 바뀝니다.</p>
+    <div class="g3" id="packs"></div>
+  </section>
+
+  <section id="food">
+    <div class="eyebrow">EAT &amp; SEE</div>
+    <h2>맛집 · 둘이 가기 좋은 곳</h2>
+    <p class="lead">유명한 곳 위주입니다. 줄이 긴 곳이 많으니 식사 시간을 조금 비켜 가세요. 이름을 누르면 지도가 열립니다.</p>
+    <div id="places"></div>
+  </section>
+
+  <section id="tips">
+    <div class="eyebrow">TIPS</div>
+    <h2>겨울 삿포로 팁</h2>
+    <p class="lead">처음 가면 놓치기 쉬운 것들입니다.</p>
+    <div class="g4" id="tipcards"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="gtitle" style="margin-top:0">🆘 비상 연락처</div>
+      <div class="sos">
+        <span><b>경찰 110</b> · <b>구급·화재 119</b></span>
+        <span><b>주삿포로 총영사관</b> 011-218-0288</span>
+        <span><b>외교부 영사콜센터</b> +82-2-3210-0404 (24시간)</span>
+        <span><a href="https://www.new-chitose-airport.jp/ko/" target="_blank" rel="noopener">신치토세 공항 운항 정보</a> · <a href="https://www.jrhokkaido.co.jp/global/korean/" target="_blank" rel="noopener">JR 홋카이도 운행 정보</a> · <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=016000" target="_blank" rel="noopener">기상청 예보</a></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    확인한 날짜: 2026년 12월 4일. 행사 일정과 요금은 바뀔 수 있으니 예약 전에 공식 사이트에서 다시 확인하세요. 기온·적설은 평년값입니다.<br>
+    출처: <a href="https://www.visit-hokkaido.jp/event/detail/154" target="_blank" rel="noopener">눈축제 일정</a> ·
+    <a href="https://www.sapporo.travel/?p=124466" target="_blank" rel="noopener">조잔케이 유키토로 2027</a> ·
+    <a href="https://www.sapporo.travel/event/event-list/?cssn%5B%5D=s-winter" target="_blank" rel="noopener">삿포로 겨울 행사</a> ·
+    <a href="https://www.jrhokkaido.co.jp/airport/" target="_blank" rel="noopener">쾌속 에어포트 요금</a> ·
+    <a href="https://www.jrhokkaido.co.jp/global/english/ticket/railpass/" target="_blank" rel="noopener">JR 홋카이도 패스</a> ·
+    <a href="https://www.city.sapporo.jp/citytax/shukuhakuzei/" target="_blank" rel="noopener">삿포로시 숙박세</a> ·
+    <a href="https://www.aeroroutes.com/eng/260914-ypnw26cts" target="_blank" rel="noopener">항공 노선</a> ·
+    <a href="https://kr.trip.com/flights/" target="_blank" rel="noopener">항공권 가격 (트립닷컴)</a>
+  </footer>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const KEY = 'sapporo2027';
+const store = Object.assign({ start: '2027-01-20', nights: 3, people: 2, rate: 900, amounts: {}, checks: {}, booked: {} }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(store));
+// a link like index.html?start=2027-01-28&nights=4 opens with those values
+const qs = new URLSearchParams(location.search);
+if (/^\d{4}-\d{2}-\d{2}$/.test(qs.get('start') || '')) store.start = qs.get('start');
+if (['3', '4'].includes(qs.get('nights'))) store.nights = Number(qs.get('nights'));
+const won = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
+const man = (n) => (n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString('ko-KR') + '만 원' : won(n));
+const map = (q, label) => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${label || q}</a>`;
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const DAY = 86400000;
+const D = (y, m, d) => new Date(y, m - 1, d);
+const dayOf = (i) => { const d = new Date(store.start + 'T00:00:00'); d.setDate(d.getDate() + i); return d; };
+const md = (d) => `${d.getMonth() + 1}/${d.getDate()}`;
+const fmt = (d) => `${md(d)}(${WD[d.getDay()]})`;
+const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+
+// ---------- itinerary: [hour, icon, time label, title, note] ----------
+const D_ARRIVE = { title: '도착 · 삿포로 시내', items: [
+  [10.3, '✈️', '10:20 출발', '인천 → 신치토세 공항 (13:10 도착)', '추천 항공편 기준. 입국 심사와 짐 찾기에 40분쯤 걸립니다.'],
+  [13.9, '🚆', '14시경', '공항 → 삿포로역', 'JR 쾌속 에어포트 37분, ¥1,230. 호텔에 짐부터 맡깁니다.'],
+  [15.1, '🍛', '늦은 점심', `스프카레 (${map('スープカレー GARAKU 札幌', '가라쿠')} · ${map('Suage+ 札幌', '스아게+')})`, '삿포로 대표 음식. 추운 날 첫 끼로 좋습니다.'],
+  [16.3, '🗼', '해 질 무렵', `${map('大通公園 札幌', '오도리 공원')} · ${map('さっぽろテレビ塔', 'TV탑')} · ${map('札幌市時計台', '시계탑')} · ${map('北海道庁旧本庁舎', '붉은 벽돌 청사')}`, '모두 걸어서 이어집니다. 해 질 무렵 일루미네이션이 켜집니다.'],
+  [18.1, '🍖', '저녁', `징기스칸 (${map('成吉思汗 だるま 本店', '다루마 본점')})`, '양고기 구이. 줄이 길면 예약되는 삿포로 맥주원으로.'],
+  [19.8, '🚡', '밤', `${map('藻岩山ロープウェイ', '모이와산 야경')}`, '"행복의 종"이 있는 전망대. 정상은 매우 춥습니다.'],
+] };
+const D_OTARU = { title: '오타루 당일치기', items: [
+  [9, '🚆', '오전', '삿포로 → 오타루', 'JR 쾌속 약 35분. 진행 방향 오른쪽 자리가 바다 쪽입니다.'],
+  [10.3, '🎁', '오전', `${map('小樽 堺町通り', '사카이마치 거리')} · ${map('小樽オルゴール堂 本館', '오르골당')} · ${map('北一硝子 三号館', '기타이치 유리')}`, '유리 공예와 기념품 거리. 오르골 만들기 체험.'],
+  [12.2, '🍣', '점심', `스시 (${map('小樽 寿司屋通り', '스시야도리')}) 또는 ${map('小樽 三角市場', '삼각시장 해산물 덮밥')}`, ''],
+  [14.2, '🍰', '오후', `${map('ルタオ 本店 小樽', '르타오 본점')} 카페`, '치즈케이크. 2층 카페에서 쉬어 갑니다.'],
+  [16.5, '🌉', '해 질 무렵', `${map('小樽運河', '오타루 운하')}`, '가스등이 켜지는 16시 반~17시가 가장 예쁩니다.'],
+  [18.7, '🍜', '저녁', `미소 라멘 (${map('すみれ 札幌すすきの店', '스미레')} · ${map('信玄 南6条店', '신겐')})`, '삿포로로 돌아와서.'],
+  [20.6, '🍨', '밤', `시메 파르페 (${map('パフェ、珈琲、酒、佐藤 札幌', '사토')} · ${map('Parfaiteria PaL 札幌', '파르페테리아 팔')})`, '밤을 파르페로 마무리하는 삿포로 문화.'],
+] };
+const D_BIEI = { title: '비에이 · 후라노 버스 투어', items: [
+  [8, '🚌', '아침 8시경', '삿포로 시내 집합', '한국어 가이드 투어. 약 10~11시간. 눈길 운전은 위험해 렌터카보다 투어를 권합니다.'],
+  [11.5, '🌲', '낮', '크리스마스 나무 · 흰수염 폭포 · 청의 호수', '설원 위 나무 한 그루, 얼지 않는 푸른 폭포.'],
+  [15, '🏡', '오후', '닝구르 테라스 (후라노)', '숲속 통나무집 공방 거리. 해가 지면 조명이 켜집니다.'],
+  [19, '🚌', '저녁 7시경', '삿포로 도착', ''],
+  [20.4, '🦀', '저녁', `게 요리 (${map('かに本家 札幌駅前本店', '카니혼케')}) 또는 회전초밥 (${map('根室花まる JRタワーステラプレイス店', '네무로 하나마루')})`, '카니혼케는 예약 권장. 기념일 저녁으로 좋습니다.'],
+] };
+const D_ONSEN = { title: '시내 오전 · 조잔케이 온천 료칸', items: [
+  [10, '🍪', '오전', `${map('白い恋人パーク', '시로이 코이비토 파크')}`, '과자 공장 테마파크. 쿠키 만들기 체험.'],
+  [12.2, '🍺', '점심', `${map('サッポロビール博物館', '삿포로 맥주 박물관')}`, '시음과 징기스칸 점심.'],
+  [15, '🚌', '오후 3시경', '조잔케이로 이동', '삿포로역 앞에서 버스 60분. 료칸 송영 버스가 있는지 확인하세요.'],
+  [17.6, '♨️', '저녁', '료칸 가이세키 · 온천', '전세탕(貸切風呂)이 있는 곳이면 둘이 함께 들어갈 수 있습니다.'],
+  [19.8, '🏮', '밤 18:00~21:30', `${map('定山渓神社', '유키토로 (조잔케이 신사)')}`, '눈 속 조명 산책. 신사 야간 참배는 조잔케이 숙박객만 가능합니다.'],
+] };
+const D_LEAVE = { title: '마지막 하루 · 저녁 비행기', items: [
+  [8, '🐟', '아침', `${map('二条市場 札幌', '니조 시장')} 해산물 덮밥`, '아침 7시부터. 성게·연어알 덮밥. 체크아웃하고 짐은 호텔이나 역 코인로커에.'],
+  [10, '🍪', '오전', `${map('白い恋人パーク', '시로이 코이비토 파크')}`, '과자 공장 테마파크. 쿠키 만들기 체험.'],
+  [12.4, '🛍️', '점심', `${map('JRタワー 札幌ステラプレイス', 'JR 타워')} · ${map('狸小路商店街', '다누키코지 상점가')}`, '점심과 드럭스토어·과자 쇼핑.'],
+  [15, '🚆', '15시', '삿포로역 → 신치토세 공항', '눈으로 JR이 늦을 수 있습니다. 16시까지 공항 도착이 목표.'],
+  [16.4, '🍫', '공항', '라멘 도장 · 로이스 초콜릿 월드', '국내선 터미널 3층. 국제선과 이어져 있습니다.'],
+  [18.5, '✈️', '18:30 출발', '신치토세 → 인천 (21:55 도착)', '공항철도 막차 전에 도착합니다.'],
+] };
+const D_LEAVE_ONSEN = { title: '아침 온천 · 귀국', items: [
+  [7.5, '♨️', '아침', '아침 온천 · 료칸 조식', '눈 내리는 노천탕은 아침이 가장 좋습니다.'],
+  [10, '🚌', '오전 10시경', '조잔케이 → 삿포로역', '버스 60분. 짐은 역 코인로커에.'],
+  [11.8, '🛍️', '점심', `${map('JRタワー 札幌ステラプレイス', 'JR 타워')} 쇼핑 · 점심`, `전망대 ${map('JRタワー展望室 T38', 'T38')}에서 마지막으로 시내를 한 번.`],
+  [15, '🚆', '15시', '삿포로역 → 신치토세 공항', '눈으로 JR이 늦을 수 있습니다. 16시까지 공항 도착이 목표.'],
+  [18.5, '✈️', '18:30 출발', '신치토세 → 인천 (21:55 도착)', ''],
+] };
+const plan = () => (Number(store.nights) === 4 ? [D_ARRIVE, D_OTARU, D_BIEI, D_ONSEN, D_LEAVE_ONSEN] : [D_ARRIVE, D_OTARU, D_BIEI, D_LEAVE]);
+
+// ---------- flights (trip.com, checked 2026-12-04 17:45, per adult, nonstop, 15kg bag) ----------
+const FARES = [['2027-01-13', 529900], ['2027-01-14', 623100], ['2027-01-15', 0], ['2027-01-16', 502900], ['2027-01-17', 516200], ['2027-01-18', 512400], ['2027-01-19', 502300], ['2027-01-20', 473700],
+  ['2027-01-21', 535400], ['2027-01-22', 542600], ['2027-01-23', 513000], ['2027-01-24', 492200], ['2027-01-25', 522900], ['2027-01-26', 516200], ['2027-01-27', 560600], ['2027-01-28', 556900]];
+const FLIGHTS = [
+  { best: true, tag: '추천', title: '수~토 · 오전 출발', start: '2027-01-20', out: ['트리니티항공', '10:20', '13:10', 264700], back: ['제주항공', '18:30', '21:55', 272100],
+    why: '목~일 최저가와 같은 값인데 첫날 오후를 통째로 씁니다. 마지막 날도 저녁 비행기라 하루를 다 쓰고, 토요일에 돌아와 일요일은 쉽니다.' },
+  { tag: '가장 쌈', title: '수~토 · 오후 출발', start: '2027-01-20', out: ['트리니티항공', '14:40', '17:20', 201500], back: ['제주항공', '18:30', '21:55', 272100],
+    why: '1인 6만 원쯤 더 쌉니다. 대신 첫날은 17시 20분 도착이라 저녁 식사만 할 수 있습니다.' },
+  { tag: '평일 이틀만 쉴 때', title: '목~일 · 오전 출발', start: '2027-01-21', out: ['트리니티항공', '10:20', '13:10', 322300], back: ['제주항공', '18:30', '21:55', 295000],
+    why: '목·금 이틀만 쉬면 됩니다. 일요일 귀국편이 비싸 추천안보다 1인 8만 원쯤 더 듭니다.' },
+];
+
+// ---------- events ----------
+const EVENTS = [
+  { n: '✨ 화이트 일루미네이션', s: D(2026, 11, 20), e: D(2027, 3, 14), note: '일부 회장' },
+  { n: '⚠ 일본 연휴 (숙소 비쌈)', s: D(2027, 1, 9), e: D(2027, 1, 11), warn: true },
+  { n: '🏮 조잔케이 유키토로', s: D(2027, 1, 20), e: D(2027, 2, 28) },
+  { n: '🧊 시코츠호 빙도 축제', s: D(2027, 1, 30), e: D(2027, 2, 23) },
+  { n: '⛄ 삿포로 눈축제', s: D(2027, 2, 4), e: D(2027, 2, 11) },
+];
+
+// ---------- booking ----------
+const A = (url, name) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
+const BOOK = [
+  { k: 'air', i: '✈️', t: '항공권', due: 0, when: '지금 바로. 위 "항공권 추천"의 편을 예약합니다.', links: A('https://kr.trip.com/flights/', '트립닷컴') + A('https://www.skyscanner.co.kr/', '스카이스캐너') + A('https://flight.naver.com/', '네이버 항공권') + A('https://www.koreanair.com/', '대한항공') + A('https://www.jinair.com/', '진에어') + A('https://www.jejuair.net/', '제주항공') + A('https://www.twayair.com/', '티웨이') + A('https://www.eastarjet.com/', '이스타항공') + A('https://www.airpremia.com/', '에어프레미아'),
+    foot: '인천–신치토세 직항. 에어프레미아는 수·목·토·일, 파라타항공도 운항합니다. 요일이 항공사마다 달라 비교 사이트에서 날짜로 검색하는 편이 빠릅니다.' },
+  { k: 'hotel', i: '🏨', t: '숙소', due: 0, when: '항공권 직후. 무료 취소 요금으로 먼저 잡아 두세요.', links: A('https://www.agoda.com/ko-kr/', '아고다') + A('https://www.booking.com/', '부킹닷컴') + A('https://travel.rakuten.com/', '라쿠텐 트래블') + A('https://www.jalan.net/', '자란넷'),
+    foot: '오도리~스스키노 사이가 편합니다. 대욕장 있는 호텔을 고르면 매일 저녁 몸을 녹일 수 있습니다.' },
+  { k: 'onsen', i: '♨️', t: '온천 료칸', due: 0, only4: true, when: '숙소와 같이. 전세탕 있는 방은 수가 적습니다.', links: A('https://jozankei.jp/', '조잔케이 관광협회') + A('https://travel.rakuten.com/', '라쿠텐 트래블') + A('https://www.jalan.net/', '자란넷'),
+    foot: '석식·조식 포함 2인 1박 4~6만 엔 선. "貸切風呂"(전세탕) 또는 "露天風呂付き客室"(노천탕 딸린 객실)로 검색.' },
+  { k: 'tour', i: '🚌', t: '비에이 투어', due: 14, when: '출발 2~3주 전. 주말 한국어 투어는 일찍 마감됩니다.', links: A('https://www.myrealtrip.com/', '마이리얼트립') + A('https://www.klook.com/ko/', '클룩') + A('https://www.kkday.com/ko', 'KKday'),
+    foot: '"삿포로 비에이 후라노 일일 투어"로 검색. 1인 8~10만 원 선. 점심 포함 여부와 집합 장소를 확인하세요.' },
+  { k: 'data', i: '📶', t: 'eSIM · 보험', due: 7, when: '출발 1주 전.', links: A('https://www.usimsa.com/', '유심사 eSIM') + A('https://www.klook.com/ko/', '클룩 eSIM') + A('https://search.naver.com/search.naver?query=%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EC%9E%90%EB%B3%B4%ED%97%98+%EB%B9%84%EA%B5%90', '여행자 보험 비교'),
+    foot: '겨울은 결항·지연이 잦습니다. 보험은 "항공기 지연" 보장이 들어간 것으로 고르세요.' },
+  { k: 'vjw', i: '🛂', t: '입국 준비', due: 1, when: '출발 전날까지.', links: A('https://services.digital.go.jp/ko/visit-japan-web/', 'Visit Japan Web'),
+    foot: '입국·세관 QR을 미리 등록합니다. 한국 여권은 90일 무비자. 여권 유효기간도 확인하세요.' },
+  { k: 'rail', i: '🚆', t: '교통 패스', due: -1, when: '현지에서. 패스를 쓸 때만 미리.', links: A('https://www.jrhokkaido.co.jp/global/korean/', 'JR 홋카이도') + A('https://www.jrhokkaido.co.jp/global/english/ticket/railpass/', '패스 요금표'),
+    foot: '삿포로·오타루만 다니면 패스는 손해입니다. 노보리베츠나 아사히카와까지 기차로 갈 때만 따져 보세요.' },
+];
+const bookList = () => BOOK.filter((x) => !x.only4 || Number(store.nights) === 4);
+
+// ---------- budget ----------
+const CATS = ['항공', '숙소', '식비', '투어·입장', '교통', '쇼핑', '기타'];      // fixed order = fixed colour
+const ROWS = [
+  { k: 'air', cat: '항공', label: '왕복 항공권', amt: 536800, cur: 'KRW', per: 'person' },
+  { k: 'hotel', cat: '숙소', label: '호텔 (2인 1실)', amt: 16000, cur: 'JPY', per: 'hotelnight' },
+  { k: 'ryokan', cat: '숙소', label: '조잔케이 료칸 (2식 포함)', amt: 45000, cur: 'JPY', per: 'ryokan' },
+  { k: 'tax', cat: '숙소', label: '숙박세', amt: 300, cur: 'JPY', per: 'personnight' },
+  { k: 'food', cat: '식비', label: '식비', amt: 8000, cur: 'JPY', per: 'personday' },
+  { k: 'tour', cat: '투어·입장', label: '비에이 버스 투어', amt: 90000, cur: 'KRW', per: 'person' },
+  { k: 'ticket', cat: '투어·입장', label: '로프웨이·전망대·입장료', amt: 6000, cur: 'JPY', per: 'person' },
+  { k: 'rail', cat: '교통', label: '공항 왕복 JR', amt: 2460, cur: 'JPY', per: 'person' },
+  { k: 'otaru', cat: '교통', label: '오타루 왕복 JR', amt: 1600, cur: 'JPY', per: 'person' },
+  { k: 'city', cat: '교통', label: '시내 교통', amt: 1000, cur: 'JPY', per: 'personday' },
+  { k: 'shop', cat: '쇼핑', label: '쇼핑·기념품', amt: 30000, cur: 'JPY', per: 'fixed' },
+  { k: 'etc', cat: '기타', label: 'eSIM·여행자 보험', amt: 30000, cur: 'KRW', per: 'person' },
+];
+function qty(per) {
+  const n = Number(store.nights), p = Number(store.people), rooms = Math.ceil(p / 2);
+  switch (per) {
+    case 'person': return [p, `× ${p}명`];
+    case 'hotelnight': { const h = n === 4 ? 3 : n; return [h * rooms, `× ${h}박${rooms > 1 ? ' × ' + rooms + '실' : ''}`]; }
+    case 'ryokan': return [n === 4 ? rooms : 0, n === 4 ? '× 1박' : '4박일 때만'];
+    case 'personnight': return [p * n, `× ${p}명 × ${n}박`];
+    case 'personday': return [p * (n + 1), `× ${p}명 × ${n + 1}일`];
+    default: return [1, '한 번'];
+  }
+}
+function budget() {
+  const yen = Number(store.rate) / 100;
+  const rows = ROWS.map((r) => { const amt = store.amounts[r.k] ?? r.amt; const [q, how] = qty(r.per); return { ...r, amt, how, sum: amt * q * (r.cur === 'JPY' ? yen : 1) }; });
+  return { rows, total: rows.reduce((s, r) => s + r.sum, 0) };
+}
+
+// ---------- packing, places, tips ----------
+const PACK = [
+  ['서류 · 예약', ['🛂 여권', '📱 Visit Japan Web', '🎫 항공권 e티켓', '🏨 숙소 확인서', '🚌 투어 바우처', '🛡️ 여행자 보험']],
+  ['돈 · 통신', ['💴 엔화 현금 조금', '💳 해외 결제 카드', '📶 eSIM·로밍', '🔋 보조 배터리', '🔌 변환 플러그 (11자)']],
+  ['겨울 옷 · 용품', ['🧥 방수 패딩', '👕 발열 내의', '🥾 방수 부츠', '🧤 모자·장갑·목도리', '🧦 두꺼운 양말', '🔥 핫팩', '⛓️ 신발 미끄럼 방지 밴드', '💄 립밤·핸드크림', '🕶️ 선글라스']],
+];
+const PLACES = [
+  ['꼭 먹어 볼 것', [
+    ['🍛', '스프카레', 'スープカレー GARAKU 札幌', '가라쿠 · 스아게+ · 사무라이'],
+    ['🍖', '징기스칸', '成吉思汗 だるま 本店', '다루마 · 삿포로 맥주원'],
+    ['🍜', '미소 라멘', 'すみれ 札幌すすきの店', '스미레 · 신겐 · 라멘 요코초'],
+    ['🐟', '해산물 덮밥', '二条市場 札幌', '니조 시장 · 오타루 삼각시장'],
+    ['🍣', '회전초밥', '根室花まる JRタワーステラプレイス店', '네무로 하나마루. 대기표 먼저 뽑기'],
+    ['🦀', '게 요리', 'かに本家 札幌駅前本店', '카니혼케. 기념일 저녁, 예약'],
+  ]],
+  ['디저트 · 카페', [
+    ['🍨', '시메 파르페', 'パフェ、珈琲、酒、佐藤 札幌', '밤에 먹는 파르페. 사토 · 팔'],
+    ['🍰', '르타오', 'ルタオ 本店 小樽', '오타루 본점 치즈케이크'],
+    ['🧈', '롯카테이', '六花亭 札幌本店', '버터샌드. 2층 카페'],
+    ['🍦', '키노토야', 'きのとや 大通公園店', '치즈 타르트 · 소프트아이스크림'],
+    ['🍫', '로이스', 'ロイズ チョコレートワールド 新千歳空港', '공항 초콜릿 월드. 선물용'],
+    ['🥛', '유키지루시 팔러', '雪印パーラー 札幌本店', '진한 우유 아이스크림 파르페'],
+  ]],
+  ['둘이 가기 좋은 곳', [
+    ['🌃', '모이와산 전망대', '藻岩山ロープウェイ', '일본 신 3대 야경. 행복의 종'],
+    ['🏙️', 'JR 타워 T38', 'JRタワー展望室 T38', '역 바로 위. 날씨 나쁜 날의 야경'],
+    ['🌉', '오타루 운하', '小樽運河', '해 질 무렵 가스등'],
+    ['🍪', '시로이 코이비토 파크', '白い恋人パーク', '쿠키 만들기 · 저녁 조명'],
+    ['🗼', '삿포로 TV탑', 'さっぽろテレビ塔', '일루미네이션을 위에서'],
+    ['🚋', '노면전차', '札幌市電 すすきの', '눈 오는 시내 한 바퀴'],
+  ]],
+];
+const TIPS = [
+  ['🥾', '길이 얼어 있습니다', '밑창 깊은 방수 부츠 + 편의점에서 파는 미끄럼 방지 밴드(약 ¥1,000~1,500).'],
+  ['🧥', '겹쳐 입기', '실내 난방이 강합니다. 얇은 옷 여러 겹 + 패딩이 편합니다.'],
+  ['🚇', '지하 보도 (치카호)', '삿포로역~오도리~스스키노가 지하로 이어집니다. 눈 오는 날은 지하로.'],
+  ['🔋', '배터리가 빨리 닳습니다', '추우면 휴대폰이 꺼집니다. 보조 배터리와 핫팩을.'],
+  ['❄️', '폭설이면 JR이 멈춥니다', '귀국 날은 출발 2시간 30분 전까지 공항 도착. 공항에 볼거리가 많습니다.'],
+  ['🎫', '주말 지하철 1일권 ¥520', '토·일·공휴일 전용 "도니치카". 평일 1일권은 ¥830.'],
+  ['💴', '숙박세 1인 1박 ¥300', '2026년 4월부터 호텔에서 따로 냅니다(숙박료 2만 엔 미만 기준).'],
+  ['🛍️', '면세 절차가 바뀌었습니다', '2026년 11월부터 제도가 달라졌습니다. 매장에서 꼭 물어보세요.'],
+  ['🔌', '100V · 11자 플러그', '변환 플러그(돼지코)가 필요합니다.'],
+  ['💳', '교통카드', 'Suica 등 전국 IC 카드를 JR·지하철에서 그대로 씁니다.'],
+];
+
+// ---------- render ----------
+function renderGantt() {
+  const s = dayOf(0), e = dayOf(Number(store.nights));
+  const r0 = new Date(Math.min(D(2027, 1, 1), s - 3 * DAY)), r1 = new Date(Math.max(D(2027, 2, 14), e.getTime() + 3 * DAY));
+  const span = r1 - r0 + DAY;
+  const pct = (d) => ((d - r0) / span) * 100;
+  let h = `<div class="trip" style="left:${pct(s)}%;width:${pct(e.getTime() + DAY) - pct(s)}%"><span>우리 여행 ${md(s)}~${md(e)}</span></div>`;
+  for (let t = new Date(r0); t <= r1; t = new Date(t.getTime() + 7 * DAY)) h += `<div class="gtick" style="left:${pct(t)}%"></div>`;
+  h += '<div style="height:22px"></div>';
+  for (const ev of EVENTS) {
+    const a = Math.max(ev.s, r0), b = Math.min(ev.e, r1);
+    if (b < a) { h += `<div class="grow"><div class="lab">${ev.n}</div></div>`; continue; }
+    const l = pct(a), w = pct(b + DAY) - l;
+    const label = `${md(ev.s)}~${md(ev.e)}${ev.note ? ' · ' + ev.note : ''}`;
+    h += `<div class="grow" data-tip="${ev.n}: ${label}"><div class="lab">${ev.n}</div><div class="gbar${ev.warn ? ' warn' : ''}${ev.e > r1 ? ' cut' : ''}${ev.s < r0 ? ' cutl' : ''}" style="left:${l}%;width:${w}%"></div>`
+      + (l + w < 72 ? `<div class="gdate" style="left:${l + w}%">${label}</div>` : '') + '</div>';
+  }
+  h += '<div class="gaxis">';
+  for (let t = new Date(r0); t <= r1; t = new Date(t.getTime() + 7 * DAY)) h += `<span style="left:${pct(t)}%">${md(t)}</span>`;
+  $('#gantt').innerHTML = h + '</div>';
+  $('#see').innerHTML = EVENTS.map((ev) => {
+    const hit = s <= ev.e && e >= ev.s;
+    const name = ev.n.replace(/^\S+\s/, '');
+    if (ev.warn) return hit ? `<span class="pill caution">⚠ 일본 연휴와 겹침: 숙소가 비쌉니다</span>` : '';
+    return hit ? `<span class="pill yes">✓ ${name} 볼 수 있음</span>` : `<span class="pill no">✕ ${name} (${md(ev.s)}부터)</span>`;
+  }).join('');
+}
+
+function renderFlights() {
+  const n = Number(store.nights), p = Number(store.people);
+  const max = Math.max(...FARES.map((f) => f[1])), min = Math.min(...FARES.filter((f) => f[1]).map((f) => f[1]));
+  $('#fare').innerHTML = FARES.map(([d, v]) => { const dt = new Date(d + 'T00:00:00'), sel = d === store.start;
+    return `<div class="col${sel ? ' sel' : ''}${v ? '' : ' none'}" data-start="${d}" data-tip="${fmt(dt)} 출발 · 3박: ${v ? won(v) + ' (1인)' : '조회 값 없음'}">${v && (sel || v === min) ? `<b>${(v / 10000).toFixed(1)}만${v === min ? ' 최저' : ''}</b>` : ''}<i style="height:${v ? (v / max) * 100 : 30}%"></i></div>`; }).join('');
+  $('#farex').innerHTML = FARES.map(([d]) => { const dt = new Date(d + 'T00:00:00'); return `<span class="${d === store.start ? 'sel' : ''}">${md(dt)}<br>${WD[dt.getDay()]}</span>`; }).join('');
+  const cur = FARES.find((f) => f[0] === store.start);
+  $('#farenote').textContent = n !== 3 ? '이 그래프는 3박 기준입니다. 4박(목~월)은 최저 약 51.6만 원으로 조회됐습니다.' : cur && cur[1] ? `지금 고른 ${fmt(dayOf(0))} 출발은 1인 ${won(cur[1])}부터입니다. ${cur[1] === min ? '조회한 날짜 중 가장 쌉니다.' : `가장 싼 날(${(min / 10000).toFixed(1)}만 원)보다 ${won(cur[1] - min)} 비쌉니다.`}` : '지금 고른 출발일은 조회한 범위(1/13~1/28) 밖입니다.';
+  $('#flights').innerHTML = FLIGHTS.map((f, i) => { const s = new Date(f.start + 'T00:00:00'), e = new Date(s.getTime() + 3 * DAY), pp = f.out[3] + f.back[3];
+    const leg = (hd, x, a, b) => `<div class="leg2"><div class="hd">${hd} · <b>${x[0]}</b> · ${won(x[3])}</div><div><div class="tm">${x[1]}</div><div class="ap">${a}</div></div><div class="mid"></div><div style="text-align:right"><div class="tm">${x[2]}</div><div class="ap">${b}</div></div></div>`;
+    return `<div class="card fl${f.best ? ' best' : ''}"><span class="tag">${f.best ? '★ ' : ''}${f.tag}</span><h3>${f.title}</h3>${leg('가는 편 ' + fmt(s), f.out, '인천', '신치토세')}${leg('오는 편 ' + fmt(e), f.back, '신치토세', '인천')}
+      <div class="price"><b>${man(pp)}</b> <span>1인 왕복 · ${p}명 ${man(pp * p)}</span></div><p>${f.why}</p><button class="btn" data-plan="${i}">이 일정으로 맞추기</button></div>`; }).join('');
+}
+
+function renderTemps() {
+  const lo = -12, hi = 13, pos = (v) => ((v - lo) / (hi - lo)) * 100;
+  const rows = [['삿포로', -7.0, -0.6, -3.6, ''], ['서울', -5.5, 2.1, -2.0, ' ref']];
+  let h = `<div class="zero" style="left:${pos(0)}%"></div>`;
+  for (const [n, a, b, m, cls] of rows) h += `<div class="trow" data-tip="${n}: 최저 ${a}℃ · 평균 ${m}℃ · 최고 ${b}℃"><div class="lab">${n}</div><div class="tbar${cls}" style="left:${pos(a)}%;width:${pos(b) - pos(a)}%"></div><div class="tdot" style="left:calc(${pos(m)}% - 2px)"></div><div class="tval" style="left:${pos(b)}%">${a} ~ ${b}℃</div></div>`;
+  h += '<div class="gaxis">' + [-10, -5, 0, 5].map((v) => `<span style="left:${pos(v)}%">${v}</span>`).join('') + '</div>';
+  $('#temps').innerHTML = h;
+}
+
+function renderMap() {
+  const n = Number(store.nights);
+  const badge = (x, y, t) => `<rect class="badge" x="${x - 26}" y="${y - 10}" width="52" height="19" rx="9.5"/><text class="b" x="${x}" y="${y + 4}" text-anchor="middle">${t}</text>`;
+  $('#mapbox').innerHTML = `<svg viewBox="0 0 760 370" role="img" aria-label="여행 이동 약도">
+    <path class="land" d="M215 95 C260 40 420 60 520 30 C620 5 745 40 738 120 C730 210 640 250 570 300 C520 338 400 332 330 302 C250 270 180 170 215 95Z"/>
+    <text class="dimt" x="600" y="225">홋카이도</text>
+    <path class="air" d="M50 310 Q280 372 492 272"/>
+    <text class="t" x="96" y="298">✈ 직항 약 3시간</text>
+    <path class="ln" d="M400 165 L500 265"/><text class="t" x="466" y="214">JR 37분 · ¥1,230</text>
+    <path class="ln" d="M400 165 L270 115"/><text class="t" x="306" y="166">JR 35분</text>
+    <path class="ln" d="M400 165 L660 80"/><text class="t" x="520" y="150">투어 버스 약 2시간 30분</text>
+    <path class="ln${n === 4 ? '' : ' dim'}" d="M400 165 L320 255"/><text class="t" x="346" y="222" text-anchor="end">버스 60분</text>
+    <circle class="node" cx="50" cy="310" r="9"/><text x="50" y="340" text-anchor="middle">인천</text>
+    <circle class="node" cx="500" cy="265" r="9"/><text x="516" y="270">신치토세 공항</text>
+    <circle class="node" cx="270" cy="115" r="9"/><text x="270" y="96" text-anchor="middle">오타루</text>${badge(270, 146, '2일째')}
+    <circle class="node" cx="660" cy="80" r="9"/><text x="660" y="60" text-anchor="middle">비에이 · 후라노</text>${badge(660, 111, '3일째')}
+    <circle class="node${n === 4 ? '' : ' dim'}" cx="320" cy="255" r="9"/><text class="${n === 4 ? '' : 'dimt'}" x="304" y="260" text-anchor="end">조잔케이 온천</text>${n === 4 ? badge(320, 286, '4일째 숙박') .replace('width="52"', 'width="78"').replace(`x="${320 - 26}"`, `x="${320 - 39}"`) : `<text class="t" x="320" y="284" text-anchor="middle">4박이면 추가</text>`}
+    <circle class="node hub" cx="400" cy="165" r="13"/><text x="400" y="140" text-anchor="middle" style="font-size:17px">삿포로</text><text class="t" x="400" y="121" text-anchor="middle">숙소 · 1일째 도착</text>
+  </svg>`;
+}
+
+function render() {
+  const n = Number(store.nights), p = Number(store.people);
+  const start = dayOf(0), end = dayOf(n), dd = Math.round((start - today()) / DAY);
+  const b = budget();
+  const bl = bookList(), booked = bl.filter((x) => store.booked[x.k]).length;
+  $('#dday').textContent = dd > 0 ? `D-${dd}` : dd === 0 ? 'D-DAY' : '다녀옴';
+  $('#ddaycap').textContent = `${fmt(start)} ~ ${fmt(end)} · ${n}박 ${n + 1}일`;
+
+  $('#tiles').innerHTML = [
+    ['🗓️', '기간', `${n}박 ${n + 1}일`, `${fmt(start)} 출발`],
+    ['💰', `예상 경비 (${p}명)`, man(b.total), `1인당 약 ${man(b.total / p)}`],
+    ['✅', '예약 진행', `${booked} / ${bl.length}`, `<div class="meter"><i style="width:${(booked / bl.length) * 100}%"></i></div>`],
+    ['🌡️', '1월 기온', '-7 ~ -1℃', '거의 매일 눈'],
+    ['🌇', '해 지는 시각', '16시 반', '17시면 어두움'],
+  ].map((t) => `<div class="tile"><div class="ico">${t[0]}</div><div style="flex:1;min-width:0"><div class="k">${t[1]}</div><div class="v">${t[2]}</div><div class="s">${t[3]}</div></div></div>`).join('');
+
+  renderGantt(); renderFlights(); renderTemps(); renderMap();
+
+  const hp = (h) => ((h - 6) / 17) * 100;
+  $('#days').innerHTML = plan().map((d, i) => `<div class="card day"><div class="date">${i + 1}일째 · ${fmt(dayOf(i))}</div><h3>${d.title}</h3>
+    <div class="ruler">${d.items.map((it) => `<div class="pin" style="left:${hp(it[0])}%" title="${it[2]}">${it[1]}</div>`).join('')}${[6, 9, 12, 15, 18, 21].map((h) => `<div class="hr" style="left:${hp(h)}%">${h}시</div>`).join('')}</div>
+    <ul class="stops">${d.items.map((it) => `<li><div class="e">${it[1]}</div><div><div class="t">${it[2]}</div><div class="h">${it[3]}</div>${it[4] ? `<div class="d">${it[4]}</div>` : ''}</div></li>`).join('')}</ul></div>`).join('');
+
+  const t0 = today();
+  $('#steps').innerHTML = BOOK.map((x) => {
+    const off = x.only4 && n !== 4, done = !!store.booked[x.k];
+    const due = x.due > 0 ? new Date(start.getTime() - x.due * DAY) : null;
+    const late = !done && !off && (x.due === 0 || (due && t0 > due));
+    const w = x.due === 0 ? '지금' : x.due < 0 ? '현지에서' : `${md(due)}까지`;
+    return `<div class="step${done ? ' done' : ''}${late && x.due > 0 ? ' late' : ''}${off ? ' off' : ''}"><div class="dot">${done ? '✓' : x.i}</div><div class="n">${x.t}</div><div class="w">${off ? '4박일 때만' : done ? '예약함' : late && x.due > 0 ? '⚠ ' + w : w}</div></div>`;
+  }).join('');
+  $('#booking').innerHTML = BOOK.map((x) => `<div class="card book"${x.only4 && n !== 4 ? ' style="opacity:.5"' : ''}><h3><span>${x.i}</span>${x.t}</h3><div class="when">${x.when}</div><div class="links">${x.links}</div>
+    <p class="small" style="margin:10px 0 0">${x.foot}</p><label class="done-l"><input type="checkbox" data-book="${x.k}" ${store.booked[x.k] ? 'checked' : ''}> ${store.booked[x.k] ? '✓ 예약함' : '예약했으면 체크'}</label></div>`).join('');
+
+  const cats = CATS.map((c, i) => ({ c, i, v: b.rows.filter((r) => r.cat === c).reduce((s, r) => s + r.sum, 0) }));
+  $('#bcap').textContent = `${p}명 · ${n}박 ${n + 1}일 예상 경비`;
+  $('#btotal').textContent = man(b.total);
+  $('#bsub').textContent = `1인당 약 ${man(b.total / p)} · 하루 약 ${man(b.total / (n + 1))}`;
+  $('#seg').innerHTML = cats.filter((x) => x.v > 0).map((x) => `<i style="flex:${x.v};background:var(--c${x.i + 1})" data-tip="${x.c}: ${won(x.v)} · ${Math.round((x.v / b.total) * 100)}% · 1인당 ${won(x.v / p)}"></i>`).join('');
+  $('#leg').innerHTML = cats.map((x) => `<i style="background:var(--c${x.i + 1})"></i><span>${x.c}</span><span class="a">${man(x.v)}</span><span class="p">${Math.round((x.v / b.total) * 100)}%</span>`).join('');
+  $('#rows').innerHTML = b.rows.map((r) => `<tr${r.sum === 0 ? ' style="opacity:.45"' : ''}><td><span class="sw" style="background:var(--c${CATS.indexOf(r.cat) + 1})"></span>${r.label}</td><td class="num">${r.cur === 'JPY' ? '¥' : '₩'} <input type="number" min="0" step="${r.cur === 'JPY' ? 100 : 1000}" value="${r.amt}" data-amt="${r.k}"></td><td class="num small">${r.how}</td><td class="num">${won(r.sum)}</td></tr>`).join('');
+
+  $('#packs').innerHTML = PACK.map(([title, items], gi) => { const on = items.filter((_, i) => store.checks[`${gi}-${i}`]).length;
+    return `<div class="card pack"><h3>${title}<span>${on} / ${items.length}</span></h3><div class="meter"><i style="width:${(on / items.length) * 100}%"></i></div><div class="chips">` + items.map((t, i) => `<button class="chipb${store.checks[`${gi}-${i}`] ? ' on' : ''}" data-check="${gi}-${i}">${t}</button>`).join('') + '</div></div>'; }).join('');
+
+  $('#places').innerHTML = PLACES.map(([title, items]) => `<div class="gtitle">${title}</div><div class="g3">` + items.map((x) => `<div class="card place"><div class="e">${x[0]}</div><div><b>${map(x[2], x[1])}</b><span>${x[3]}</span></div></div>`).join('') + '</div>').join('');
+  $('#tipcards').innerHTML = TIPS.map((x) => `<div class="card place"><div class="e">${x[0]}</div><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('');
+}
+
+$('#start').value = store.start; $('#nights').value = store.nights; $('#people').value = store.people; $('#rate').value = store.rate;
+for (const id of ['start', 'nights', 'people', 'rate']) $('#' + id).addEventListener('change', (e) => { if (!e.target.value) return; store[id] = id === 'start' ? e.target.value : Number(e.target.value); save(); render(); });
+document.addEventListener('change', (e) => {
+  const d = e.target.dataset;
+  if (d.book) store.booked[d.book] = e.target.checked;
+  else if (d.amt) store.amounts[d.amt] = Math.max(0, Number(e.target.value) || 0);
+  else return;
+  save(); render();
+});
+const sync = () => { $('#start').value = store.start; $('#nights').value = store.nights; save(); render(); };
+document.addEventListener('click', (e) => {
+  const pl = e.target.closest('[data-plan]'), col = e.target.closest('[data-start]');
+  if (pl) { const f = FLIGHTS[pl.dataset.plan]; store.start = f.start; store.nights = 3; store.amounts.air = f.out[3] + f.back[3]; sync(); return; }
+  if (col) { store.start = col.dataset.start; sync(); return; }
+  const c = e.target.closest('[data-check]');
+  if (c) { store.checks[c.dataset.check] = !store.checks[c.dataset.check]; save(); render(); }
+});
+$('#reset').onclick = (e) => { e.preventDefault(); store.amounts = {}; save(); render(); };
+
+// hover tooltip (budget segments, calendar rows, temperature rows)
+const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
+document.addEventListener('mousemove', (e) => {
+  const el = e.target.closest && e.target.closest('[data-tip]');
+  if (!el) { tip.hidden = true; return; }
+  tip.textContent = el.dataset.tip; tip.hidden = false;
+  tip.style.left = Math.min(e.pageX + 14, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = e.pageY + 16 + 'px';
+});
+
+// falling snow in the header
+const hero = $('#hero');
+for (let i = 0; i < 46; i++) {
+  const f = document.createElement('span'); f.className = 'flake';
+  const s = 2 + Math.random() * 4;
+  f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;opacity:${0.35 + Math.random() * 0.55};animation-duration:${7 + Math.random() * 9}s;animation-delay:${-Math.random() * 16}s`;
+  hero.appendChild(f);
+}
+render();
+</script>
+</body>
+</html>
