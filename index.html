@@ -229,6 +229,7 @@
   dialog textarea { min-height: 70px; resize: vertical; }
   dialog .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   dialog .row3 { display: grid; grid-template-columns: 1.4fr .8fr 1fr; gap: 10px; }
+  #iform .row3 { grid-template-columns: 1.5fr 1fr 1.1fr; }
   dialog .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
   dialog .btns button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); cursor: pointer; }
   dialog .btns .primary { border: none; background: var(--accent); color: #fff; }
@@ -242,6 +243,115 @@
   footer { margin: 44px 0 70px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
   footer a { color: var(--ink2); }
   @media (max-width: 620px) { .hero h1 { font-size: 30px; } .dday .n { font-size: 48px; } .gantt { --lab: 112px; } .big { font-size: 34px; } .facts { grid-template-columns: 1fr; } }
+
+  /* itinerary editor */
+  .namebar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--accent-soft); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
+  .namebar input { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 140px; }
+  .namebar button { font: inherit; font-weight: 700; padding: 6px 14px; border-radius: 8px; border: none; background: var(--accent); color: #fff; cursor: pointer; }
+  .daytabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .dtab { flex: none; scroll-snap-align: start; text-align: left; font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 8px 14px; min-width: 128px; max-width: 210px; transition: border-color .15s, background .15s, transform .1s; }
+  .dtab b { display: block; font-size: 13px; } .dtab span { display: block; font-size: 12px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dtab:hover { border-color: var(--accent); } .dtab:active { transform: scale(.98); }
+  .dtab.on { background: var(--accent); border-color: var(--accent); color: #fff; } .dtab.on span { color: #ffffffd0; }
+  .planwrap { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 16px; align-items: start; margin-top: 6px; }
+  .planwrap > .card { min-width: 0; }
+  .dayview { padding: 18px 20px; }
+  .dayhead { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 14px; }
+  .dayhead .date { color: var(--accent); font-weight: 700; font-size: 13px; }
+  .daytitle { margin: 2px 0 0; font-size: 21px; letter-spacing: -.02em; display: flex; align-items: center; gap: 6px; }
+  .daytitle input { font: inherit; font-size: 19px; font-weight: 700; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface2); color: var(--ink); width: min(320px, 70vw); }
+  .ibtn { font-size: 14px; border: none; background: none; color: var(--muted); cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+  .ibtn:hover { background: var(--surface2); color: var(--ink); }
+  .dayacts { display: flex; gap: 6px; }
+  .ghost { font: inherit; font-size: 12.5px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: none; color: var(--ink2); cursor: pointer; }
+  .ghost:hover { border-color: var(--accent); color: var(--ink); }
+  .ruler .pin { border: none; cursor: pointer; padding: 0; transition: transform .12s; } .ruler .pin:hover { transform: scale(1.18); z-index: 2; }
+  .tl { position: relative; margin-top: 6px; }
+  .tl::before { content: ""; position: absolute; left: 75px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+  .tlrow { position: relative; display: grid; grid-template-columns: 52px 46px 1fr 28px; align-items: start; gap: 0 4px; padding: 9px 4px; border-radius: 12px; cursor: pointer; transition: background .12s; outline: none; }
+  .tlrow:hover, .tlrow:focus-visible { background: var(--surface2); }
+  .tlrow:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  .tltime { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 6px; line-height: 1.25; }
+  .tltime small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .tldot { width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); display: grid; place-items: center; font-size: 18px; position: relative; z-index: 1; margin-left: 2px; }
+  .tlrow:hover .tldot { border-color: var(--accent); }
+  .tlbody { min-width: 0; padding-top: 3px; }
+  .tltitle { font-weight: 700; font-size: 15px; word-break: break-word; }
+  .tlnote { font-size: 13.5px; color: var(--ink2); margin-top: 1px; }
+  .tllinks { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; font-size: 12.5px; align-items: center; }
+  .tllinks .by { color: var(--muted); margin-left: auto; }
+  .tledit { color: var(--muted); font-size: 15px; padding-top: 7px; text-align: center; opacity: 0; transition: opacity .12s; }
+  .tlrow:hover .tledit { opacity: 1; }
+  @media (hover: none) { .tledit { opacity: .6; } }
+  .gaprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: calc(100% - 92px); margin: 2px 0 2px 92px; padding: 8px 12px; border-radius: 10px; border: 1.5px dashed var(--line); background: none; font: inherit; font-size: 12.5px; color: var(--ink2); cursor: pointer; text-align: left; }
+  .gaprow b { color: var(--accent); white-space: nowrap; } .gaprow:hover, .gaprow.on { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+  .addrow { width: 100%; margin-top: 10px; padding: 12px; border-radius: 12px; border: 1.5px dashed var(--line); background: none; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; }
+  .addrow:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .emptyday { text-align: center; padding: 26px 10px 18px; display: grid; gap: 4px; justify-items: center; color: var(--ink2); font-size: 14px; } .emptyday .e { font-size: 34px; }
+  .overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; grid-column: 1 / -1; }
+  .ovday { text-align: left; font: inherit; color: var(--ink); cursor: pointer; display: grid; gap: 10px; transition: border-color .15s, transform .1s; }
+  .ovday:hover { border-color: var(--accent); } .ovday:active { transform: scale(.99); }
+  .ovtop { display: flex; gap: 10px; align-items: center; } .ovtop h3 { margin: 0; font-size: 16px; } .ovtop .date { color: var(--accent); font-size: 12.5px; font-weight: 700; }
+  .ovn { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; flex: none; }
+  .ovchain { display: flex; flex-wrap: wrap; gap: 4px; font-size: 20px; } .ovchain em { font-size: 13px; color: var(--muted); }
+  .ovmeta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink2); } .ovmeta span { color: var(--accent); font-weight: 700; }
+  .recs { padding: 0; overflow: hidden; position: sticky; top: 56px; max-height: calc(100vh - 72px); display: flex; flex-direction: column; }
+  .rectabs { display: flex; border-bottom: 1px solid var(--line); flex: none; }
+  .rectabs button { flex: 1; font: inherit; font-weight: 700; font-size: 14px; padding: 12px; border: none; background: none; color: var(--ink2); cursor: pointer; border-bottom: 2px solid transparent; }
+  .rectabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
+  .recbody { padding: 12px 14px 16px; overflow-y: auto; display: grid; gap: 8px; align-content: start; }
+  .rechint { font-size: 12.5px; color: var(--ink2); margin: 0 0 2px; }
+  .course { text-align: left; font: inherit; color: var(--ink); background: var(--surface2); border: 1px solid transparent; border-radius: 12px; padding: 11px 12px; cursor: pointer; display: grid; gap: 6px; transition: border-color .15s; }
+  .course:hover { border-color: var(--accent); }
+  .ctop { display: flex; gap: 10px; align-items: center; } .ce { font-size: 24px; } .ctop b { display: block; font-size: 14.5px; } .ctop span { font-size: 12px; color: var(--ink2); }
+  .ctag { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--ink) !important; white-space: nowrap; }
+  .cdesc { font-size: 13px; color: var(--ink2); }
+  .cchain { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 16px; } .cchain i { font-style: normal; color: var(--muted); font-size: 12px; }
+  .spotcats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; } .spotcats .chipb { font-size: 12.5px; padding: 4px 10px; }
+  .gapnote { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; font-size: 13px; } .gapnote .ghost { margin-left: auto; }
+  .spot { display: grid; grid-template-columns: 32px 1fr auto; gap: 8px; align-items: center; padding: 8px 6px; border-radius: 10px; }
+  .spot:hover { background: var(--surface2); } .spot.in { opacity: .65; }
+  .se { font-size: 22px; text-align: center; } .sb { min-width: 0; } .sb b { display: block; font-size: 14px; } .sb b a { color: var(--ink); } .sb span { display: block; font-size: 12px; color: var(--ink2); } .sb em { display: block; font-style: normal; font-size: 12.5px; color: var(--ink2); }
+  .sadd { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--accent); background: none; color: var(--accent); font-size: 18px; font-weight: 700; cursor: pointer; }
+  .sadd:hover { background: var(--accent); color: #fff; }
+  .sin { font-size: 11.5px; color: var(--good); font-weight: 700; white-space: nowrap; }
+  .emojis { display: flex; flex-wrap: wrap; gap: 4px; }
+  .emojis button { width: 36px; height: 36px; font-size: 18px; border-radius: 8px; border: 1px solid transparent; background: var(--surface2); cursor: pointer; }
+  .emojis button.on { border-color: var(--accent); background: var(--accent-soft); }
+  .row2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; }
+  #cpreview { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 40vh; overflow: auto; font-size: 14px; }
+  #cpreview li { display: grid; grid-template-columns: 50px 26px 1fr; align-items: center; } #cpreview span { font-variant-numeric: tabular-nums; color: var(--ink2); font-size: 13px; }
+  .danger { color: var(--critical) !important; border-color: var(--critical) !important; background: none !important; margin-right: auto; }
+  .toasts { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50; display: grid; gap: 8px; justify-items: center; pointer-events: none; width: min(560px, 92vw); }
+  .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--surface); padding: 11px 14px 11px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 10px 30px #0006; opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s; }
+  .toast.in { opacity: 1; transform: none; }
+  .toast button { font: inherit; font-weight: 700; font-size: 13px; border: none; background: none; color: var(--accent); cursor: pointer; white-space: nowrap; padding: 2px 4px; }
+  @media (prefers-color-scheme: dark) { .toast button { color: #2a78d6; } }
+  @media (max-width: 900px) {
+    .planwrap { grid-template-columns: 1fr; }
+    .recs { position: static; max-height: none; }
+  }
+  @media (max-width: 620px) {
+    .hero .inner { padding-top: 22px; padding-bottom: 96px; gap: 10px; }
+    .hero h1 { font-size: 27px; } .hero .sub { font-size: 13.5px; } .route { margin-top: 10px; font-size: 12.5px; padding: 5px 12px; } .route .ln { width: 40px; }
+    .dday { text-align: left; } .dday .n { font-size: 40px; } .dday .c { font-size: 12.5px; }
+    .scene { height: 110px; }
+    .controls { margin-top: -26px; }
+    .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+    .panel input, .panel select { width: 100% !important; }
+    .sync { grid-column: 1 / -1; margin: 0; }
+    .tiles { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .tile { padding: 10px 12px; gap: 8px; } .ico { width: 34px; height: 34px; font-size: 18px; border-radius: 10px; } .tile .v { font-size: 17px; }
+    section { margin-top: 30px; } h2 { font-size: 21px; }
+    .dayview { padding: 14px 12px; }
+    .tl::before { left: 63px; }
+    .tlrow { grid-template-columns: 44px 40px 1fr 20px; }
+    .tldot { width: 32px; height: 32px; font-size: 16px; }
+    .gaprow { width: calc(100% - 78px); margin-left: 78px; }
+    .daytitle { font-size: 19px; }
+    dialog { margin: auto 0 0; width: 100vw; max-width: 100vw; border-radius: 18px 18px 0 0; max-height: 92vh; }
+    dialog .row3, .row2 { grid-template-columns: 1fr 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -288,11 +398,33 @@
   </div>
 </div>
 <nav><div class="wrap">
-  <a href="#finds">찾은 것</a><a href="#when">언제 갈까</a><a href="#air">항공권</a><a href="#map">이동 약도</a><a href="#plan">일정</a><a href="#book">예약</a><a href="#budget">예산</a><a href="#pack">준비물</a><a href="#food">맛집·스폿</a><a href="#tips">겨울 팁</a>
+  <a href="#plan">일정</a><a href="#finds">찾은 것</a><a href="#air">항공권</a><a href="#book">예약</a><a href="#budget">예산</a><a href="#pack">준비물</a><a href="#when">언제 갈까</a><a href="#map">이동 약도</a><a href="#food">맛집·스폿</a><a href="#tips">겨울 팁</a>
 </div></nav>
 
 <div class="wrap">
   <div class="tiles" id="tiles"></div>
+
+
+
+
+
+
+
+
+
+
+
+  <section id="plan">
+    <div class="eyebrow">ITINERARY</div>
+    <h2>일정</h2>
+    <p class="lead">일정을 누르면 고칠 수 있어요. <b>추천 코스</b>로 하루를 통째로 바꾸거나, <b>가볼 곳</b>에서 하나씩 넣을 수 있습니다. 고친 내용은 함께 보는 사람에게 바로 보여요.</p>
+    <div class="namebar" id="namebar" hidden>👋 이름을 알려 주세요. 누가 고쳤는지 표시돼요 <input id="namein" maxlength="20" placeholder="예: 도자"><button type="button" id="namesave">저장</button></div>
+    <div class="daytabs" id="daytabs" role="tablist"></div>
+    <div class="planwrap">
+      <div class="card dayview" id="dayview"></div>
+      <div class="card recs" id="recs"><div class="rectabs" id="rectabs"></div><div class="recbody" id="recbody"></div></div>
+    </div>
+  </section>
 
   <section id="finds">
     <div class="eyebrow">OUR FINDS</div>
@@ -304,31 +436,6 @@
       <div class="gtitle" style="margin-top:0">📝 함께 쓰는 메모</div>
       <textarea class="memo-all" id="memo" placeholder="정할 것, 물어볼 것, 아무거나 적어 두세요."></textarea>
       <div class="small" id="memost" style="margin-top:4px"></div>
-    </div>
-  </section>
-
-  <section id="when">
-    <div class="eyebrow">WHEN</div>
-    <h2>언제 갈까</h2>
-    <p class="lead">주황색 띠가 우리 여행 기간입니다. 출발일을 바꾸면 띠가 움직여 어떤 행사와 겹치는지 보입니다.</p>
-    <div class="card">
-      <div class="gantt"><div class="gtracks" id="gantt"></div></div>
-      <div class="see" id="see"></div>
-    </div>
-    <div class="g2" style="margin-top:14px">
-      <div class="card">
-        <div class="gtitle" style="margin-top:0">1월 기온 (평년, ℃)</div>
-        <div class="temps" id="temps"></div>
-        <p class="small" style="margin:6px 0 0">막대는 아침 최저~낮 최고, 흰 눈금은 하루 평균입니다. 서울보다 조금 더 춥고, 한파 때는 -10℃ 아래로 내려갑니다.</p>
-      </div>
-      <div class="card">
-        <div class="gtitle" style="margin-top:0">겨울 삿포로는 이렇습니다</div>
-        <div class="facts">
-          <div class="fact"><div class="e">❄️</div><div class="n">137cm</div><div class="t">1월 한 달 동안 내리는 눈</div></div>
-          <div class="fact"><div class="e">🌇</div><div class="n">16:30</div><div class="t">해 지는 시각. 17시면 깜깜</div></div>
-          <div class="fact"><div class="e">☀️</div><div class="n">9시간 반</div><div class="t">낮 길이 (해 뜸 7시)</div></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -348,27 +455,6 @@
       <span class="pill">추천안은 가는 편·오는 편 모두 트리니티항공이라 한 항공사에서 왕복으로 살 수 있습니다</span>
       <span class="pill">트리니티항공 = 옛 티웨이항공</span>
     </div></div>
-  </section>
-
-  <section id="map">
-    <div class="eyebrow">ROUTE</div>
-    <h2>이동 약도</h2>
-    <p class="lead">삿포로에 묵으면서 하루씩 다녀오는 구조입니다. 실제 지도가 아닌 약도이고, 주황 숫자는 가는 날입니다.</p>
-    <div class="card map" id="mapbox"></div>
-  </section>
-
-  <section id="plan">
-    <div class="eyebrow">ITINERARY</div>
-    <h2>일정</h2>
-    <p class="lead">띠는 하루의 밝기입니다(하늘색 = 낮, 남색 = 밤). 바깥 구경은 낮에, 야경과 식사는 저녁에 몰았습니다. 파란 글씨를 누르면 지도가 열립니다.</p>
-    <div class="gd" id="days"></div>
-    <div class="gtitle">하루를 바꿔 넣고 싶다면</div>
-    <div class="swap">
-      <div class="card"><div class="e">♨️</div><b>조잔케이 온천 당일치기</b><span>삿포로역에서 버스 60분. 당일 입욕 + 저녁 유키토로. 3박 일정에서 비에이 투어 대신.</span></div>
-      <div class="card"><div class="e">⛷️</div><b>스키 · 눈놀이</b><span>삿포로 테이네(시내에서 40분), 삿포로 국제 스키장. 장비와 옷을 빌릴 수 있습니다.</span></div>
-      <div class="card"><div class="e">🌋</div><b>노보리베츠 온천</b><span>JR 특급 75분. 지옥계곡 산책. 에어리어 패스(4일 ¥10,000)와 비교해 보세요.</span></div>
-      <div class="card"><div class="e">🐧</div><b>아사히야마 동물원</b><span>아사히카와(특급 85분). 겨울에만 하는 펭귄 산책. 비에이 투어에 포함된 상품도 있습니다.</span></div>
-    </div>
   </section>
 
   <section id="book">
@@ -408,6 +494,38 @@
     <div class="g3" id="packs"></div>
   </section>
 
+  <section id="when">
+    <div class="eyebrow">WHEN</div>
+    <h2>언제 갈까</h2>
+    <p class="lead">주황색 띠가 우리 여행 기간입니다. 출발일을 바꾸면 띠가 움직여 어떤 행사와 겹치는지 보입니다.</p>
+    <div class="card">
+      <div class="gantt"><div class="gtracks" id="gantt"></div></div>
+      <div class="see" id="see"></div>
+    </div>
+    <div class="g2" style="margin-top:14px">
+      <div class="card">
+        <div class="gtitle" style="margin-top:0">1월 기온 (평년, ℃)</div>
+        <div class="temps" id="temps"></div>
+        <p class="small" style="margin:6px 0 0">막대는 아침 최저~낮 최고, 흰 눈금은 하루 평균입니다. 서울보다 조금 더 춥고, 한파 때는 -10℃ 아래로 내려갑니다.</p>
+      </div>
+      <div class="card">
+        <div class="gtitle" style="margin-top:0">겨울 삿포로는 이렇습니다</div>
+        <div class="facts">
+          <div class="fact"><div class="e">❄️</div><div class="n">137cm</div><div class="t">1월 한 달 동안 내리는 눈</div></div>
+          <div class="fact"><div class="e">🌇</div><div class="n">16:30</div><div class="t">해 지는 시각. 17시면 깜깜</div></div>
+          <div class="fact"><div class="e">☀️</div><div class="n">9시간 반</div><div class="t">낮 길이 (해 뜸 7시)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="map">
+    <div class="eyebrow">ROUTE</div>
+    <h2>이동 약도</h2>
+    <p class="lead">삿포로에 묵으면서 하루씩 다녀오는 구조입니다. 실제 지도가 아닌 약도이고, 주황 숫자는 가는 날입니다.</p>
+    <div class="card map" id="mapbox"></div>
+  </section>
+
   <section id="food">
     <div class="eyebrow">EAT &amp; SEE</div>
     <h2>맛집 · 둘이 가기 좋은 곳</h2>
@@ -443,6 +561,30 @@
     <a href="https://kr.trip.com/flights/" target="_blank" rel="noopener">항공권 가격 (트립닷컴)</a>
   </footer>
 </div>
+
+<dialog id="idlg"><form method="dialog" id="iform">
+  <h3 id="idlgt">일정 고치기</h3>
+  <div class="row3"><label>날짜 <select name="day"></select></label><label>시작 <input name="time" type="time" required step="300"></label><label>머무는 시간 <select name="dur"><option value="0.5">30분</option><option value="1">1시간</option><option value="1.5">1시간 30분</option><option value="2">2시간</option><option value="2.5">2시간 30분</option><option value="3">3시간</option><option value="3.5">3시간 30분</option><option value="4">4시간</option><option value="5">5시간</option><option value="6.5">반나절 이상</option></select></label></div>
+  <label>아이콘 <input name="e" maxlength="4" style="width:80px"></label>
+  <div class="emojis" id="emojis"></div>
+  <label>무엇을 <input name="title" required maxlength="80" placeholder="예: 오타루 운하 산책"></label>
+  <label>장소 (지도 검색어) <input name="place" maxlength="120" placeholder="예: 小樽運河 또는 오타루 운하"></label>
+  <a id="imap" class="small" target="_blank" rel="noopener" hidden>📍 지도에서 확인</a>
+  <label>메모 <textarea name="note" maxlength="500" placeholder="예약 여부, 주의할 점 등"></textarea></label>
+  <label>링크 (선택) <input name="url" type="url" maxlength="600" placeholder="https://"></label>
+  <div class="btns"><button type="button" id="idel" class="danger">지우기</button><button value="cancel" formnovalidate>닫기</button><button value="ok" class="primary">저장</button></div>
+</form></dialog>
+
+<dialog id="cdlg"><form method="dialog">
+  <h3 id="cdlgt"></h3>
+  <p class="small" id="cdesc" style="margin:0"></p>
+  <ol id="cpreview"></ol>
+  <label>어느 날에 <select id="cday"></select></label>
+  <p class="small" style="margin:0">그날 항공편 일정은 바꾸지 않고 그대로 둡니다.</p>
+  <div class="btns"><button value="cancel" formnovalidate>닫기</button><button value="append">뒤에 더하기</button><button value="replace" class="primary">이 코스로 바꾸기</button></div>
+</form></dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <dialog id="fdlg"><form method="dialog" id="fform">
   <h3 id="fdlgt">찾은 것 추가</h3>
@@ -502,14 +644,19 @@ async function flush() {
   syncLabel();
 }
 // every change goes through here: local copy, this device's cache, and the shared record
+const ownWrites = new Map();
+let lastNote = 0;
 function put(path, value) {
+  ownWrites.set(path, Date.now());
   setAt(store, path, value);
   save();
   if (BASE) { outbox.push([path, value === undefined ? null : value]); pending = outbox.length; syncLabel(); if (outbox.length === 1) flush(); }
 }
 function applyRemote(path, data, patch) {
   const p = path.replace(/^\/+|\/+$/g, '');
+  if (p) noteRemote(p, data);
   if (!p) {
+    gotSnapshot = true;
     if (data == null) { seedRemote(); return; }
     const keep = JSON.parse(JSON.stringify(DEFAULTS));
     if (patch) Object.assign(store, data); else { for (const k of Object.keys(store)) delete store[k]; Object.assign(store, keep, data); }
@@ -518,6 +665,19 @@ function applyRemote(path, data, patch) {
   for (const k of ['amounts', 'checks', 'booked', 'items']) if (!store[k] || typeof store[k] !== 'object') store[k] = {};
   save();
   refreshFromStore();
+}
+function noteRemote(p, data) {
+  // a change that did not come from this screen: say so, briefly
+  const now = Date.now();
+  for (const [k, t] of ownWrites) {
+    if (now - t > 6000) ownWrites.delete(k);
+    else if (p === k || p.startsWith(k + '/') || k.startsWith(p + '/')) return;
+  }
+  if (now - lastNote < 2500) return;
+  const who = data && typeof data === 'object' && data.by ? esc(data.by) + '님이' : '함께 보는 사람이';
+  const what = p.startsWith('plan') ? '일정' : p.startsWith('items') ? '찾은 것' : p.startsWith('memo') ? '메모' : p.startsWith('checks') ? '준비물' : '계획';
+  lastNote = now;
+  setTimeout(() => toast('🔄 ' + who + ' ' + what + josa(what, '을', '를') + ' 고쳤어요'), 50);
 }
 let seeded = false;
 function seedRemote() {
@@ -550,55 +710,139 @@ const md = (d) => `${d.getMonth() + 1}/${d.getDate()}`;
 const fmt = (d) => `${md(d)}(${WD[d.getDay()]})`;
 const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 
-// ---------- itinerary: [hour, icon, time label, title, note] ----------
-const D_ARRIVE = { title: '도착 · 삿포로 시내', items: [
-  [10.3, '✈️', '10:20 출발', '인천 → 신치토세 공항 (13:10 도착)', '추천 항공편 기준. 입국 심사와 짐 찾기에 40분쯤 걸립니다.'],
-  [13.9, '🚆', '14시경', '공항 → 삿포로역', 'JR 쾌속 에어포트 37분, ¥1,230. 호텔에 짐부터 맡깁니다.'],
-  [15.1, '🍛', '늦은 점심', `스프카레 (${map('スープカレー GARAKU 札幌', '가라쿠')} · ${map('Suage+ 札幌', '스아게+')})`, '삿포로 대표 음식. 추운 날 첫 끼로 좋습니다.'],
-  [16.3, '🗼', '해 질 무렵', `${map('大通公園 札幌', '오도리 공원')} · ${map('さっぽろテレビ塔', 'TV탑')} · ${map('札幌市時計台', '시계탑')} · ${map('北海道庁旧本庁舎', '붉은 벽돌 청사')}`, '모두 걸어서 이어집니다. 해 질 무렵 일루미네이션이 켜집니다.'],
-  [18.1, '🍖', '저녁', `징기스칸 (${map('成吉思汗 だるま 本店', '다루마 본점')})`, '양고기 구이. 줄이 길면 예약되는 삿포로 맥주원으로.'],
-  [19.8, '🚡', '밤', `${map('藻岩山ロープウェイ', '모이와산 야경')}`, '"행복의 종"이 있는 전망대. 정상은 매우 춥습니다.'],
-] };
-const D_OTARU = { title: '오타루 당일치기', items: [
-  [9, '🚆', '오전', '삿포로 → 오타루', 'JR 쾌속 약 35분. 진행 방향 오른쪽 자리가 바다 쪽입니다.'],
-  [10.3, '🎁', '오전', `${map('小樽 堺町通り', '사카이마치 거리')} · ${map('小樽オルゴール堂 本館', '오르골당')} · ${map('北一硝子 三号館', '기타이치 유리')}`, '유리 공예와 기념품 거리. 오르골 만들기 체험.'],
-  [12.2, '🍣', '점심', `스시 (${map('小樽 寿司屋通り', '스시야도리')}) 또는 ${map('小樽 三角市場', '삼각시장 해산물 덮밥')}`, ''],
-  [14.2, '🍰', '오후', `${map('ルタオ 本店 小樽', '르타오 본점')} 카페`, '치즈케이크. 2층 카페에서 쉬어 갑니다.'],
-  [16.5, '🌉', '해 질 무렵', `${map('小樽運河', '오타루 운하')}`, '가스등이 켜지는 16시 반~17시가 가장 예쁩니다.'],
-  [18.7, '🍜', '저녁', `미소 라멘 (${map('すみれ 札幌すすきの店', '스미레')} · ${map('信玄 南6条店', '신겐')})`, '삿포로로 돌아와서.'],
-  [20.6, '🍨', '밤', `시메 파르페 (${map('パフェ、珈琲、酒、佐藤 札幌', '사토')} · ${map('Parfaiteria PaL 札幌', '파르페테리아 팔')})`, '밤을 파르페로 마무리하는 삿포로 문화.'],
-] };
-const D_BIEI = { title: '비에이 · 후라노 버스 투어', items: [
-  [8, '🚌', '아침 8시경', '삿포로 시내 집합', '한국어 가이드 투어. 약 10~11시간. 눈길 운전은 위험해 렌터카보다 투어를 권합니다.'],
-  [11.5, '🌲', '낮', '크리스마스 나무 · 흰수염 폭포 · 청의 호수', '설원 위 나무 한 그루, 얼지 않는 푸른 폭포.'],
-  [15, '🏡', '오후', '닝구르 테라스 (후라노)', '숲속 통나무집 공방 거리. 해가 지면 조명이 켜집니다.'],
-  [19, '🚌', '저녁 7시경', '삿포로 도착', ''],
-  [20.4, '🦀', '저녁', `게 요리 (${map('かに本家 札幌駅前本店', '카니혼케')}) 또는 회전초밥 (${map('根室花まる JRタワーステラプレイス店', '네무로 하나마루')})`, '카니혼케는 예약 권장. 기념일 저녁으로 좋습니다.'],
-] };
-const D_ONSEN = { title: '시내 오전 · 조잔케이 온천 료칸', items: [
-  [10, '🍪', '오전', `${map('白い恋人パーク', '시로이 코이비토 파크')}`, '과자 공장 테마파크. 쿠키 만들기 체험.'],
-  [12.2, '🍺', '점심', `${map('サッポロビール博物館', '삿포로 맥주 박물관')}`, '시음과 징기스칸 점심.'],
-  [15, '🚌', '오후 3시경', '조잔케이로 이동', '삿포로역 앞에서 버스 60분. 료칸 송영 버스가 있는지 확인하세요.'],
-  [17.6, '♨️', '저녁', '료칸 가이세키 · 온천', '전세탕(貸切風呂)이 있는 곳이면 둘이 함께 들어갈 수 있습니다.'],
-  [19.8, '🏮', '밤 18:00~21:30', `${map('定山渓神社', '유키토로 (조잔케이 신사)')}`, '눈 속 조명 산책. 신사 야간 참배는 조잔케이 숙박객만 가능합니다.'],
-] };
-const D_LEAVE = { title: '마지막 하루 · 저녁 비행기', items: [
-  [8, '🐟', '아침', `${map('二条市場 札幌', '니조 시장')} 해산물 덮밥`, '아침 7시부터. 성게·연어알 덮밥. 체크아웃하고 짐은 호텔이나 역 코인로커에.'],
-  [10, '🍪', '오전', `${map('白い恋人パーク', '시로이 코이비토 파크')}`, '과자 공장 테마파크. 쿠키 만들기 체험.'],
-  [12.4, '🛍️', '점심', `${map('JRタワー 札幌ステラプレイス', 'JR 타워')} · ${map('狸小路商店街', '다누키코지 상점가')}`, '점심과 드럭스토어·과자 쇼핑.'],
-  [15, '🚆', '15시', '삿포로역 → 신치토세 공항', '눈으로 JR이 늦을 수 있습니다. 16시까지 공항 도착이 목표.'],
-  [16.4, '🍫', '공항', '라멘 도장 · 로이스 초콜릿 월드', '국내선 터미널 3층. 국제선과 이어져 있습니다.'],
-  [18.3, '✈️', '18:20 출발', '신치토세 → 인천 (21:40 도착)', '공항철도 막차 전에 도착합니다.'],
-] };
-const D_LEAVE_ONSEN = { title: '아침 온천 · 눈축제 첫날 · 귀국', items: [
-  [7.5, '♨️', '아침', '아침 온천 · 료칸 조식', '눈 내리는 노천탕은 아침이 가장 좋습니다.'],
-  [10, '🚌', '오전 10시경', '조잔케이 → 삿포로역', '버스 60분. 짐은 역 코인로커에.'],
-  [11.6, '⛄', '11시~14시', `${map('さっぽろ雪まつり 大通会場', '삿포로 눈축제 첫날 (오도리 공원)')}`, '2/4가 눈축제 개막일입니다. 대형 눈 조각과 포장마차 점심. 오도리역에서 바로입니다.'],
-  [14.2, '🛍️', '오후', `${map('JRタワー 札幌ステラプレイス', 'JR 타워')} 쇼핑`, '선물 쇼핑 후 짐을 찾습니다.'],
-  [15, '🚆', '15시', '삿포로역 → 신치토세 공항', '눈으로 JR이 늦을 수 있습니다. 16시까지 공항 도착이 목표.'],
-  [18.3, '✈️', '18:20 출발', '신치토세 → 인천 (21:40 도착)', ''],
-] };
-const plan = () => (Number(store.nights) === 4 ? [D_ARRIVE, D_OTARU, D_BIEI, D_ONSEN, D_LEAVE_ONSEN] : [D_ARRIVE, D_OTARU, D_BIEI, D_LEAVE]);
+// ---------- itinerary data: courses (whole days) and spots (single stops) ----------
+// An item is { h: hour as a number (10.5 = 10:30), e: emoji, title, place: map search words, note }
+const P = (h, e, title, place, note, dur) => ({ h, e, title, place: place || '', note: note || '', dur: dur || 1 });
+const COURSES = [
+  { id: 'arrive', e: '✈️', name: '도착 · 시내 첫 산책', area: '삿포로 시내', tag: '첫날', desc: '오전 비행기로 와서 오후부터 시내를 걷고, 밤엔 야경.', items: [
+    P(10.33, '✈️', '인천 → 신치토세 (13:10 도착)', '', '추천 항공편 트리니티항공 10:20. 입국 심사와 짐 찾기에 40분쯤 걸립니다.', 3.5),
+    P(14, '🚆', '공항 → 삿포로역', '新千歳空港駅', 'JR 쾌속 에어포트 37분, ¥1,230. 호텔에 짐부터 맡깁니다.', 1),
+    P(15, '🍛', '늦은 점심 · 스프카레', 'スープカレー GARAKU 札幌', '삿포로 대표 음식. 가라쿠, 스아게+가 유명합니다.'),
+    P(16.25, '🗼', '오도리 공원 · TV탑 · 시계탑', '大通公園 札幌', '모두 걸어서 이어집니다. 해 질 무렵 일루미네이션이 켜집니다.'),
+    P(18, '🍖', '저녁 · 징기스칸', '成吉思汗 だるま 本店', '양고기 구이. 줄이 길면 예약되는 삿포로 맥주원으로.'),
+    P(19.75, '🚡', '모이와산 야경', '藻岩山ロープウェイ', '"행복의 종"이 있는 전망대. 정상은 매우 춥습니다.'),
+  ] },
+  { id: 'otaru', e: '🌉', name: '오타루 당일치기', area: '오타루', tag: '인기', desc: '유리 공예 거리와 운하. 해 질 무렵 가스등이 켜질 때가 하이라이트.', items: [
+    P(9, '🚆', '삿포로 → 오타루', '小樽駅', 'JR 쾌속 약 35분. 진행 방향 오른쪽 자리가 바다 쪽입니다.'),
+    P(10.5, '🎁', '사카이마치 거리 · 오르골당', '小樽オルゴール堂 本館', '유리 공예와 기념품 거리. 오르골 만들기 체험.'),
+    P(12.25, '🍣', '점심 · 스시야도리 또는 삼각시장', '小樽 三角市場', '해산물 덮밥이나 스시.'),
+    P(14.25, '🍰', '르타오 본점 카페', 'ルタオ 本店 小樽', '치즈케이크. 2층 카페에서 쉬어 갑니다.'),
+    P(16.5, '🌉', '오타루 운하', '小樽運河', '가스등이 켜지는 16시 반~17시가 가장 예쁩니다.'),
+    P(18.75, '🍜', '저녁 · 미소 라멘', 'すみれ 札幌すすきの店', '삿포로로 돌아와서. 스미레, 신겐이 유명합니다.'),
+    P(20.5, '🍨', '시메 파르페', 'パフェ、珈琲、酒、佐藤 札幌', '밤을 파르페로 마무리하는 삿포로 문화.'),
+  ] },
+  { id: 'biei', e: '🌲', name: '비에이 · 후라노 버스 투어', area: '비에이·후라노', tag: '설경', desc: '한국어 가이드 투어로 설원의 나무, 흰수염 폭포, 청의 호수.', items: [
+    P(8, '🚌', '삿포로 시내 집합', '', '한국어 가이드 투어. 약 10~11시간. 눈길 운전은 위험해 렌터카보다 투어를 권합니다.', 3.5),
+    P(11.5, '🌲', '크리스마스 나무 · 흰수염 폭포 · 청의 호수', '白ひげの滝', '설원 위 나무 한 그루, 얼지 않는 푸른 폭포.', 3.5),
+    P(15, '🏡', '닝구르 테라스', 'ニングルテラス', '숲속 통나무집 공방 거리. 해가 지면 조명이 켜집니다.', 4),
+    P(19, '🚌', '삿포로 도착', '', ''),
+    P(20.5, '🦀', '저녁 · 게 요리', 'かに本家 札幌駅前本店', '카니혼케는 예약 권장. 기념일 저녁으로 좋습니다.'),
+  ] },
+  { id: 'onsen', e: '♨️', name: '조잔케이 온천 1박', area: '조잔케이', tag: '료칸', desc: '오전엔 시내, 오후에 온천 마을로. 밤엔 눈 속 조명 산책.', items: [
+    P(10, '🍪', '시로이 코이비토 파크', '白い恋人パーク', '과자 공장 테마파크. 쿠키 만들기 체험.', 2),
+    P(12.25, '🍺', '삿포로 맥주 박물관', 'サッポロビール博物館', '시음과 징기스칸 점심.', 2),
+    P(15, '🚌', '조잔케이로 이동', '定山渓温泉', '삿포로역 앞에서 버스 60분. 료칸 송영 버스가 있는지 확인하세요.', 2.5),
+    P(17.5, '♨️', '료칸 가이세키 · 온천', '', '전세탕(貸切風呂)이 있는 곳이면 둘이 함께 들어갈 수 있습니다.', 2),
+    P(19.75, '🏮', '유키토로 (조잔케이 신사)', '定山渓神社', '1/20~2/28, 18:00~21:30. 신사 야간 참배는 조잔케이 숙박객만.'),
+  ] },
+  { id: 'festival_leave', e: '⛄', name: '아침 온천 · 눈축제 · 귀국', area: '조잔케이 → 시내', tag: '마지막 날', desc: '2/4 눈축제 개막일. 저녁 비행기 전까지 눈축제를 봅니다.', items: [
+    P(7.5, '♨️', '아침 온천 · 료칸 조식', '', '눈 내리는 노천탕은 아침이 가장 좋습니다.'),
+    P(10, '🚌', '조잔케이 → 삿포로역', '', '버스 60분. 짐은 역 코인로커에.', 1.5),
+    P(11.5, '⛄', '삿포로 눈축제 (오도리 공원)', 'さっぽろ雪まつり 大通会場', '대형 눈 조각과 포장마차 점심. 오도리역에서 바로입니다.', 2.5),
+    P(14.25, '🛍️', 'JR 타워 쇼핑', 'JRタワー 札幌ステラプレイス', '선물 쇼핑 후 짐을 찾습니다.'),
+    P(15, '🚆', '삿포로역 → 신치토세 공항', '', '눈으로 JR이 늦을 수 있습니다. 16시까지 공항 도착이 목표.'),
+    P(18.33, '✈️', '신치토세 → 인천 (21:40 도착)', '', '추천 항공편 트리니티항공 18:20.'),
+  ] },
+  { id: 'leave', e: '🛍️', name: '마지막 하루 · 저녁 비행기', area: '삿포로 시내', tag: '마지막 날', desc: '시장 아침, 과자 공장, 쇼핑하고 저녁 비행기.', items: [
+    P(8, '🐟', '니조 시장 해산물 덮밥', '二条市場 札幌', '아침 7시부터. 체크아웃하고 짐은 호텔이나 역 코인로커에.'),
+    P(10, '🍪', '시로이 코이비토 파크', '白い恋人パーク', '과자 공장 테마파크. 쿠키 만들기 체험.', 2),
+    P(12.5, '🛍️', 'JR 타워 · 다누키코지 쇼핑', '狸小路商店街', '점심과 드럭스토어·과자 쇼핑.'),
+    P(15, '🚆', '삿포로역 → 신치토세 공항', '', '16시까지 공항 도착이 목표.'),
+    P(16.5, '🍫', '공항 라멘 도장 · 로이스 초콜릿 월드', 'ロイズ チョコレートワールド', '국내선 터미널 3층. 국제선과 이어져 있습니다.'),
+    P(18.33, '✈️', '신치토세 → 인천 (21:40 도착)', '', '추천 항공편 트리니티항공 18:20.'),
+  ] },
+  { id: 'city_slow', e: '☕', name: '시내 느긋한 하루', area: '삿포로 시내', tag: '여유', desc: '신궁 산책, 점프대 전망, 카페, 밤엔 스스키노.', items: [
+    P(9.5, '⛩️', '홋카이도 신궁', '北海道神宮', '눈 덮인 숲길 산책. 마루야마 공원과 붙어 있습니다.'),
+    P(11.5, '☕', '모리히코 본점 카페', '森彦 本店', '오래된 민가를 고친 카페. 둘이 쉬기 좋습니다.'),
+    P(13.5, '🎿', '오쿠라야마 점프대 전망대', '大倉山ジャンプ競技場', '스키 점프대 꼭대기에서 시내 전망. 리프트로 올라갑니다.', 2),
+    P(16, '🧈', '롯카테이 본점', '六花亭 札幌本店', '버터샌드. 2층 카페.'),
+    P(18.5, '🦀', '저녁 · 게 요리 또는 회전초밥', 'かに本家 札幌駅前本店', ''),
+    P(20.5, '🌃', '스스키노 · 라멘 요코초', '元祖さっぽろラーメン横丁', '밤의 번화가. 좁은 골목에 라멘집이 모여 있습니다.'),
+  ] },
+  { id: 'shikotsu', e: '🧊', name: '시코츠호 빙도 축제', area: '근교', tag: '1/30~2/23', desc: '얼음 조각 축제. 해 질 무렵 조명이 켜질 때 가장 예쁩니다.', items: [
+    P(10, '🛍️', '오전 시내 · 쇼핑', '狸小路商店街', ''),
+    P(12.5, '🍛', '점심 · 스프카레', 'Suage+ 札幌', ''),
+    P(14, '🚌', '시코츠호로 이동', '支笏湖温泉', '신치토세 공항이나 삿포로에서 버스. 운행 시간 확인 필수.', 2),
+    P(16, '🧊', '시코츠호 빙도 축제', '千歳・支笏湖氷濤まつり', '1/30~2/23. 밤에는 조명이 켜집니다.', 3.5),
+    P(19.5, '🚌', '삿포로로 돌아오기', '', ''),
+  ] },
+  { id: 'ski', e: '⛷️', name: '스키 · 눈놀이 하루', area: '근교', tag: '체험', desc: '시내에서 40분. 장비와 옷을 빌릴 수 있어 빈손으로 가도 됩니다.', items: [
+    P(8.5, '🚌', '삿포로 테이네로 이동', 'サッポロテイネ', '셔틀버스나 투어 상품으로.'),
+    P(9.5, '⛷️', '스키 · 스노보드 (강습 가능)', 'サッポロテイネ', '초보는 반나절 강습을 권합니다.', 6.5),
+    P(16, '♨️', '온천에서 몸 녹이기', '', '시내 호텔 대욕장이나 근처 온천.'),
+    P(19, '🍖', '저녁 · 징기스칸', 'サッポロビール園', '삿포로 맥주원. 예약 권장.'),
+  ] },
+  { id: 'asahiyama', e: '🐧', name: '아사히야마 동물원', area: '근교', tag: '겨울 한정', desc: '겨울에만 하는 펭귄 산책. JR 특급 85분.', items: [
+    P(8.5, '🚆', '삿포로 → 아사히카와', '旭川駅', 'JR 특급 약 85분.', 2),
+    P(10.5, '🐧', '아사히야마 동물원 · 펭귄 산책', '旭山動物園', '펭귄 산책은 보통 11시, 14시 30분. 현장 확인.', 3.5),
+    P(14, '🍜', '아사히카와 쇼유 라멘', 'あさひかわラーメン村', ''),
+    P(17, '🚆', '삿포로로 돌아오기', '', ''),
+  ] },
+  { id: 'noboribetsu', e: '🌋', name: '노보리베츠 온천 당일', area: '근교', tag: '온천', desc: '지옥계곡 산책과 유황 온천. JR 특급 75분.', items: [
+    P(8.5, '🚆', '삿포로 → 노보리베츠', '登別駅', 'JR 특급 약 75분, 역에서 버스 15분.', 2),
+    P(10.5, '🌋', '지옥계곡 산책', '登別地獄谷', '김이 피어오르는 유황 계곡.'),
+    P(13, '♨️', '당일 온천', '登別温泉', '대형 호텔 온천을 당일 입욕으로.', 3),
+    P(16, '🚆', '삿포로로 돌아오기', '', ''),
+  ] },
+];
+const SPOTS = [
+  { e: '🌳', name: '오도리 공원', area: '시내', cat: 'see', h: 15, dur: 1, place: '大通公園 札幌', note: '시내 한가운데 공원. 겨울엔 일루미네이션.' },
+  { e: '🗼', name: '삿포로 TV탑 전망대', area: '시내', cat: 'night', h: 17, dur: 0.75, place: 'さっぽろテレビ塔', note: '오도리 공원 일루미네이션을 위에서.' },
+  { e: '🕰️', name: '시계탑', area: '시내', cat: 'see', h: 11, dur: 0.5, place: '札幌市時計台', note: '삿포로의 상징. 사진만 찍고 지나가도 됩니다.' },
+  { e: '🚡', name: '모이와산 야경', area: '시내', cat: 'night', h: 19.5, dur: 1.5, place: '藻岩山ロープウェイ', note: '일본 신 3대 야경. 행복의 종.' },
+  { e: '🏙️', name: 'JR 타워 전망대 T38', area: '시내', cat: 'night', h: 18.5, dur: 1, place: 'JRタワー展望室 T38', note: '역 바로 위. 날씨 나쁜 날의 야경.' },
+  { e: '⛩️', name: '홋카이도 신궁', area: '시내', cat: 'see', h: 9.5, dur: 1.5, place: '北海道神宮', note: '눈 덮인 숲길 산책.' },
+  { e: '🎿', name: '오쿠라야마 점프대 전망대', area: '시내', cat: 'see', h: 13.5, dur: 1.5, place: '大倉山ジャンプ競技場', note: '스키 점프대 꼭대기에서 시내 전망.' },
+  { e: '🍪', name: '시로이 코이비토 파크', area: '시내', cat: 'fun', h: 10, dur: 2, place: '白い恋人パーク', note: '과자 공장. 쿠키 만들기 체험.' },
+  { e: '🍺', name: '삿포로 맥주 박물관', area: '시내', cat: 'fun', h: 12, dur: 1.5, place: 'サッポロビール博物館', note: '붉은 벽돌 건물. 시음 가능.' },
+  { e: '🛷', name: '모에레누마 공원 눈놀이', area: '시내', cat: 'fun', h: 13, dur: 2, place: 'モエレ沼公園', note: '겨울엔 썰매 언덕. 둘이 놀기 좋습니다.' },
+  { e: '🚋', name: '노면전차 한 바퀴', area: '시내', cat: 'fun', h: 16, dur: 1, place: '札幌市電 すすきの', note: '눈 오는 시내를 창밖으로.' },
+  { e: '⛄', name: '삿포로 눈축제', area: '시내', cat: 'see', h: 11, dur: 2.5, place: 'さっぽろ雪まつり 大通会場', note: '2/4~2/11. 대형 눈 조각.' },
+  { e: '🛍️', name: '다누키코지 상점가', area: '시내', cat: 'shop', h: 14, dur: 1.5, place: '狸小路商店街', note: '드럭스토어·기념품. 지붕이 있어 눈 와도 OK.' },
+  { e: '🌃', name: '스스키노 · 라멘 요코초', area: '시내', cat: 'night', h: 21, dur: 1, place: '元祖さっぽろラーメン横丁', note: '밤의 번화가와 라멘 골목.' },
+  { e: '🐟', name: '니조 시장 해산물 덮밥', area: '시내', cat: 'food', h: 8, dur: 1, place: '二条市場 札幌', note: '아침 7시부터. 성게·연어알.' },
+  { e: '🍛', name: '스프카레', area: '시내', cat: 'food', h: 12.5, dur: 1, place: 'スープカレー GARAKU 札幌', note: '가라쿠 · 스아게+ · 사무라이.' },
+  { e: '🍖', name: '징기스칸', area: '시내', cat: 'food', h: 18, dur: 1.5, place: '成吉思汗 だるま 本店', note: '다루마 본점 또는 삿포로 맥주원.' },
+  { e: '🍜', name: '미소 라멘 스미레', area: '시내', cat: 'food', h: 19, dur: 1, place: 'すみれ 札幌すすきの店', note: '진한 미소 라멘.' },
+  { e: '🦀', name: '게 요리 카니혼케', area: '시내', cat: 'food', h: 18.5, dur: 2, place: 'かに本家 札幌駅前本店', note: '기념일 저녁. 예약 권장.' },
+  { e: '🍣', name: '회전초밥 네무로 하나마루', area: '시내', cat: 'food', h: 12, dur: 1, place: '根室花まる JRタワーステラプレイス店', note: '대기표부터 뽑으세요.' },
+  { e: '🍨', name: '시메 파르페', area: '시내', cat: 'cafe', h: 21, dur: 1, place: 'パフェ、珈琲、酒、佐藤 札幌', note: '밤에 먹는 파르페.' },
+  { e: '🧈', name: '롯카테이 본점 카페', area: '시내', cat: 'cafe', h: 15, dur: 1, place: '六花亭 札幌本店', note: '버터샌드와 디저트.' },
+  { e: '☕', name: '모리히코 본점', area: '시내', cat: 'cafe', h: 15, dur: 1, place: '森彦 本店', note: '민가를 고친 분위기 좋은 카페.' },
+  { e: '🍦', name: '키노토야 치즈 타르트', area: '시내', cat: 'cafe', h: 15.5, dur: 0.5, place: 'きのとや 大通公園店', note: '갓 구운 치즈 타르트.' },
+  { e: '🌉', name: '오타루 운하', area: '오타루', cat: 'night', h: 16.5, dur: 1, place: '小樽運河', note: '해 질 무렵 가스등.' },
+  { e: '🎁', name: '오타루 오르골당', area: '오타루', cat: 'shop', h: 10.5, dur: 1.5, place: '小樽オルゴール堂 本館', note: '오르골 만들기 체험.' },
+  { e: '🍰', name: '르타오 본점', area: '오타루', cat: 'cafe', h: 14, dur: 1, place: 'ルタオ 本店 小樽', note: '치즈케이크.' },
+  { e: '🚡', name: '덴구야마 로프웨이 야경', area: '오타루', cat: 'night', h: 17.5, dur: 1.5, place: '天狗山ロープウェイ', note: '오타루 항구 야경. 운행일 확인.' },
+  { e: '🏮', name: '조잔케이 유키토로', area: '조잔케이', cat: 'night', h: 19.5, dur: 1.5, place: '定山渓神社', note: '1/20~2/28, 18:00~21:30.' },
+  { e: '♨️', name: '조잔케이 당일 온천', area: '조잔케이', cat: 'onsen', h: 14, dur: 2, place: '定山渓温泉', note: '버스 60분. 당일 입욕 가능한 호텔 많음.' },
+  { e: '🧊', name: '시코츠호 빙도 축제', area: '근교', cat: 'see', h: 16, dur: 3, place: '千歳・支笏湖氷濤まつり', note: '1/30~2/23. 저녁 조명.' },
+  { e: '🍫', name: '공항 로이스 초콜릿 월드', area: '공항', cat: 'shop', h: 16.5, dur: 1, place: 'ロイズ チョコレートワールド', note: '출국 전 선물 쇼핑.' },
+];
+const SPOT_CATS = { all: '전체', see: '볼거리', night: '야경', food: '먹거리', cafe: '카페·디저트', fun: '체험', shop: '쇼핑', onsen: '온천' };
+const defaultCourses = (n) => (n >= 4 ? ['arrive', 'otaru', 'biei', 'onsen', 'festival_leave'] : ['arrive', 'otaru', 'biei', 'leave']);
+function courseDay(cid, dayIdx) {
+  const c = COURSES.find((x) => x.id === cid);
+  const items = {};
+  c.items.forEach((it, i) => { items['c' + dayIdx + '_' + cid.slice(0, 4) + i] = { ...it }; });
+  return { title: c.name, items };
+}
+function defaultPlan(n) {
+  const days = {};
+  defaultCourses(n).forEach((cid, i) => { days['d' + i] = courseDay(cid, i); });
+  return { days };
+}
+
 
 // ---------- flights (trip.com, checked 2026-12-04 17:45, per adult, nonstop, 15kg bag) ----------
 const FARES = [['2027-01-24', 507100], ['2027-01-25', 562600], ['2027-01-26', 570400], ['2027-01-27', 557200], ['2027-01-28', 535500], ['2027-01-29', 512300], ['2027-01-30', 476300], ['2027-01-31', 482400],
@@ -809,10 +1053,7 @@ function render() {
 
   renderGantt(); renderFlights(); renderTemps(); renderMap();
 
-  const hp = (h) => ((h - 6) / 17) * 100;
-  $('#days').innerHTML = plan().map((d, i) => `<div class="card day"><div class="date">${i + 1}일째 · ${fmt(dayOf(i))}</div><h3>${d.title}</h3>
-    <div class="ruler">${d.items.map((it) => `<div class="pin" style="left:${hp(it[0])}%" title="${it[2]}">${it[1]}</div>`).join('')}${[6, 9, 12, 15, 18, 21].map((h) => `<div class="hr" style="left:${hp(h)}%">${h}시</div>`).join('')}</div>
-    <ul class="stops">${d.items.map((it) => `<li><div class="e">${it[1]}</div><div><div class="t">${it[2]}</div><div class="h">${it[3]}</div>${it[4] ? `<div class="d">${it[4]}</div>` : ''}</div></li>`).join('')}</ul></div>`).join('');
+  renderPlan();
 
   const t0 = today();
   $('#steps').innerHTML = BOOK.map((x) => {
@@ -947,6 +1188,236 @@ for (let i = 0; i < 46; i++) {
   f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;opacity:${0.35 + Math.random() * 0.55};animation-duration:${7 + Math.random() * 9}s;animation-delay:${-Math.random() * 16}s`;
   hero.appendChild(f);
 }
+// ---------- itinerary editor ----------
+const EMOJIS = ['✈️', '🚆', '🚌', '🚶', '🏨', '♨️', '🍛', '🍜', '🍣', '🍖', '🦀', '🐟', '🍨', '☕', '🍰', '🍺', '🗼', '🌉', '🚡', '🏮', '⛄', '🧊', '🛍️', '🎁', '📷', '🌳', '⛩️', '⛷️', '🐧', '🌋', '🎿', '📌'];
+const ui = { day: Number(sessionStorage.getItem('sap_day') || 0), rec: sessionStorage.getItem('sap_rec') || 'courses', cat: 'all', gap: null, edit: null, course: null };
+let gotSnapshot = false;
+const josa = (w, a, b) => { const c = String(w).trim().slice(-1).charCodeAt(0); if (c < 0xac00 || c > 0xd7a3) return a + '(' + b + ')'; return (c - 0xac00) % 28 ? a : b; };
+const hhmm = (h) => { const hh = Math.floor(h + 1e-6), mm = Math.round((h - hh) * 60); return String(hh).padStart(2, '0') + ':' + String(mm === 60 ? 0 : mm).padStart(2, '0'); };
+const fromHHMM = (s) => { const [a, b] = String(s || '').split(':').map(Number); return Number.isFinite(a) ? a + (b || 0) / 60 : null; };
+const me = () => localStorage.getItem('sapporo_me') || '';
+const nDays = () => Number(store.nights) + 1;
+const dayRec = (i) => store.plan?.days?.['d' + i] || null;
+const dayItems = (i) => Object.entries(dayRec(i)?.items || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => a.h - b.h);
+const mapUrl = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const newId = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+
+function ensurePlan() {
+  // first visit of the shared record (or a device with no record): start from the recommended days
+  if (store.plan || (BASE && !gotSnapshot)) return;
+  put('plan', defaultPlan(Number(store.nights)));
+}
+
+// ---------- toasts ----------
+function toast(msg, action, fn, ms = 4200) {
+  const box = $('#toasts'), t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span>${msg}</span>` + (action ? `<button type="button">${esc(action)}</button>` : '');
+  if (action) t.querySelector('button').onclick = () => { fn(); t.remove(); };
+  box.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('in'));
+  setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 300); }, ms);
+}
+
+// ---------- gaps: free daytime stretches worth filling ----------
+function gapsOf(items) {
+  const out = [];
+  for (let k = 0; k < items.length - 1; k++) {
+    const a = items[k], b = items[k + 1];
+    const from = a.h + (a.dur || 1), to = b.h;
+    if (to - from >= 1.75 && from >= 8 && from <= 21) out.push({ after: a.id, from, to: Math.min(to, 22) });
+  }
+  const last = items[items.length - 1];
+  const lastEnd = last ? last.h + (last.dur || 1) : 0;
+  if (last && last.e !== '✈️' && lastEnd <= 19) out.push({ after: last.id, from: lastEnd, to: 21.5 });
+  if (!items.length) out.push({ after: null, from: 9, to: 21 });
+  return out;
+}
+function freeHour(i, h, dur = 1) {
+  const items = dayItems(i);
+  let t = Math.round(h * 4) / 4;
+  for (let n = 0; n < 40 && items.some((x) => Math.abs(x.h - t) < Math.min(0.5, dur)); n++) t += 0.25;
+  return Math.min(t, 23.5);
+}
+
+// ---------- writes ----------
+function addItem(i, it, quiet) {
+  const id = newId();
+  const v = { h: it.h, dur: it.dur || 1, e: it.e || '📌', title: it.title, place: it.place || '', note: it.note || '', url: it.url || '', by: me(), at: Date.now() };
+  if (!dayRec(i)) put('plan/days/d' + i + '/title', it.dayTitle || '새 일정');
+  put('plan/days/d' + i + '/items/' + id, v);
+  render();
+  if (!quiet) toast(`${esc(v.e)} <b>${esc(v.title)}</b>${josa(v.title, '을', '를')} ${i + 1}일째 ${hhmm(v.h)}에 넣었어요`, '시간 고치기', () => openItem(i, id));
+  return id;
+}
+function removeItem(i, id) {
+  const before = dayRec(i)?.items?.[id];
+  if (!before) return;
+  put('plan/days/d' + i + '/items/' + id, null);
+  render();
+  toast(`<b>${esc(before.title)}</b>${josa(before.title, '을', '를')} 지웠어요`, '되돌리기', () => { put('plan/days/d' + i + '/items/' + id, before); render(); }, 6000);
+}
+function applyCourse(i, cid, mode) {
+  const c = COURSES.find((x) => x.id === cid);
+  const prev = dayRec(i);
+  const keep = mode === 'replace' ? Object.fromEntries(Object.entries(prev?.items || {}).filter(([, v]) => v.e === '✈️')) : { ...(prev?.items || {}) };
+  const keepFlights = Object.values(keep).filter((v) => v.e === '✈️').length;
+  const items = { ...keep };
+  for (const it of c.items) {
+    if (it.e === '✈️' && keepFlights) continue;      // the day's own flight stays
+    items[newId()] = { ...it, by: me(), at: Date.now() };
+  }
+  put('plan/days/d' + i, { title: mode === 'replace' ? c.name : (prev?.title || c.name), items });
+  ui.day = i; sessionStorage.setItem('sap_day', i);
+  render();
+  toast(`${c.e} <b>${esc(c.name)}</b>${josa(c.name, '을', '를')} ${i + 1}일째에 ${mode === 'replace' ? '넣었어요' : '더했어요'}`, '되돌리기', () => { put('plan/days/d' + i, prev || null); render(); }, 7000);
+}
+
+// ---------- render ----------
+function renderPlan() {
+  ensurePlan();
+  const n = nDays();
+  if (ui.day !== 'all' && ui.day >= n) ui.day = 0;
+  $('#daytabs').innerHTML = `<button type="button" class="dtab${ui.day === 'all' ? ' on' : ''}" data-day="all"><b>한눈에</b><span>전체 ${n}일</span></button>` +
+    Array.from({ length: n }, (_, i) => { const d = dayOf(i), r = dayRec(i);
+      return `<button type="button" class="dtab${ui.day === i ? ' on' : ''}" data-day="${i}"><b>${i + 1}일째 · ${md(d)} ${WD[d.getDay()]}</b><span>${esc(r?.title || '비어 있음')}</span></button>`; }).join('');
+  $('#namebar').hidden = !!me();
+  if (ui.day === 'all') { renderOverview(); return; }
+  renderDay(ui.day);
+  renderRecs(ui.day);
+}
+function renderOverview() {
+  $('#dayview').className = 'overview';
+  $('#dayview').innerHTML = Array.from({ length: nDays() }, (_, i) => { const its = dayItems(i), d = dayOf(i);
+    return `<button type="button" class="card ovday" data-day="${i}"><div class="ovtop"><span class="ovn">${i + 1}</span><div><div class="date">${fmt(d)}</div><h3>${esc(dayRec(i)?.title || '비어 있음')}</h3></div></div>
+      <div class="ovchain">${its.map((x) => `<span title="${hhmm(x.h)} ${esc(x.title)}">${esc(x.e)}</span>`).join('') || '<em>아직 일정이 없어요</em>'}</div>
+      <div class="ovmeta">${its.length ? `${its.length}개 · ${hhmm(its[0].h)} ~ ${hhmm(its[its.length - 1].h)}` : ''}<span>열기 →</span></div></button>`; }).join('');
+}
+function renderDay(i) {
+  const its = dayItems(i), r = dayRec(i), d = dayOf(i), gaps = gapsOf(its);
+  const hp = (h) => Math.max(0, Math.min(100, ((h - 6) / 17) * 100));
+  let rows = '';
+  const gapRow = (g) => `<button type="button" class="gaprow${ui.gap && ui.gap.from === g.from && ui.gap.day === i ? ' on' : ''}" data-gap="${g.from}|${g.to}"><span>${hhmm(g.from)} ~ ${hhmm(g.to)} 비어 있어요</span><b>이 시간 추천 보기</b></button>`;
+  if (!its.length) rows = `<div class="emptyday"><div class="e">🗓️</div><b>아직 일정이 없어요</b><span>오른쪽 <b>추천 코스</b>로 하루를 한 번에 채우거나, 아래에서 하나씩 넣어 보세요.</span></div>`;
+  its.forEach((x, k) => {
+    rows += `<div class="tlrow" data-item="${x.id}" tabindex="0" role="button" aria-label="${esc(hhmm(x.h) + ' ' + x.title)} 고치기">
+      <div class="tltime">${hhmm(x.h)}${(x.dur || 1) >= 1.5 ? `<small>~${hhmm(x.h + x.dur)}</small>` : ''}</div><div class="tldot">${esc(x.e)}</div>
+      <div class="tlbody"><div class="tltitle">${esc(x.title)}</div>${x.note ? `<div class="tlnote">${esc(x.note)}</div>` : ''}
+        <div class="tllinks">${x.place ? `<a href="${mapUrl(x.place)}" target="_blank" rel="noopener" data-stop>📍 지도</a>` : ''}${/^https?:\/\//.test(x.url || '') ? `<a href="${esc(x.url)}" target="_blank" rel="noopener" data-stop>🔗 링크</a>` : ''}${x.by ? `<span class="by">${esc(x.by)}</span>` : ''}</div></div>
+      <div class="tledit" aria-hidden="true">✎</div></div>`;
+    const g = gaps.find((gg) => gg.after === x.id);
+    if (g) rows += gapRow(g);
+  });
+  if (!its.length && gaps[0]) rows += gapRow(gaps[0]);
+  $('#dayview').className = 'dayview';
+  $('#dayview').innerHTML = `<div class="dayhead">
+      <div><div class="date">${i + 1}일째 · ${fmt(d)}</div>
+        <h3 class="daytitle"><span id="dtitle">${esc(r?.title || '새 일정')}</span><button type="button" class="ibtn" id="dtitleedit" aria-label="날 제목 고치기">✎</button></h3></div>
+      <div class="dayacts"><button type="button" class="ghost" id="dayreset">기본 일정으로</button><button type="button" class="ghost" id="dayclear">비우기</button></div></div>
+    <div class="ruler">${its.map((x) => `<button type="button" class="pin" style="left:${hp(x.h)}%" data-item="${x.id}" title="${hhmm(x.h)} ${esc(x.title)}">${esc(x.e)}</button>`).join('')}${[6, 9, 12, 15, 18, 21].map((h) => `<div class="hr" style="left:${hp(h)}%">${h}시</div>`).join('')}</div>
+    <div class="tl">${rows}</div>
+    <button type="button" class="addrow" id="additem">＋ 일정 추가</button>`;
+}
+function renderRecs(i) {
+  const its = dayItems(i), has = (s) => its.some((x) => (s.place && x.place === s.place) || x.title.includes(s.name));
+  $('#rectabs').innerHTML = [['courses', '추천 코스'], ['spots', '가볼 곳']].map(([k, n]) => `<button type="button" class="${ui.rec === k ? 'on' : ''}" data-rec="${k}">${n}</button>`).join('');
+  if (ui.rec === 'courses') {
+    $('#recbody').innerHTML = `<p class="rechint">누르면 ${i + 1}일째에 하루 코스를 통째로 넣어요. 그날 항공편은 그대로 둡니다.</p>` + COURSES.map((c) =>
+      `<button type="button" class="course" data-course="${c.id}"><div class="ctop"><span class="ce">${c.e}</span><div><b>${esc(c.name)}</b><span>${esc(c.area)} · ${c.items.length}곳</span></div><span class="ctag">${esc(c.tag)}</span></div>
+        <div class="cdesc">${esc(c.desc)}</div><div class="cchain">${c.items.map((x) => `<span>${x.e}</span>`).join('<i>›</i>')}</div></button>`).join('');
+    return;
+  }
+  let list = SPOTS.filter((s) => ui.cat === 'all' || s.cat === ui.cat);
+  const gap = ui.gap && ui.gap.day === i ? ui.gap : null;
+  if (gap) list = list.filter((s) => s.h >= gap.from - 0.5 && s.h + s.dur <= gap.to + 0.5).sort((a, b) => a.h - b.h);
+  $('#recbody').innerHTML = (gap ? `<div class="gapnote">⏱ <b>${hhmm(gap.from)} ~ ${hhmm(gap.to)}</b> 에 맞는 곳 <button type="button" class="ghost" id="gapclear">전체 보기</button></div>` : '') +
+    `<div class="spotcats">${Object.entries(SPOT_CATS).map(([k, n]) => `<button type="button" class="chipb${ui.cat === k ? ' on' : ''}" data-cat="${k}">${n}</button>`).join('')}</div>` +
+    (list.length ? list.map((s) => { const idx = SPOTS.indexOf(s), inDay = has(s);
+      return `<div class="spot${inDay ? ' in' : ''}"><span class="se">${s.e}</span><div class="sb"><b><a href="${mapUrl(s.place)}" target="_blank" rel="noopener">${esc(s.name)}</a></b><span>${esc(s.area)} · ${hhmm(s.h)}쯤 · ${s.dur < 1 ? s.dur * 60 + '분' : s.dur + '시간'}</span><em>${esc(s.note)}</em></div>
+        ${inDay ? '<span class="sin">✓ 일정에 있음</span>' : `<button type="button" class="sadd" data-spot="${idx}" aria-label="${esc(s.name)} 넣기">＋</button>`}</div>`; }).join('')
+      : `<p class="rechint">이 시간에 맞는 곳이 없어요. 위에서 다른 종류를 골라 보세요.</p>`);
+}
+
+// ---------- item sheet ----------
+const iform = $('#iform');
+$('#emojis').innerHTML = EMOJIS.map((x) => `<button type="button" data-emo="${x}">${x}</button>`).join('');
+function openItem(i, id, preset) {
+  ui.edit = { day: i, id: id || null };
+  const x = id ? dayRec(i).items[id] : { h: preset?.h ?? freeHour(i, 12), e: preset?.e || '📌', title: preset?.title || '', place: preset?.place || '', note: preset?.note || '', url: '' };
+  $('#idlgt').textContent = id ? '일정 고치기' : `${i + 1}일째에 일정 추가`;
+  iform.day.innerHTML = Array.from({ length: nDays() }, (_, k) => `<option value="${k}">${k + 1}일째 · ${fmt(dayOf(k))}</option>`).join('');
+  iform.day.value = i; iform.time.value = hhmm(x.h); iform.dur.value = String(x.dur || 1); if (iform.dur.value === '') iform.dur.value = '1'; iform.e.value = x.e; iform.title.value = x.title; iform.place.value = x.place || ''; iform.note.value = x.note || ''; iform.url.value = x.url || '';
+  $('#idel').hidden = !id;
+  syncEmoji(); updMapLink();
+  $('#idlg').showModal();
+  if (!id) iform.title.focus();
+}
+function syncEmoji() { for (const b of $('#emojis').children) b.classList.toggle('on', b.dataset.emo === iform.e.value); }
+function updMapLink() { const q = iform.place.value.trim(); const a = $('#imap'); a.hidden = !q; a.href = q ? mapUrl(q) : '#'; }
+$('#emojis').addEventListener('click', (e) => { const b = e.target.closest('[data-emo]'); if (b) { iform.e.value = b.dataset.emo; syncEmoji(); } });
+iform.e.addEventListener('input', syncEmoji);
+iform.place.addEventListener('input', updMapLink);
+$('#idel').onclick = () => { const { day, id } = ui.edit; $('#idlg').close('cancel'); removeItem(day, id); };
+$('#idlg').addEventListener('close', () => {
+  if ($('#idlg').returnValue !== 'ok' || !ui.edit) return;
+  const { day, id } = ui.edit, to = Number(iform.day.value), h = fromHHMM(iform.time.value);
+  const title = iform.title.value.trim();
+  if (!title || h == null) return;
+  const v = { h, dur: Number(iform.dur.value) || 1, e: iform.e.value.trim() || '📌', title, place: iform.place.value.trim(), note: iform.note.value.trim(), url: iform.url.value.trim(), by: me() || (id ? dayRec(day).items[id].by || '' : ''), at: Date.now() };
+  if (id && to !== day) put('plan/days/d' + day + '/items/' + id, null);
+  if (!dayRec(to)) put('plan/days/d' + to + '/title', '새 일정');
+  put('plan/days/d' + to + '/items/' + (id || newId()), v);
+  if (to !== day) { ui.day = to; sessionStorage.setItem('sap_day', to); }
+  render();
+  toast(id ? '고쳤어요' : `${esc(v.e)} <b>${esc(v.title)}</b>${josa(v.title, '을', '를')} 넣었어요`);
+});
+
+// ---------- course sheet ----------
+function openCourse(cid) {
+  const c = COURSES.find((x) => x.id === cid);
+  ui.course = cid;
+  $('#cdlgt').innerHTML = `${c.e} ${esc(c.name)}`;
+  $('#cdesc').textContent = c.desc;
+  $('#cpreview').innerHTML = c.items.map((x) => `<li><span>${hhmm(x.h)}</span><b>${x.e}</b>${esc(x.title)}</li>`).join('');
+  const sel = $('#cday');
+  sel.innerHTML = Array.from({ length: nDays() }, (_, k) => `<option value="${k}">${k + 1}일째 · ${fmt(dayOf(k))} · ${esc(dayRec(k)?.title || '비어 있음')}</option>`).join('');
+  sel.value = ui.day === 'all' ? 0 : ui.day;
+  $('#cdlg').showModal();
+}
+$('#cdlg').addEventListener('close', () => {
+  const v = $('#cdlg').returnValue;
+  if (v === 'replace' || v === 'append') applyCourse(Number($('#cday').value), ui.course, v);
+});
+
+// ---------- clicks ----------
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-stop]')) return;                       // map / link inside a row
+  const t = e.target.closest('[data-day],[data-item],[data-gap],[data-rec],[data-cat],[data-spot],[data-course],#gapclear,#additem,#dtitleedit,#dayreset,#dayclear');
+  if (!t) return;
+  const d = t.dataset, i = ui.day;
+  if (d.day !== undefined) { ui.day = d.day === 'all' ? 'all' : Number(d.day); ui.gap = null; sessionStorage.setItem('sap_day', ui.day); renderPlan(); if (t.classList.contains('ovday')) $('#plan').scrollIntoView({ behavior: 'smooth' }); }
+  else if (d.item) openItem(i, d.item);
+  else if (d.gap) { const [a, b] = d.gap.split('|').map(Number); ui.gap = { day: i, from: a, to: b }; ui.rec = 'spots'; ui.cat = 'all'; renderPlan(); if (innerWidth < 900) $('#recs').scrollIntoView({ behavior: 'smooth' }); }
+  else if (d.rec) { ui.rec = d.rec; sessionStorage.setItem('sap_rec', d.rec); renderRecs(i); }
+  else if (d.cat) { ui.cat = d.cat; renderRecs(i); }
+  else if (d.spot) { const s = SPOTS[Number(d.spot)]; const h = ui.gap && ui.gap.day === i ? freeHour(i, Math.max(ui.gap.from, Math.min(s.h, ui.gap.to - s.dur)), s.dur) : freeHour(i, s.h, s.dur); addItem(i, { h, dur: s.dur, e: s.e, title: s.name, place: s.place, note: s.note }); ui.gap = null; renderPlan(); }
+  else if (d.course) openCourse(d.course);
+  else if (t.id === 'gapclear') { ui.gap = null; renderRecs(i); }
+  else if (t.id === 'additem') openItem(i, null);
+  else if (t.id === 'dayreset') { const cid = defaultCourses(Number(store.nights))[i]; if (cid) applyCourse(i, cid, 'replace'); }
+  else if (t.id === 'dayclear') { const prev = dayRec(i); put('plan/days/d' + i, { title: prev?.title || '새 일정', items: {} }); render(); toast(`${i + 1}일째를 비웠어요`, '되돌리기', () => { put('plan/days/d' + i, prev); render(); }, 7000); }
+  else if (t.id === 'dtitleedit') {
+    const h = $('#dtitle'), old = dayRec(i)?.title || '';
+    h.innerHTML = `<input id="dtitlein" maxlength="40" value="${esc(old)}">`; const inp = $('#dtitlein'); inp.focus(); inp.select();
+    const done = (ok) => { const v = inp.value.trim(); if (ok && v && v !== old) put('plan/days/d' + i + '/title', v); render(); };
+    inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') done(true); if (ev.key === 'Escape') done(false); });
+    inp.addEventListener('blur', () => done(true));
+  }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.tlrow')) openItem(ui.day, e.target.dataset.item); });
+$('#namesave').onclick = () => { const v = $('#namein').value.trim(); if (!v) return; localStorage.setItem('sapporo_me', v); toast(`반가워요, <b>${esc(v)}</b>님. 고친 내용에 이름이 표시돼요`); renderPlan(); };
+$('#namein').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#namesave').click(); });
+
 render();
 syncLabel();
 connect();
