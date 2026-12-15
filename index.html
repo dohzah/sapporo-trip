@@ -2,355 +2,375 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c1c38">
 <title>삿포로 겨울 여행</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
     color-scheme: light;
-    --page: #eef3f9; --surface: #fcfcfb; --surface2: #eef1f5; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
-    --line: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6; --accent-soft: #dfeaf9; --ref: #b9bec7;
-    --good: #0ca30c; --warn: #fab219; --critical: #d03b3b; --warn-bg: #fff4d6; --good-bg: #e3f6e3;
+    --page: #f5f6f8; --surface: #ffffff; --surface2: #f1f3f6; --ink: #14171c; --ink2: #59616d; --muted: #8b939e;
+    --line: #e5e8ed; --axis: #cfd4db; --accent: #2a78d6; --accent-soft: #e8f1fc; --ref: #c3c9d1;
+    --good: #0ca30c; --warn: #fab219; --critical: #d03b3b; --warn-bg: #fff5d9; --good-bg: #e4f6e4;
     --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100; --c5: #e87ba4; --c6: #008300; --c7: #6250d6;
-    --night: #17355e; --day: #cfe6fb; --dusk: #f3a66b;
+    --shadow: 0 1px 2px #1018280a, 0 1px 3px #1018280f; --r: 16px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --page: #0d0d0d; --surface: #1a1a19; --surface2: #242423; --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
-      --line: #2c2c2a; --axis: #383835; --accent: #3987e5; --accent-soft: #17273d; --ref: #55585e;
+      --page: #0e1013; --surface: #17191e; --surface2: #20232a; --ink: #f1f3f5; --ink2: #a9b0ba; --muted: #7b828c;
+      --line: #282c34; --axis: #3a3f49; --accent: #3987e5; --accent-soft: #162943; --ref: #4b515b;
       --warn-bg: #2e2710; --good-bg: #12290f;
       --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500; --c5: #d55181; --c6: #008300; --c7: #9085e9;
+      --shadow: none;
     }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.6 "Pretendard Variable", Pretendard, -apple-system, system-ui, "Segoe UI", "Malgun Gothic", sans-serif; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-
-  /* hero */
-  .hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #0c1c38 0%, #17355e 55%, #2b5a94 100%); }
-  .hero .inner { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-top: 38px; padding-bottom: 150px; flex-wrap: wrap; }
-  .hero h1 { margin: 0; font-size: 40px; letter-spacing: -.03em; line-height: 1.15; }
-  .hero .sub { margin: 6px 0 0; opacity: .85; font-size: 15px; }
-  .route { display: inline-flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; background: #ffffff1c; border: 1px solid #ffffff33; border-radius: 30px; padding: 6px 16px; }
-  .route b { font-size: 15px; }
-  .route .ln { width: 70px; border-top: 2px dashed #ffffff99; position: relative; }
-  .route .ln::after { content: "✈"; position: absolute; left: 50%; top: -13px; transform: translateX(-50%); font-size: 15px; }
-  .dday { text-align: right; }
-  .dday .n { font-size: 68px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
-  .dday .c { opacity: .85; font-size: 14px; margin-top: 4px; }
-  .scene { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 170px; z-index: 1; display: block; }
-  .flake { position: absolute; top: -10px; background: #fff; border-radius: 50%; opacity: .8; animation: fall linear infinite; z-index: 1; }
-  @keyframes fall { to { transform: translate(30px, 420px); } }
-  @media (prefers-reduced-motion: reduce) { .flake { animation: none; } }
-  .controls { position: relative; z-index: 3; margin-top: -36px; }
-  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; box-shadow: 0 6px 22px #0b1c3822; }
-  .panel label { display: flex; flex-direction: column; font-size: 12px; color: var(--ink2); gap: 3px; }
-  .panel input, .panel select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); }
-  .panel .hint { font-size: 12.5px; color: var(--muted); margin-left: auto; align-self: center; }
-
-  nav { position: sticky; top: 0; z-index: 6; background: var(--page); border-bottom: 1px solid var(--line); margin-top: 14px; }
-  nav .wrap { display: flex; gap: 2px; overflow-x: auto; }
-  nav a { padding: 10px 12px; color: var(--ink2); white-space: nowrap; font-size: 14px; }
-  nav a:hover { color: var(--accent); text-decoration: none; }
-
-  section { margin-top: 40px; scroll-margin-top: 54px; }
-  .eyebrow { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
-  h2 { font-size: 24px; margin: 0 0 4px; letter-spacing: -.02em; }
-  .lead { color: var(--ink2); margin: 0 0 16px; font-size: 14px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 14px; }
-  .gd { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 14px; }
-  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-  .g4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
   .small { font-size: 12.5px; color: var(--muted); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; box-shadow: var(--shadow); }
+  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 14px; }
+  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+  .g4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; }
 
-  /* stat tiles */
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 20px; }
-  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
-  .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; font-size: 22px; flex: none; }
-  .tile .k { font-size: 12px; color: var(--ink2); }
-  .tile .v { font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
-  .tile .s { font-size: 12px; color: var(--muted); }
-  .meter { height: 6px; border-radius: 3px; background: var(--accent-soft); margin-top: 5px; overflow: hidden; }
-  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  /* header */
+  .hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(180deg, #0c1c38 0%, #17355e 60%, #28568e 100%); }
+  .hero .inner { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-top: 22px; padding-bottom: 74px; }
+  .hero h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+  .hero .sub { margin: 4px 0 0; opacity: .85; font-size: 14px; }
+  .htools { display: flex; align-items: center; gap: 10px; flex: none; }
+  .dchip { font-weight: 800; font-size: 15px; padding: 6px 14px; border-radius: 20px; background: #ffffff24; border: 1px solid #ffffff3d; white-space: nowrap; }
+  .hbtn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #ffffff3d; background: #ffffff1c; color: #fff; font-size: 17px; display: grid; place-items: center; }
+  .hbtn:hover { background: #ffffff33; }
+  .sync { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; opacity: .9; white-space: nowrap; }
+  .sync i { width: 8px; height: 8px; border-radius: 50%; background: #ffffff80; }
+  .sync.on i { background: #4ade80; box-shadow: 0 0 0 3px #4ade8033; } .sync.bad i { background: #f87171; }
+  .scene { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 86px; z-index: 1; display: block; }
+  .flake { position: absolute; top: -10px; background: #fff; border-radius: 50%; animation: fall linear infinite; z-index: 1; }
+  @keyframes fall { to { transform: translate(24px, 240px); } }
+  @media (prefers-reduced-motion: reduce) { .flake { animation: none; } * { transition: none !important; scroll-behavior: auto !important; } }
 
-  /* event calendar */
+  /* tabs */
+  .tabs { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .tabs .wrap { display: flex; gap: 4px; }
+  .tabs button { flex: none; display: flex; align-items: center; gap: 7px; padding: 13px 16px 11px; border: none; background: none; color: var(--ink2); font-weight: 600; font-size: 15px; border-bottom: 2px solid transparent; }
+  .tabs button .ti { font-size: 16px; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
+  main.wrap { padding-top: 24px; padding-bottom: 90px; }
+  .tab > * + * { margin-top: 28px; }
+  h2 { font-size: 19px; font-weight: 800; margin: 0; letter-spacing: -.02em; }
+  .sechead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .lead { color: var(--ink2); margin: 4px 0 0; font-size: 13.5px; }
+  .sec > .lead { margin: -6px 0 12px; }
+  .gtitle { font-size: 14.5px; font-weight: 700; margin: 0 0 10px; }
+  .sec .gtitle { margin: 18px 0 8px; }
+  .meter { height: 6px; border-radius: 3px; background: var(--surface2); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
+
+  /* buttons, chips, pills */
+  .primary { font-weight: 700; padding: 9px 16px; border-radius: 12px; border: none; background: var(--accent); color: #fff; }
+  .primary:hover { filter: brightness(1.08); }
+  .ghost { font-size: 13px; padding: 6px 11px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--ink2); }
+  .ghost:hover { border-color: var(--accent); color: var(--ink); }
+  .btn { font-size: 13.5px; font-weight: 700; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--ink); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .ibtn { font-size: 14px; border: none; background: none; color: var(--muted); padding: 4px 6px; border-radius: 8px; }
+  .ibtn:hover { background: var(--surface2); color: var(--ink); }
+  .chips, .see, .spotcats { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chipb { font-size: 13.5px; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: background .15s, border-color .15s; }
+  .chipb:hover { border-color: var(--accent); }
+  .chipb.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pack .chipb.on::before { content: "✓ "; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 12px; border-radius: 20px; background: var(--surface2); }
+  .pill.yes { background: var(--good-bg); } .pill.no { color: var(--muted); } .pill.caution { background: var(--warn-bg); }
+  .see { margin-top: 14px; }
+
+  /* next step */
+  .nudge { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r); background: var(--accent-soft); font-size: 14px; }
+  .nudge .ne { font-size: 22px; } .nudge b { font-weight: 700; } .nudge .nd { color: var(--ink2); font-size: 13px; }
+  .nudge button { margin-left: auto; white-space: nowrap; border: none; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; padding: 7px 12px; border-radius: 10px; }
+  .namebar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px dashed var(--axis); border-radius: var(--r); padding: 10px 14px; font-size: 14px; }
+  .namebar input { padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); width: 130px; }
+  .namebar button { font-weight: 700; padding: 6px 14px; border-radius: 10px; border: none; background: var(--accent); color: #fff; }
+
+  /* itinerary */
+  .daytabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .daytabs::-webkit-scrollbar { display: none; }
+  .dtab { flex: none; scroll-snap-align: start; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 9px 14px; min-width: 116px; max-width: 200px; transition: border-color .15s, background .15s; }
+  .dtab b { display: block; font-size: 13.5px; font-weight: 700; } .dtab span { display: block; font-size: 12px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dtab:hover { border-color: var(--accent); }
+  .dtab.on { background: var(--ink); border-color: var(--ink); color: var(--page); } .dtab.on span { color: inherit; opacity: .7; }
+  .planwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+  .planwrap.all { grid-template-columns: 1fr; }
+  .planwrap > .card { min-width: 0; }
+  .dayview { padding: 20px 22px; }
+  .dayhead { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 10px; }
+  .dayhead .date, .ovtop .date { color: var(--accent); font-weight: 700; font-size: 13px; }
+  .daytitle { margin: 2px 0 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; gap: 4px; }
+  .daytitle input { font-size: 18px; font-weight: 700; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface2); width: min(300px, 64vw); }
+  .dayacts { display: flex; gap: 6px; }
+  .tl { position: relative; }
+  .tl::before { content: ""; position: absolute; left: 73px; top: 18px; bottom: 18px; width: 2px; background: var(--line); }
+  .tlrow { position: relative; display: grid; grid-template-columns: 50px 46px 1fr 24px; align-items: start; gap: 0 4px; padding: 10px 6px; margin: 0 -6px; border-radius: 12px; cursor: pointer; transition: background .12s; }
+  .tlrow:hover { background: var(--surface2); }
+  .tltime { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 7px; line-height: 1.25; }
+  .tltime small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .tldot { width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; font-size: 18px; position: relative; z-index: 1; margin-left: 2px; box-shadow: 0 0 0 4px var(--surface); }
+  .tlrow:hover .tldot { box-shadow: 0 0 0 4px var(--surface2); border-color: var(--accent); }
+  .tlbody { min-width: 0; padding-top: 5px; }
+  .tltitle { font-weight: 700; font-size: 15px; word-break: break-word; line-height: 1.4; }
+  .tlnote { font-size: 13.5px; color: var(--ink2); margin-top: 2px; }
+  .tllinks { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; font-size: 12px; align-items: center; }
+  .tllinks:empty { display: none; }
+  .tllinks a { padding: 2px 9px; border-radius: 12px; background: var(--surface2); color: var(--ink2); }
+  .tllinks a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+  .tllinks .by { color: var(--muted); margin-left: auto; }
+  .tledit { color: var(--muted); font-size: 18px; padding-top: 7px; text-align: center; opacity: .35; }
+  .tlrow:hover .tledit { opacity: 1; color: var(--accent); }
+  .sunrow { position: relative; z-index: 1; margin: 2px 0 2px 96px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .sunrow::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
+  .gaprow { display: block; margin: 0 0 0 96px; padding: 4px 0; border: none; background: none; font-size: 12.5px; color: var(--accent); text-align: left; font-weight: 600; }
+  .gaprow:hover, .gaprow.on { text-decoration: underline; }
+  .dayfoot { display: flex; gap: 8px; margin-top: 14px; }
+  .addrow { flex: 1; padding: 11px; border-radius: 12px; border: 1px solid var(--line); background: none; font-weight: 700; color: var(--ink); }
+  .addrow:hover { border-color: var(--accent); color: var(--accent); }
+  #recopen { display: none; background: var(--accent); border-color: var(--accent); color: #fff; }
+  .emptyday { text-align: center; padding: 30px 10px 14px; display: grid; gap: 4px; justify-items: center; color: var(--ink2); font-size: 14px; } .emptyday .e { font-size: 34px; }
+  .overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+  .ovday { text-align: left; display: grid; gap: 10px; transition: border-color .15s; }
+  .ovday:hover { border-color: var(--accent); }
+  .ovtop { display: flex; gap: 10px; align-items: center; } .ovtop h3 { margin: 0; font-size: 16px; }
+  .ovn { width: 34px; height: 34px; border-radius: 11px; background: var(--ink); color: var(--page); font-weight: 800; display: grid; place-items: center; flex: none; }
+  .ovchain { display: flex; flex-wrap: wrap; gap: 4px; font-size: 20px; } .ovchain em { font-size: 13px; color: var(--muted); font-style: normal; }
+  .ovmeta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink2); } .ovmeta span { color: var(--accent); font-weight: 700; }
+
+  /* recommendations */
+  .recs { padding: 0; overflow: hidden; position: sticky; top: 62px; max-height: calc(100vh - 80px); display: flex; flex-direction: column; }
+  .sheethead { display: none; }
+  .rectabs { display: flex; gap: 4px; padding: 10px 12px 0; flex: none; }
+  .rectabs button { flex: 1; font-weight: 700; font-size: 14px; padding: 9px; border: none; background: none; color: var(--ink2); border-radius: 10px; }
+  .rectabs button.on { background: var(--surface2); color: var(--ink); }
+  .recbody { padding: 10px 14px 16px; overflow-y: auto; display: grid; gap: 8px; align-content: start; overscroll-behavior: contain; }
+  .rechint { font-size: 12.5px; color: var(--ink2); margin: 0; }
+  .course { text-align: left; background: none; border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 6px; transition: border-color .15s, background .15s; }
+  .course:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .ctop { display: flex; gap: 10px; align-items: center; } .ce { font-size: 24px; } .ctop b { display: block; font-size: 14.5px; } .ctop span { font-size: 12px; color: var(--ink2); }
+  .ctag { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: var(--surface2); color: var(--ink2) !important; white-space: nowrap; }
+  .cdesc { font-size: 13px; color: var(--ink2); }
+  .cchain { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 15px; } .cchain i { font-style: normal; color: var(--muted); font-size: 11px; }
+  .spotcats { gap: 6px; margin-bottom: 2px; } .spotcats .chipb { font-size: 12.5px; padding: 4px 10px; }
+  .gapnote { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--accent-soft); border-radius: 12px; padding: 8px 12px; font-size: 13px; } .gapnote .ghost { margin-left: auto; }
+  .spot { display: grid; grid-template-columns: 32px 1fr auto; gap: 8px; align-items: center; padding: 8px 4px; border-radius: 12px; }
+  .spot:hover { background: var(--surface2); } .spot.in { opacity: .6; }
+  .se { font-size: 22px; text-align: center; } .sb { min-width: 0; } .sb b { display: block; font-size: 14px; } .sb b a { color: var(--ink); } .sb span { display: block; font-size: 12px; color: var(--ink2); } .sb em { display: block; font-style: normal; font-size: 12.5px; color: var(--ink2); }
+  .sadd { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font-size: 18px; font-weight: 700; }
+  .sadd:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sin { font-size: 11.5px; color: var(--good); font-weight: 700; white-space: nowrap; }
+  #recback { display: none; }
+
+  /* booking checklist */
+  .bprog { display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--ink2); min-width: 190px; }
+  .bprog b { color: var(--ink); } .bprog .meter { flex: 1; }
+  .blist { padding: 4px 0; }
+  .brow { border-top: 1px solid var(--line); } .brow:first-child { border-top: none; }
+  .brow summary { list-style: none; display: grid; grid-template-columns: 30px 28px 1fr auto 16px; align-items: center; gap: 8px; padding: 13px 18px; cursor: pointer; }
+  .brow summary::-webkit-details-marker { display: none; }
+  .brow summary:hover { background: var(--surface2); }
+  .bcheck { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--axis); background: none; color: #fff; font-size: 14px; font-weight: 800; display: grid; place-items: center; padding: 0; transition: background .15s, border-color .15s; }
+  .bcheck:hover { border-color: var(--accent); }
+  .brow.done .bcheck { background: var(--good); border-color: var(--good); }
+  .bi { font-size: 19px; text-align: center; } .bt { font-weight: 700; }
+  .brow.done .bt { color: var(--muted); text-decoration: line-through; }
+  .bdue { font-size: 12.5px; color: var(--ink2); white-space: nowrap; }
+  .bdue.now { color: var(--accent); font-weight: 700; } .bdue.late { color: var(--critical); font-weight: 700; }
+  .chev { color: var(--muted); transition: transform .15s; font-size: 16px; } .brow[open] .chev { transform: rotate(90deg); }
+  .brow.off { opacity: .45; }
+  .bbody { padding: 0 18px 16px 84px; display: grid; gap: 8px; font-size: 13.5px; color: var(--ink2); } .bbody p { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links a { font-size: 13px; padding: 5px 12px; border-radius: 20px; background: var(--surface2); color: var(--ink); }
+  .links a:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+  /* finds */
+  .fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .finds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+  .find { display: flex; flex-direction: column; gap: 6px; }
+  .find.done { border-color: var(--good); } .find.cancel { opacity: .5; }
+  .find .top { display: flex; gap: 10px; align-items: flex-start; }
+  .find .e { font-size: 24px; line-height: 1.2; }
+  .find h3 { margin: 0; font-size: 15.5px; word-break: break-word; }
+  .find .meta { font-size: 12.5px; color: var(--ink2); }
+  .find .price { font-size: 17px; font-weight: 800; letter-spacing: -.02em; } .find .price .meta { font-weight: 500; }
+  .find .memo { font-size: 13.5px; white-space: pre-wrap; word-break: break-word; background: var(--surface2); border-radius: 10px; padding: 7px 10px; }
+  .find .acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: auto; padding-top: 8px; }
+  .find .acts button { white-space: nowrap; font-size: 12.5px; padding: 5px 10px; border-radius: 10px; border: 1px solid var(--line); background: none; }
+  .find .acts button:hover { border-color: var(--accent); color: var(--accent); }
+  .find .acts .small { white-space: nowrap; }
+  .st { font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 10px; margin-left: auto; white-space: nowrap; background: var(--surface2); color: var(--ink2); }
+  .st.done { background: var(--good-bg); color: var(--ink); } .st.cancel { text-decoration: line-through; color: var(--muted); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--ink2); padding: 28px 10px; border: 1px dashed var(--axis); border-radius: var(--r); font-size: 14px; }
+  .memo-all { width: 100%; min-height: 96px; font-size: 14.5px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2); resize: vertical; }
+
+  /* flights */
+  .cols { display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 22px; border-bottom: 1px solid var(--axis); }
+  .col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: pointer; min-width: 0; }
+  .col i { display: block; width: 100%; max-width: 44px; background: var(--ref); border-radius: 4px 4px 0 0; }
+  .col.sel i { background: var(--accent); } .col:hover i { filter: brightness(1.12); }
+  .col b { font-size: 11.5px; font-weight: 700; white-space: nowrap; margin-bottom: 3px; font-variant-numeric: tabular-nums; }
+  .col.none i { background: none; border: 1px dashed var(--axis); border-bottom: none; }
+  .colx { display: flex; gap: 6px; } .colx span { flex: 1; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.3; padding-top: 4px; min-width: 0; }
+  .colx span.sel { color: var(--ink); font-weight: 700; }
+  .fl { display: flex; flex-direction: column; }
+  .fl.best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .fl .tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 10px; background: var(--surface2); margin-bottom: 8px; }
+  .fl.best .tag { background: var(--accent); color: #fff; }
+  .fl h3 { margin: 0 0 8px; font-size: 16px; }
+  .leg2 { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .leg2 .hd { grid-column: 1 / -1; font-size: 12px; color: var(--ink2); }
+  .leg2 .tm { font-size: 20px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .leg2 .ap { font-size: 11.5px; color: var(--muted); }
+  .leg2 .mid { border-top: 2px dashed var(--axis); position: relative; height: 0; } .leg2 .mid::after { content: "✈"; position: absolute; left: 50%; top: -12px; transform: translateX(-50%); font-size: 14px; color: var(--ink2); background: var(--surface); padding: 0 4px; }
+  .fl .price { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); } .fl .price b { font-size: 24px; letter-spacing: -.02em; } .fl .price span { color: var(--ink2); font-size: 13px; }
+  .fl p { font-size: 13.5px; color: var(--ink2); margin: 8px 0 12px; flex: 1; }
+  .fl.best .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* budget */
+  .big { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+  .seg { display: flex; gap: 2px; height: 22px; margin: 16px 0 14px; }
+  .seg i { display: block; height: 100%; min-width: 3px; }
+  .seg i:first-child { border-radius: 6px 0 0 6px; } .seg i:last-child { border-radius: 0 6px 6px 0; }
+  .seg i:hover { filter: brightness(1.12); }
+  .leg { display: grid; grid-template-columns: 14px 1fr auto auto; gap: 6px 10px; align-items: center; font-size: 14px; }
+  .leg i { width: 12px; height: 12px; border-radius: 4px; }
+  .leg .a { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; } .leg .p { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; width: 42px; }
+  .fold { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .fold > summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent); list-style: none; } .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary::after { content: " ›"; } .fold[open] > summary::after { content: " ⌄"; }
+  .tscroll { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-weight: 600; color: var(--ink2); font-size: 12px; padding: 6px 5px; border-bottom: 1px solid var(--axis); }
+  td { padding: 6px 5px; border-bottom: 1px solid var(--line); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td input { width: 88px; text-align: right; padding: 3px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface2); }
+  td .sw { display: inline-block; width: 8px; height: 8px; border-radius: 3px; margin-right: 7px; }
+  .pack h3 { font-size: 15px; margin: 0 0 8px; display: flex; justify-content: space-between; } .pack h3 span { font-weight: 500; color: var(--muted); font-size: 13px; }
+  .pack .chips { margin-top: 12px; } .pack .chipb { background: var(--surface2); border-color: transparent; } .pack .chipb.on { background: var(--accent); }
+
+  /* guide */
   .gantt { --lab: 168px; }
   .gtracks { position: relative; margin-left: var(--lab); }
   .grow { position: relative; height: 38px; border-top: 1px solid var(--line); }
   .grow .lab { position: absolute; left: calc(-1 * var(--lab)); width: calc(var(--lab) - 10px); top: 8px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gbar { position: absolute; top: 10px; height: 18px; background: var(--accent); border-radius: 4px; min-width: 4px; }
+  .gbar { position: absolute; top: 11px; height: 16px; background: var(--accent); border-radius: 4px; min-width: 4px; }
   .gbar.cut { border-radius: 4px 0 0 4px; } .gbar.cutl { border-radius: 0 4px 4px 0; } .gbar.cut.cutl { border-radius: 0; }
   .gbar.warn { background: var(--warn); }
   .gdate { position: absolute; top: 9px; font-size: 12px; color: var(--ink2); white-space: nowrap; padding-left: 6px; }
   .gaxis { position: relative; height: 22px; border-top: 1px solid var(--axis); }
   .gaxis span { position: absolute; top: 3px; font-size: 11.5px; color: var(--muted); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
   .gtick { position: absolute; top: 0; bottom: 22px; width: 1px; background: var(--line); }
-  .trip { position: absolute; top: -22px; bottom: 22px; background: color-mix(in srgb, var(--c2) 16%, transparent); border-left: 2px solid var(--c2); border-right: 2px solid var(--c2); z-index: 2; pointer-events: none; }
+  .trip { position: absolute; top: -22px; bottom: 22px; background: color-mix(in srgb, var(--c2) 14%, transparent); border-left: 2px solid var(--c2); border-right: 2px solid var(--c2); z-index: 2; pointer-events: none; }
   .trip span { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--c2); color: #fff; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
-  .see { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface2); }
-  .pill.yes { background: var(--good-bg); border-color: transparent; } .pill.no { color: var(--muted); } .pill.caution { background: var(--warn-bg); border-color: transparent; }
-
-  /* flights */
-  .cols { display: flex; align-items: flex-end; gap: 6px; height: 190px; padding-top: 22px; border-bottom: 1px solid var(--axis); }
-  .col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: pointer; position: relative; min-width: 0; }
-  .col i { display: block; width: 100%; max-width: 46px; background: var(--ref); border-radius: 4px 4px 0 0; }
-  .col.sel i { background: var(--accent); } .col:hover i { filter: brightness(1.15); }
-  .col b { font-size: 11.5px; font-weight: 600; white-space: nowrap; margin-bottom: 3px; font-variant-numeric: tabular-nums; }
-  .col.none i { background: none; border: 1px dashed var(--axis); border-bottom: none; }
-  .colx { display: flex; gap: 6px; } .colx span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.3; padding-top: 4px; min-width: 0; }
-  .colx span.sel { color: var(--ink); font-weight: 700; }
-  .fl { position: relative; display: flex; flex-direction: column; }
-  .fl.best { border: 2px solid var(--accent); }
-  .fl .tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 10px; background: var(--surface2); margin-bottom: 8px; }
-  .fl.best .tag { background: var(--accent); color: #fff; }
-  .fl h3 { margin: 0 0 10px; font-size: 17px; }
-  .leg2 { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; padding: 8px 0; border-top: 1px dashed var(--line); }
-  .leg2 .hd { grid-column: 1 / -1; font-size: 12px; color: var(--ink2); }
-  .leg2 .tm { font-size: 21px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .leg2 .ap { font-size: 11.5px; color: var(--muted); }
-  .leg2 .mid { border-top: 2px dashed var(--axis); position: relative; height: 0; } .leg2 .mid::after { content: "✈"; position: absolute; left: 50%; top: -12px; transform: translateX(-50%); font-size: 14px; color: var(--ink2); background: var(--surface); padding: 0 4px; }
-  .fl .price { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); } .fl .price b { font-size: 26px; letter-spacing: -.02em; } .fl .price span { color: var(--ink2); font-size: 13px; }
-  .fl p { font-size: 13.5px; color: var(--ink2); margin: 8px 0 12px; flex: 1; }
-  .btn { font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--accent); background: none; color: var(--accent); cursor: pointer; }
-  .btn:hover, .fl.best .btn { background: var(--accent); color: #fff; }
-
-  /* weather */
   .temps { position: relative; margin: 6px 0 0 64px; }
   .trow { position: relative; height: 40px; }
   .trow .lab { position: absolute; left: -64px; top: 9px; font-size: 13.5px; }
-  .tbar { position: absolute; top: 11px; height: 16px; border-radius: 4px; background: var(--accent); }
+  .tbar { position: absolute; top: 12px; height: 14px; border-radius: 4px; background: var(--accent); }
   .tbar.ref { background: var(--ref); }
   .tdot { position: absolute; top: 9px; width: 4px; height: 20px; background: var(--surface); border-radius: 2px; }
   .tval { position: absolute; top: 9px; font-size: 12.5px; white-space: nowrap; padding-left: 8px; font-variant-numeric: tabular-nums; }
   .zero { position: absolute; top: 0; bottom: 20px; width: 1px; background: var(--axis); }
   .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .fact { text-align: center; padding: 10px 4px; }
-  .fact .e { font-size: 30px; line-height: 1.2; } .fact .n { white-space: nowrap; font-size: 26px; font-weight: 700; letter-spacing: -.02em; } .fact .t { font-size: 12.5px; color: var(--ink2); }
-
-  /* map */
-  .map svg { width: 100%; max-width: 920px; height: auto; display: block; margin: 0 auto; }
+  .fact { text-align: center; padding: 6px 4px; }
+  .fact .e { font-size: 28px; line-height: 1.2; } .fact .n { white-space: nowrap; font-size: 22px; font-weight: 800; letter-spacing: -.02em; } .fact .t { font-size: 12.5px; color: var(--ink2); }
+  .map svg { width: 100%; max-width: 860px; height: auto; display: block; margin: 0 auto; }
   .map .land { fill: var(--surface2); } .map .ln { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; }
   .map .ln.dim { stroke: var(--axis); stroke-dasharray: 2 7; } .map .air { stroke: var(--c2); stroke-width: 2.5; stroke-dasharray: 7 7; fill: none; }
   .map .node { fill: var(--surface); stroke: var(--accent); stroke-width: 3; } .map .node.dim { stroke: var(--axis); } .map .node.hub { fill: var(--accent); }
   .map text { fill: var(--ink); font-size: 14px; font-weight: 700; } .map text.t { fill: var(--ink2); font-size: 12px; font-weight: 400; } .map text.dimt { fill: var(--muted); font-weight: 400; }
   .map .badge { fill: var(--c2); } .map text.b { fill: #fff; font-size: 11px; font-weight: 700; }
-
-  /* days */
-  .day .date { color: var(--accent); font-weight: 700; font-size: 13px; }
-  .day h3 { margin: 0 0 10px; font-size: 18px; letter-spacing: -.01em; }
-  .ruler { position: relative; height: 40px; border-radius: 10px; margin-bottom: 20px;
-    background: linear-gradient(90deg, var(--night) 0%, var(--night) 3%, var(--dusk) 6%, var(--day) 11%, var(--day) 57%, var(--dusk) 62%, var(--night) 67%, var(--night) 100%); }
-  .ruler .pin { position: absolute; top: 5px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 16px; box-shadow: 0 1px 4px #0005; }
-  .ruler .hr { position: absolute; top: 43px; font-size: 10.5px; color: var(--muted); transform: translateX(-50%); }
-  .stops { list-style: none; margin: 0; padding: 0; }
-  .stops li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); }
-  .stops .e { font-size: 20px; text-align: center; line-height: 1.5; }
-  .stops .t { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .stops .h { font-weight: 600; } .stops .d { font-size: 13.5px; color: var(--ink2); }
-  .swap { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
-  .swap .card { padding: 14px 16px; } .swap .e { font-size: 26px; } .swap b { display: block; } .swap span { font-size: 13px; color: var(--ink2); }
-
-  /* booking */
-  .steps { display: flex; overflow-x: auto; padding: 6px 0 14px; }
-  .step { flex: 1; min-width: 118px; text-align: center; position: relative; }
-  .step::before { content: ""; position: absolute; top: 22px; left: -50%; right: 50%; height: 3px; background: var(--line); }
-  .step:first-child::before { display: none; }
-  .step.done::before { background: var(--accent); }
-  .step .dot { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; font-size: 21px; background: var(--surface); border: 3px solid var(--line); }
-  .step.done .dot { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
-  .step.late .dot { border-color: var(--warn); }
-  .step .n { font-weight: 700; font-size: 13.5px; margin-top: 6px; } .step .w { font-size: 12px; color: var(--ink2); }
-  .step.off { opacity: .4; }
-  .book h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
-  .book .when { font-size: 12.5px; color: var(--ink2); margin: 2px 0 10px; }
-  .links { display: flex; flex-wrap: wrap; gap: 6px; }
-  .links a { font-size: 13px; padding: 4px 11px; border-radius: 20px; background: var(--accent-soft); color: var(--ink); }
-  .links a:hover { background: var(--accent); color: #fff; text-decoration: none; }
-  .done-l { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; cursor: pointer; }
-  input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); flex: none; }
-
-  /* budget */
-  .big { font-size: 44px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
-  .seg { display: flex; gap: 2px; height: 26px; margin: 16px 0 12px; }
-  .seg i { display: block; height: 100%; min-width: 3px; }
-  .seg i:first-child { border-radius: 4px 0 0 4px; } .seg i:last-child { border-radius: 0 4px 4px 0; }
-  .seg i:hover { filter: brightness(1.12); }
-  .leg { display: grid; grid-template-columns: 14px 1fr auto auto; gap: 4px 10px; align-items: center; font-size: 14px; }
-  .leg i { width: 12px; height: 12px; border-radius: 3px; }
-  .leg .a { font-variant-numeric: tabular-nums; text-align: right; } .leg .p { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; width: 42px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  th { text-align: left; font-weight: 600; color: var(--ink2); font-size: 12px; padding: 5px; border-bottom: 1px solid var(--axis); }
-  td { padding: 5px; border-bottom: 1px solid var(--line); }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  td input { width: 86px; font: inherit; text-align: right; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface2); color: var(--ink); }
-  td .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; }
-  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12.5px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; z-index: 9; }
-
-  /* packing */
-  .pack h3 { font-size: 15px; margin: 0 0 4px; display: flex; justify-content: space-between; } .pack h3 span { font-weight: 400; color: var(--muted); font-size: 13px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
-  .chipb { font: inherit; font-size: 13.5px; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); cursor: pointer; }
-  .chipb.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .chipb.on::before { content: "✓ "; }
-
-  /* shared finds */
-  .sync { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink2); margin-left: auto; align-self: center; }
-  .sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
-  .sync.on i { background: var(--good); } .sync.bad i { background: var(--critical); }
-  .fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-  .fbar .grow { flex: 1; }
-  .primary { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border-radius: 10px; border: none; background: var(--accent); color: #fff; cursor: pointer; }
-  .finds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 12px; }
-  .find { display: flex; flex-direction: column; gap: 6px; }
-  .find.done { border-left: 4px solid var(--good); } .find.cancel { opacity: .5; }
-  .find .top { display: flex; gap: 10px; align-items: flex-start; }
-  .find .e { font-size: 26px; line-height: 1.1; }
-  .find h3 { margin: 0; font-size: 16px; word-break: break-word; }
-  .find .meta { font-size: 13px; color: var(--ink2); }
-  .find .price { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
-  .find .memo { font-size: 13.5px; white-space: pre-wrap; word-break: break-word; background: var(--surface2); border-radius: 8px; padding: 6px 10px; }
-  .find .acts { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
-  .find .acts { flex-wrap: wrap; align-items: center; }
-  .find .acts .small { white-space: nowrap; }
-  .find .acts button { white-space: nowrap; font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); cursor: pointer; }
-  .st { font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 10px; margin-left: auto; white-space: nowrap; }
-  .st.cand { background: var(--surface2); color: var(--ink2); } .st.done { background: var(--good-bg); color: var(--ink); } .st.cancel { background: var(--surface2); color: var(--muted); text-decoration: line-through; }
-  .empty { text-align: center; color: var(--ink2); padding: 26px 10px; border: 2px dashed var(--line); border-radius: 14px; }
-  dialog { border: none; border-radius: 16px; padding: 0; width: min(520px, 94vw); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px #0007; }
-  dialog::backdrop { background: #0008; }
-  dialog form { padding: 20px 22px; display: grid; gap: 10px; }
-  dialog h3 { margin: 0 0 4px; }
-  dialog label { display: grid; gap: 3px; font-size: 12.5px; color: var(--ink2); }
-  dialog input, dialog select, dialog textarea { font: inherit; font-size: 14.5px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); width: 100%; }
-  dialog textarea { min-height: 70px; resize: vertical; }
-  dialog .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  dialog .row3 { display: grid; grid-template-columns: 1.4fr .8fr 1fr; gap: 10px; }
-  #iform .row3 { grid-template-columns: 1.5fr 1fr 1.1fr; }
-  dialog .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
-  dialog .btns button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); cursor: pointer; }
-  dialog .btns .primary { border: none; background: var(--accent); color: #fff; }
-  .memo-all { width: 100%; min-height: 90px; font: inherit; font-size: 14.5px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); resize: vertical; }
-
-  /* places & tips */
   .place { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; }
-  .place .e { font-size: 30px; line-height: 1.1; } .place b { display: block; } .place span { font-size: 13px; color: var(--ink2); }
-  .gtitle { font-size: 15px; font-weight: 700; margin: 18px 0 8px; }
-  .sos { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14px; }
-  footer { margin: 44px 0 70px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .place .e { font-size: 26px; line-height: 1.15; } .place b { display: block; font-size: 14.5px; } .place span { font-size: 13px; color: var(--ink2); }
+  .sos { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+  footer { margin-top: 36px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
   footer a { color: var(--ink2); }
-  @media (max-width: 620px) { .hero h1 { font-size: 30px; } .dday .n { font-size: 48px; } .gantt { --lab: 112px; } .big { font-size: 34px; } .facts { grid-template-columns: 1fr; } }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--page); font-size: 12.5px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; z-index: 90; }
 
-  /* itinerary editor */
-  .namebar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--accent-soft); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
-  .namebar input { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 140px; }
-  .namebar button { font: inherit; font-weight: 700; padding: 6px 14px; border-radius: 8px; border: none; background: var(--accent); color: #fff; cursor: pointer; }
-  .daytabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x proximity; scrollbar-width: thin; }
-  .dtab { flex: none; scroll-snap-align: start; text-align: left; font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 8px 14px; min-width: 128px; max-width: 210px; transition: border-color .15s, background .15s, transform .1s; }
-  .dtab b { display: block; font-size: 13px; } .dtab span { display: block; font-size: 12px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dtab:hover { border-color: var(--accent); } .dtab:active { transform: scale(.98); }
-  .dtab.on { background: var(--accent); border-color: var(--accent); color: #fff; } .dtab.on span { color: #ffffffd0; }
-  .planwrap { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 16px; align-items: start; margin-top: 6px; }
-  .planwrap > .card { min-width: 0; }
-  .dayview { padding: 18px 20px; }
-  .dayhead { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 14px; }
-  .dayhead .date { color: var(--accent); font-weight: 700; font-size: 13px; }
-  .daytitle { margin: 2px 0 0; font-size: 21px; letter-spacing: -.02em; display: flex; align-items: center; gap: 6px; }
-  .daytitle input { font: inherit; font-size: 19px; font-weight: 700; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface2); color: var(--ink); width: min(320px, 70vw); }
-  .ibtn { font-size: 14px; border: none; background: none; color: var(--muted); cursor: pointer; padding: 4px 6px; border-radius: 6px; }
-  .ibtn:hover { background: var(--surface2); color: var(--ink); }
-  .dayacts { display: flex; gap: 6px; }
-  .ghost { font: inherit; font-size: 12.5px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: none; color: var(--ink2); cursor: pointer; }
-  .ghost:hover { border-color: var(--accent); color: var(--ink); }
-  .ruler .pin { border: none; cursor: pointer; padding: 0; transition: transform .12s; } .ruler .pin:hover { transform: scale(1.18); z-index: 2; }
-  .tl { position: relative; margin-top: 6px; }
-  .tl::before { content: ""; position: absolute; left: 75px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
-  .tlrow { position: relative; display: grid; grid-template-columns: 52px 46px 1fr 28px; align-items: start; gap: 0 4px; padding: 9px 4px; border-radius: 12px; cursor: pointer; transition: background .12s; outline: none; }
-  .tlrow:hover, .tlrow:focus-visible { background: var(--surface2); }
-  .tlrow:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
-  .tltime { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 6px; line-height: 1.25; }
-  .tltime small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
-  .tldot { width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); display: grid; place-items: center; font-size: 18px; position: relative; z-index: 1; margin-left: 2px; }
-  .tlrow:hover .tldot { border-color: var(--accent); }
-  .tlbody { min-width: 0; padding-top: 3px; }
-  .tltitle { font-weight: 700; font-size: 15px; word-break: break-word; }
-  .tlnote { font-size: 13.5px; color: var(--ink2); margin-top: 1px; }
-  .tllinks { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; font-size: 12.5px; align-items: center; }
-  .tllinks .by { color: var(--muted); margin-left: auto; }
-  .tledit { color: var(--muted); font-size: 15px; padding-top: 7px; text-align: center; opacity: 0; transition: opacity .12s; }
-  .tlrow:hover .tledit { opacity: 1; }
-  @media (hover: none) { .tledit { opacity: .6; } }
-  .gaprow { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: calc(100% - 92px); margin: 2px 0 2px 92px; padding: 8px 12px; border-radius: 10px; border: 1.5px dashed var(--line); background: none; font: inherit; font-size: 12.5px; color: var(--ink2); cursor: pointer; text-align: left; }
-  .gaprow b { color: var(--accent); white-space: nowrap; } .gaprow:hover, .gaprow.on { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
-  .addrow { width: 100%; margin-top: 10px; padding: 12px; border-radius: 12px; border: 1.5px dashed var(--line); background: none; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; }
-  .addrow:hover { border-color: var(--accent); background: var(--accent-soft); }
-  .emptyday { text-align: center; padding: 26px 10px 18px; display: grid; gap: 4px; justify-items: center; color: var(--ink2); font-size: 14px; } .emptyday .e { font-size: 34px; }
-  .overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; grid-column: 1 / -1; }
-  .ovday { text-align: left; font: inherit; color: var(--ink); cursor: pointer; display: grid; gap: 10px; transition: border-color .15s, transform .1s; }
-  .ovday:hover { border-color: var(--accent); } .ovday:active { transform: scale(.99); }
-  .ovtop { display: flex; gap: 10px; align-items: center; } .ovtop h3 { margin: 0; font-size: 16px; } .ovtop .date { color: var(--accent); font-size: 12.5px; font-weight: 700; }
-  .ovn { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; flex: none; }
-  .ovchain { display: flex; flex-wrap: wrap; gap: 4px; font-size: 20px; } .ovchain em { font-size: 13px; color: var(--muted); }
-  .ovmeta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink2); } .ovmeta span { color: var(--accent); font-weight: 700; }
-  .recs { padding: 0; overflow: hidden; position: sticky; top: 56px; max-height: calc(100vh - 72px); display: flex; flex-direction: column; }
-  .rectabs { display: flex; border-bottom: 1px solid var(--line); flex: none; }
-  .rectabs button { flex: 1; font: inherit; font-weight: 700; font-size: 14px; padding: 12px; border: none; background: none; color: var(--ink2); cursor: pointer; border-bottom: 2px solid transparent; }
-  .rectabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
-  .recbody { padding: 12px 14px 16px; overflow-y: auto; display: grid; gap: 8px; align-content: start; }
-  .rechint { font-size: 12.5px; color: var(--ink2); margin: 0 0 2px; }
-  .course { text-align: left; font: inherit; color: var(--ink); background: var(--surface2); border: 1px solid transparent; border-radius: 12px; padding: 11px 12px; cursor: pointer; display: grid; gap: 6px; transition: border-color .15s; }
-  .course:hover { border-color: var(--accent); }
-  .ctop { display: flex; gap: 10px; align-items: center; } .ce { font-size: 24px; } .ctop b { display: block; font-size: 14.5px; } .ctop span { font-size: 12px; color: var(--ink2); }
-  .ctag { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--ink) !important; white-space: nowrap; }
-  .cdesc { font-size: 13px; color: var(--ink2); }
-  .cchain { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 16px; } .cchain i { font-style: normal; color: var(--muted); font-size: 12px; }
-  .spotcats { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; } .spotcats .chipb { font-size: 12.5px; padding: 4px 10px; }
-  .gapnote { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; font-size: 13px; } .gapnote .ghost { margin-left: auto; }
-  .spot { display: grid; grid-template-columns: 32px 1fr auto; gap: 8px; align-items: center; padding: 8px 6px; border-radius: 10px; }
-  .spot:hover { background: var(--surface2); } .spot.in { opacity: .65; }
-  .se { font-size: 22px; text-align: center; } .sb { min-width: 0; } .sb b { display: block; font-size: 14px; } .sb b a { color: var(--ink); } .sb span { display: block; font-size: 12px; color: var(--ink2); } .sb em { display: block; font-style: normal; font-size: 12.5px; color: var(--ink2); }
-  .sadd { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--accent); background: none; color: var(--accent); font-size: 18px; font-weight: 700; cursor: pointer; }
-  .sadd:hover { background: var(--accent); color: #fff; }
-  .sin { font-size: 11.5px; color: var(--good); font-weight: 700; white-space: nowrap; }
+  /* dialogs */
+  dialog { border: none; border-radius: 20px; padding: 0; width: min(520px, 94vw); background: var(--surface); color: var(--ink); box-shadow: 0 24px 70px #0008; }
+  dialog::backdrop { background: #0b0f1699; backdrop-filter: blur(2px); }
+  dialog form { padding: 22px; display: grid; gap: 12px; }
+  dialog h3 { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+  dialog label { display: grid; gap: 4px; font-size: 12.5px; color: var(--ink2); font-weight: 600; }
+  dialog input, dialog select, dialog textarea { font-size: 15px; font-weight: 400; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface2); width: 100%; }
+  dialog input:focus, dialog select:focus, dialog textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  dialog textarea { min-height: 70px; resize: vertical; }
+  dialog .row, dialog .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  dialog .row3 { display: grid; grid-template-columns: 1.5fr 1fr 1.1fr; gap: 10px; }
+  dialog .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+  dialog .btns button { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line); background: none; font-weight: 600; }
+  dialog .btns .primary { border: none; background: var(--accent); color: #fff; font-weight: 700; }
+  .danger { color: var(--critical) !important; border-color: transparent !important; margin-right: auto; }
   .emojis { display: flex; flex-wrap: wrap; gap: 4px; }
-  .emojis button { width: 36px; height: 36px; font-size: 18px; border-radius: 8px; border: 1px solid transparent; background: var(--surface2); cursor: pointer; }
+  .emojis button { width: 36px; height: 36px; font-size: 18px; border-radius: 10px; border: 1px solid transparent; background: var(--surface2); padding: 0; }
   .emojis button.on { border-color: var(--accent); background: var(--accent-soft); }
-  .row2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; }
-  #cpreview { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 40vh; overflow: auto; font-size: 14px; }
+  #cpreview { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 38vh; overflow: auto; font-size: 14px; }
   #cpreview li { display: grid; grid-template-columns: 50px 26px 1fr; align-items: center; } #cpreview span { font-variant-numeric: tabular-nums; color: var(--ink2); font-size: 13px; }
-  .danger { color: var(--critical) !important; border-color: var(--critical) !important; background: none !important; margin-right: auto; }
-  .toasts { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50; display: grid; gap: 8px; justify-items: center; pointer-events: none; width: min(560px, 92vw); }
-  .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--surface); padding: 11px 14px 11px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 10px 30px #0006; opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s; }
+
+  /* toasts */
+  .toasts { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 80; display: grid; gap: 8px; justify-items: center; pointer-events: none; width: min(560px, 92vw); }
+  .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; background: #1b1f27; color: #f3f4f6; padding: 11px 14px 11px 16px; border-radius: 14px; font-size: 14px; box-shadow: 0 10px 30px #0006; opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s; }
   .toast.in { opacity: 1; transform: none; }
-  .toast button { font: inherit; font-weight: 700; font-size: 13px; border: none; background: none; color: var(--accent); cursor: pointer; white-space: nowrap; padding: 2px 4px; }
-  @media (prefers-color-scheme: dark) { .toast button { color: #2a78d6; } }
+  .toast button { font-weight: 700; font-size: 13px; border: none; background: none; color: #7fb4ff; white-space: nowrap; padding: 2px 4px; }
+  .tabbar { display: none; }
+
   @media (max-width: 900px) {
     .planwrap { grid-template-columns: 1fr; }
-    .recs { position: static; max-height: none; }
+    #recopen { display: block; }
+    #recback { display: block; position: fixed; inset: 0; background: #0b0f1699; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .25s; }
+    #recback.open { opacity: 1; pointer-events: auto; }
+    .recs { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 61; max-height: 84vh; border-radius: 22px 22px 0 0; border: none; transform: translateY(105%); transition: transform .28s cubic-bezier(.2, .8, .2, 1); box-shadow: 0 -10px 40px #0006; padding-bottom: env(safe-area-inset-bottom); }
+    .recs.open { transform: none; }
+    .sheethead { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 0; font-weight: 800; font-size: 16px; }
   }
-  @media (max-width: 620px) {
-    .hero .inner { padding-top: 22px; padding-bottom: 96px; gap: 10px; }
-    .hero h1 { font-size: 27px; } .hero .sub { font-size: 13.5px; } .route { margin-top: 10px; font-size: 12.5px; padding: 5px 12px; } .route .ln { width: 40px; }
-    .dday { text-align: left; } .dday .n { font-size: 40px; } .dday .c { font-size: 12.5px; }
-    .scene { height: 110px; }
-    .controls { margin-top: -26px; }
-    .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
-    .panel input, .panel select { width: 100% !important; }
-    .sync { grid-column: 1 / -1; margin: 0; }
-    .tiles { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
-    .tile { padding: 10px 12px; gap: 8px; } .ico { width: 34px; height: 34px; font-size: 18px; border-radius: 10px; } .tile .v { font-size: 17px; }
-    section { margin-top: 30px; } h2 { font-size: 21px; }
-    .dayview { padding: 14px 12px; }
-    .tl::before { left: 63px; }
-    .tlrow { grid-template-columns: 44px 40px 1fr 20px; }
+  @media (max-width: 700px) {
+    .wrap { padding: 0 14px; }
+    .hero .inner { padding-top: 16px; padding-bottom: 54px; }
+    .hero h1 { font-size: 20px; } .hero .sub { font-size: 12.5px; }
+    .scene { height: 62px; }
+    .sync span { display: none; }
+    .tabs { display: none; }
+    .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+    .tabbar button { display: grid; justify-items: center; gap: 1px; padding: 8px 0 7px; border: none; background: none; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .tabbar button .ti { font-size: 20px; line-height: 1.2; filter: grayscale(1); opacity: .7; }
+    .tabbar button.on { color: var(--accent); } .tabbar button.on .ti { filter: none; opacity: 1; }
+    main.wrap { padding-top: 16px; padding-bottom: 96px; }
+    .tab > * + * { margin-top: 24px; }
+    .toasts { bottom: calc(74px + env(safe-area-inset-bottom)); }
+    .card { padding: 16px; }
+    .dayview { padding: 16px 14px; }
+    .tl::before { left: 61px; }
+    .tlrow { grid-template-columns: 44px 40px 1fr 18px; }
     .tldot { width: 32px; height: 32px; font-size: 16px; }
-    .gaprow { width: calc(100% - 78px); margin-left: 78px; }
+    .sunrow, .gaprow { margin-left: 84px; }
     .daytitle { font-size: 19px; }
-    dialog { margin: auto 0 0; width: 100vw; max-width: 100vw; border-radius: 18px 18px 0 0; max-height: 92vh; }
-    dialog .row3, .row2 { grid-template-columns: 1fr 1fr; }
+    .dayacts .ghost { padding: 5px 9px; font-size: 12px; }
+    .big { font-size: 32px; }
+    .gantt { --lab: 108px; } .grow .lab { font-size: 12px; }
+    .facts { gap: 4px; } .fact .n { font-size: 18px; }
+    .brow summary { padding: 13px 14px; grid-template-columns: 28px 24px 1fr auto 12px; gap: 6px; }
+    .bbody { padding: 0 14px 14px 14px; }
+    .bprog { min-width: 0; width: 100%; }
+    .cols { gap: 3px; height: 140px; } .colx { gap: 3px; } .colx span { font-size: 9.5px; } .col b { font-size: 10px; }
+    dialog { margin: auto 0 0; width: 100vw; max-width: 100vw; border-radius: 22px 22px 0 0; max-height: 92vh; }
+    dialog form { padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); }
+    dialog .row3 { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -359,10 +379,13 @@
   <div class="wrap inner">
     <div>
       <h1>삿포로 겨울 여행</h1>
-      <p class="sub">둘이서 가는 1월의 홋카이도</p>
-      <div class="route"><b>인천</b><span class="ln"></span><b>삿포로</b><span>직항 약 3시간</span></div>
+      <p class="sub" id="ddaycap"></p>
     </div>
-    <div class="dday"><div class="n" id="dday"></div><div class="c" id="ddaycap"></div></div>
+    <div class="htools">
+      <span class="sync" id="syncst"><i></i><span>이 기기에만 저장</span></span>
+      <span class="dchip" id="dday"></span>
+      <button type="button" class="hbtn" id="sopen" aria-label="여행 설정" title="여행 설정">⚙</button>
+    </div>
   </div>
   <svg class="scene" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <circle cx="1040" cy="26" r="20" fill="#fff6c9" opacity=".9"/>
@@ -388,179 +411,162 @@
   </svg>
 </header>
 
-<div class="wrap controls">
-  <div class="panel">
-    <label>출발일 <input type="date" id="start"></label>
-    <label>기간 <select id="nights"><option value="3">3박 4일</option><option value="4">4박 5일 (온천 료칸 1박)</option></select></label>
-    <label>인원 <input type="number" id="people" min="1" max="6" style="width:70px"></label>
-    <label>환율 (100엔 = ? 원) <input type="number" id="rate" min="500" max="1500" style="width:110px"></label>
-    <span class="sync" id="syncst"><i></i><span>이 기기에만 저장</span></span>
-  </div>
-</div>
-<nav><div class="wrap">
-  <a href="#plan">일정</a><a href="#finds">찾은 것</a><a href="#air">항공권</a><a href="#book">예약</a><a href="#budget">예산</a><a href="#pack">준비물</a><a href="#when">언제 갈까</a><a href="#map">이동 약도</a><a href="#food">맛집·스폿</a><a href="#tips">겨울 팁</a>
+<nav class="tabs" aria-label="메뉴"><div class="wrap" role="tablist">
+  <button type="button" role="tab" data-tab="plan"><span class="ti">🗓️</span>일정</button>
+  <button type="button" role="tab" data-tab="book"><span class="ti">🎫</span>예약</button>
+  <button type="button" role="tab" data-tab="prep"><span class="ti">🧳</span>준비</button>
+  <button type="button" role="tab" data-tab="guide"><span class="ti">🧭</span>가이드</button>
 </div></nav>
 
-<div class="wrap">
-  <div class="tiles" id="tiles"></div>
-
-
-
-
-
-
-
-
-
-
-
-  <section id="plan">
-    <div class="eyebrow">ITINERARY</div>
-    <h2>일정</h2>
-    <p class="lead">일정을 누르면 고칠 수 있어요. <b>추천 코스</b>로 하루를 통째로 바꾸거나, <b>가볼 곳</b>에서 하나씩 넣을 수 있습니다. 고친 내용은 함께 보는 사람에게 바로 보여요.</p>
-    <div class="namebar" id="namebar" hidden>👋 이름을 알려 주세요. 누가 고쳤는지 표시돼요 <input id="namein" maxlength="20" placeholder="예: 도자"><button type="button" id="namesave">저장</button></div>
-    <div class="daytabs" id="daytabs" role="tablist"></div>
-    <div class="planwrap">
+<main class="wrap">
+  <!-- 일정 -->
+  <div class="tab" id="tab-plan">
+    <div class="nudge" id="nudge" hidden></div>
+    <div class="namebar" id="namebar" hidden>👋 이름을 알려 주세요. 누가 고쳤는지 표시돼요 <input id="namein" maxlength="20" placeholder="예: 도자" aria-label="이름"><button type="button" id="namesave">저장</button></div>
+    <div class="daytabs" id="daytabs" role="tablist" aria-label="날짜"></div>
+    <div class="planwrap" id="planwrap">
       <div class="card dayview" id="dayview"></div>
-      <div class="card recs" id="recs"><div class="rectabs" id="rectabs"></div><div class="recbody" id="recbody"></div></div>
+      <div class="card recs" id="recs"><div class="sheethead"><span>추천에서 고르기</span><button type="button" class="ibtn" id="recclose" aria-label="닫기">✕</button></div><div class="rectabs" id="rectabs"></div><div class="recbody" id="recbody"></div></div>
     </div>
-  </section>
+  </div>
 
-  <section id="finds">
-    <div class="eyebrow">OUR FINDS</div>
-    <h2>우리가 찾은 숙소 · 티켓</h2>
-    <p class="lead">찾은 숙소, 항공권, 투어·티켓, 식당을 여기 모아 두세요. 둘이 함께 고칠 수 있고, 고치면 상대 화면에도 바로 바뀝니다.</p>
-    <div class="fbar"><div class="see" id="ffilter" style="margin:0"></div><span class="grow"></span><span class="small" id="fsum"></span><button class="primary" id="fadd">+ 추가</button></div>
-    <div class="finds" id="flist"></div>
-    <div class="card" style="margin-top:14px">
-      <div class="gtitle" style="margin-top:0">📝 함께 쓰는 메모</div>
+  <!-- 예약 -->
+  <div class="tab" id="tab-book" hidden>
+    <section class="sec">
+      <div class="sechead"><h2>예약 체크리스트</h2><div class="bprog" id="bprog"></div></div>
+      <div class="card blist" id="booking" style="padding:4px 0"></div>
+    </section>
+    <section class="sec" id="finds">
+      <div class="sechead"><h2>우리가 찾은 것</h2><button type="button" class="primary" id="fadd">＋ 추가</button></div>
+      <p class="lead">찾은 숙소, 항공권, 투어·티켓을 모아 두세요. 함께 보는 사람과 같이 고칠 수 있어요.</p>
+      <div class="fbar"><div class="see" id="ffilter" style="margin:0"></div><span class="small" id="fsum"></span></div>
+      <div class="finds" id="flist"></div>
+    </section>
+    <section class="sec">
+      <div class="sechead"><h2>함께 쓰는 메모</h2><span class="small" id="memost"></span></div>
       <textarea class="memo-all" id="memo" placeholder="정할 것, 물어볼 것, 아무거나 적어 두세요."></textarea>
-      <div class="small" id="memost" style="margin-top:4px"></div>
-    </div>
-  </section>
+    </section>
+    <section class="sec" id="air">
+      <div class="sechead"><h2>항공권 추천</h2></div>
+      <p class="lead">12월 15일에 조회한 실제 가격이에요. 인천–신치토세 직항, 1인 왕복, 위탁 수하물 15kg 포함.</p>
+      <div class="card">
+        <div class="gtitle">출발일별 4박 왕복 최저가 <span class="small" style="font-weight:400">· 막대를 누르면 그 날짜로 바뀌어요</span></div>
+        <div class="cols" id="fare"></div><div class="colx" id="farex"></div>
+        <p class="small" style="margin:10px 0 0" id="farenote"></p>
+      </div>
+      <div class="g3" id="flights" style="margin-top:12px"></div>
+      <div class="see">
+        <span class="pill caution">⚠ 가격은 계속 바뀌어요. 예약 직전에 다시 확인하세요</span>
+        <span class="pill">트리니티항공 = 옛 티웨이항공</span>
+        <span class="pill">"가장 쌈"은 항공사가 달라 편도 두 장을 따로 사요</span>
+      </div>
+    </section>
+  </div>
 
-  <section id="air">
-    <div class="eyebrow">FLIGHT</div>
-    <h2>항공권 추천</h2>
-    <p class="lead">2026년 12월 15일 13시 50분에 조회한 실제 가격입니다. 인천–신치토세 직항, 1인 왕복, 위탁 수하물 15kg 포함 요금 기준.</p>
-    <div class="card">
-      <div class="gtitle" style="margin-top:0">출발일별 4박 왕복 최저가 (1인) <span class="small" style="font-weight:400">· 막대를 누르면 그 날짜로 바뀝니다</span></div>
-      <div class="cols" id="fare"></div><div class="colx" id="farex"></div>
-      <p class="small" style="margin:10px 0 0" id="farenote"></p>
-    </div>
-    <div class="g3" id="flights" style="margin-top:14px"></div>
-    <div class="card" style="margin-top:14px"><div class="see" style="margin-top:0">
-      <span class="pill caution">⚠ 가격은 계속 바뀝니다. 예약 직전에 다시 확인하세요</span>
-      <span class="pill">"가장 쌈" 안은 항공사가 달라 편도 두 장을 따로 삽니다</span>
-      <span class="pill">추천안은 가는 편·오는 편 모두 트리니티항공이라 한 항공사에서 왕복으로 살 수 있습니다</span>
-      <span class="pill">트리니티항공 = 옛 티웨이항공</span>
-    </div></div>
-  </section>
-
-  <section id="book">
-    <div class="eyebrow">BOOKING</div>
-    <h2>예약 순서</h2>
-    <p class="lead">왼쪽부터 차례로 예약합니다. 예약하고 아래 카드에서 체크하면 동그라미가 채워집니다.</p>
-    <div class="card"><div class="steps" id="steps"></div></div>
-    <div class="g3" id="booking" style="margin-top:14px"></div>
-  </section>
-
-  <section id="budget">
-    <div class="eyebrow">BUDGET</div>
-    <h2>예산</h2>
-    <p class="lead">금액은 <b>어림값</b>입니다. 오른쪽 표의 숫자를 실제 견적으로 고치면 그림이 바로 바뀝니다.</p>
-    <div class="g2">
+  <!-- 준비 -->
+  <div class="tab" id="tab-prep" hidden>
+    <section class="sec">
+      <div class="sechead"><h2>예산</h2></div>
       <div class="card">
         <div class="small" id="bcap"></div>
         <div class="big" id="btotal"></div>
-        <div class="small" id="bsub" style="font-size:14px;color:var(--ink2)"></div>
+        <div id="bsub" style="font-size:14px;color:var(--ink2)"></div>
         <div class="seg" id="seg"></div>
         <div class="leg" id="leg"></div>
+        <details class="fold"><summary>금액 고치기</summary>
+          <div class="tscroll"><table>
+            <thead><tr><th>항목</th><th class="num">단가</th><th class="num">계산</th><th class="num">합계</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table></div>
+          <p class="small" style="margin:10px 0 0">금액은 어림값이에요. 실제 견적으로 고치면 함께 보는 사람에게도 저장돼요. · <a href="#" id="reset">기본값으로 되돌리기</a></p>
+        </details>
       </div>
-      <div class="card">
-        <table>
-          <thead><tr><th>항목</th><th class="num">단가</th><th class="num">계산</th><th class="num">합계 (원)</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-        <p class="small" style="margin:10px 0 0"><a href="#" id="reset">기본값으로 되돌리기</a> · 고친 값은 이 브라우저에 저장됩니다.</p>
-      </div>
-    </div>
-  </section>
+    </section>
+    <section class="sec">
+      <div class="sechead"><h2>준비물</h2><span class="small">챙긴 것을 눌러 표시하세요</span></div>
+      <div class="g3" id="packs"></div>
+    </section>
+  </div>
 
-  <section id="pack">
-    <div class="eyebrow">PACKING</div>
-    <h2>준비물</h2>
-    <p class="lead">챙긴 것을 누르면 파랗게 바뀝니다.</p>
-    <div class="g3" id="packs"></div>
-  </section>
-
-  <section id="when">
-    <div class="eyebrow">WHEN</div>
-    <h2>언제 갈까</h2>
-    <p class="lead">주황색 띠가 우리 여행 기간입니다. 출발일을 바꾸면 띠가 움직여 어떤 행사와 겹치는지 보입니다.</p>
-    <div class="card">
-      <div class="gantt"><div class="gtracks" id="gantt"></div></div>
-      <div class="see" id="see"></div>
-    </div>
-    <div class="g2" style="margin-top:14px">
+  <!-- 가이드 -->
+  <div class="tab" id="tab-guide" hidden>
+    <section class="sec">
+      <div class="sechead"><h2>행사 달력</h2></div>
+      <p class="lead">주황색 띠가 우리 여행 기간이에요.</p>
       <div class="card">
-        <div class="gtitle" style="margin-top:0">1월 기온 (평년, ℃)</div>
-        <div class="temps" id="temps"></div>
-        <p class="small" style="margin:6px 0 0">막대는 아침 최저~낮 최고, 흰 눈금은 하루 평균입니다. 서울보다 조금 더 춥고, 한파 때는 -10℃ 아래로 내려갑니다.</p>
+        <div class="gantt"><div class="gtracks" id="gantt"></div></div>
+        <div class="see" id="see"></div>
       </div>
-      <div class="card">
-        <div class="gtitle" style="margin-top:0">겨울 삿포로는 이렇습니다</div>
-        <div class="facts">
-          <div class="fact"><div class="e">❄️</div><div class="n">137cm</div><div class="t">1월 한 달 동안 내리는 눈</div></div>
-          <div class="fact"><div class="e">🌇</div><div class="n">16:30</div><div class="t">해 지는 시각. 17시면 깜깜</div></div>
-          <div class="fact"><div class="e">☀️</div><div class="n">9시간 반</div><div class="t">낮 길이 (해 뜸 7시)</div></div>
+    </section>
+    <section class="sec">
+      <div class="sechead"><h2>날씨</h2></div>
+      <div class="g2">
+        <div class="card">
+          <div class="gtitle">1월 기온 (평년, ℃)</div>
+          <div class="temps" id="temps"></div>
+          <p class="small" style="margin:6px 0 0">막대는 아침 최저~낮 최고, 흰 눈금은 하루 평균이에요. 한파 때는 -10℃ 아래로 내려갑니다.</p>
+        </div>
+        <div class="card">
+          <div class="gtitle">겨울 삿포로는</div>
+          <div class="facts">
+            <div class="fact"><div class="e">❄️</div><div class="n">137cm</div><div class="t">1월 한 달 내리는 눈</div></div>
+            <div class="fact"><div class="e">🌇</div><div class="n">16:30</div><div class="t">해 지는 시각</div></div>
+            <div class="fact"><div class="e">☀️</div><div class="n">9시간 반</div><div class="t">낮 길이</div></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="map">
-    <div class="eyebrow">ROUTE</div>
-    <h2>이동 약도</h2>
-    <p class="lead">삿포로에 묵으면서 하루씩 다녀오는 구조입니다. 실제 지도가 아닌 약도이고, 주황 숫자는 가는 날입니다.</p>
-    <div class="card map" id="mapbox"></div>
-  </section>
-
-  <section id="food">
-    <div class="eyebrow">EAT &amp; SEE</div>
-    <h2>맛집 · 둘이 가기 좋은 곳</h2>
-    <p class="lead">유명한 곳 위주입니다. 줄이 긴 곳이 많으니 식사 시간을 조금 비켜 가세요. 이름을 누르면 지도가 열립니다.</p>
-    <div id="places"></div>
-  </section>
-
-  <section id="tips">
-    <div class="eyebrow">TIPS</div>
-    <h2>겨울 삿포로 팁</h2>
-    <p class="lead">처음 가면 놓치기 쉬운 것들입니다.</p>
-    <div class="g4" id="tipcards"></div>
-    <div class="card" style="margin-top:14px">
-      <div class="gtitle" style="margin-top:0">🆘 비상 연락처</div>
-      <div class="sos">
-        <span><b>경찰 110</b> · <b>구급·화재 119</b></span>
-        <span><b>주삿포로 총영사관</b> 011-218-0288</span>
-        <span><b>외교부 영사콜센터</b> +82-2-3210-0404 (24시간)</span>
-        <span><a href="https://www.new-chitose-airport.jp/ko/" target="_blank" rel="noopener">신치토세 공항 운항 정보</a> · <a href="https://www.jrhokkaido.co.jp/global/korean/" target="_blank" rel="noopener">JR 홋카이도 운행 정보</a> · <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=016000" target="_blank" rel="noopener">기상청 예보</a></span>
+    </section>
+    <section class="sec">
+      <div class="sechead"><h2>이동 약도</h2></div>
+      <p class="lead">삿포로에 묵으면서 하루씩 다녀오는 구조예요. 실제 지도가 아닌 약도입니다.</p>
+      <div class="card map" id="mapbox"></div>
+    </section>
+    <section class="sec">
+      <div class="sechead"><h2>맛집 · 가볼 곳</h2></div>
+      <p class="lead">이름을 누르면 지도가 열려요. 줄이 긴 곳이 많으니 식사 시간을 조금 비켜 가세요.</p>
+      <div id="places"></div>
+    </section>
+    <section class="sec">
+      <div class="sechead"><h2>겨울 삿포로 팁</h2></div>
+      <div class="g4" id="tipcards"></div>
+      <div class="card" style="margin-top:12px">
+        <div class="gtitle">🆘 비상 연락처</div>
+        <div class="sos">
+          <span><b>경찰 110</b> · <b>구급·화재 119</b></span>
+          <span><b>주삿포로 총영사관</b> 011-218-0288</span>
+          <span><b>외교부 영사콜센터</b> +82-2-3210-0404</span>
+          <span><a href="https://www.new-chitose-airport.jp/ko/" target="_blank" rel="noopener">공항 운항 정보</a> · <a href="https://www.jrhokkaido.co.jp/global/korean/" target="_blank" rel="noopener">JR 운행 정보</a> · <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=016000" target="_blank" rel="noopener">기상청 예보</a></span>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+    <footer>
+      행사 일정과 요금은 바뀔 수 있어요. 예약 전에 공식 사이트에서 다시 확인하세요. 기온·적설은 평년값입니다.<br>
+      출처: <a href="https://www.visit-hokkaido.jp/event/detail/154" target="_blank" rel="noopener">눈축제 일정</a> ·
+      <a href="https://www.sapporo.travel/?p=124466" target="_blank" rel="noopener">조잔케이 유키토로</a> ·
+      <a href="https://www.sapporo.travel/event/event-list/?cssn%5B%5D=s-winter" target="_blank" rel="noopener">삿포로 겨울 행사</a> ·
+      <a href="https://www.jrhokkaido.co.jp/airport/" target="_blank" rel="noopener">쾌속 에어포트 요금</a> ·
+      <a href="https://www.jrhokkaido.co.jp/global/english/ticket/railpass/" target="_blank" rel="noopener">JR 패스</a> ·
+      <a href="https://www.city.sapporo.jp/citytax/shukuhakuzei/" target="_blank" rel="noopener">숙박세</a> ·
+      <a href="https://kr.trip.com/flights/" target="_blank" rel="noopener">항공권 가격</a>
+    </footer>
+  </div>
+</main>
 
-  <footer>
-    확인한 날짜: 2026년 12월 4일. 행사 일정과 요금은 바뀔 수 있으니 예약 전에 공식 사이트에서 다시 확인하세요. 기온·적설은 평년값입니다.<br>
-    출처: <a href="https://www.visit-hokkaido.jp/event/detail/154" target="_blank" rel="noopener">눈축제 일정</a> ·
-    <a href="https://www.sapporo.travel/?p=124466" target="_blank" rel="noopener">조잔케이 유키토로 2027</a> ·
-    <a href="https://www.sapporo.travel/event/event-list/?cssn%5B%5D=s-winter" target="_blank" rel="noopener">삿포로 겨울 행사</a> ·
-    <a href="https://www.jrhokkaido.co.jp/airport/" target="_blank" rel="noopener">쾌속 에어포트 요금</a> ·
-    <a href="https://www.jrhokkaido.co.jp/global/english/ticket/railpass/" target="_blank" rel="noopener">JR 홋카이도 패스</a> ·
-    <a href="https://www.city.sapporo.jp/citytax/shukuhakuzei/" target="_blank" rel="noopener">삿포로시 숙박세</a> ·
-    <a href="https://www.aeroroutes.com/eng/260914-ypnw26cts" target="_blank" rel="noopener">항공 노선</a> ·
-    <a href="https://kr.trip.com/flights/" target="_blank" rel="noopener">항공권 가격 (트립닷컴)</a>
-  </footer>
-</div>
+<nav class="tabbar" aria-label="메뉴">
+  <button type="button" data-tab="plan"><span class="ti">🗓️</span>일정</button>
+  <button type="button" data-tab="book"><span class="ti">🎫</span>예약</button>
+  <button type="button" data-tab="prep"><span class="ti">🧳</span>준비</button>
+  <button type="button" data-tab="guide"><span class="ti">🧭</span>가이드</button>
+</nav>
+<div id="recback"></div>
+
+<dialog id="sdlg"><form method="dialog">
+  <h3>여행 설정</h3>
+  <div class="row"><label>출발일 <input type="date" id="start"></label><label>기간 <select id="nights"><option value="3">3박 4일</option><option value="4">4박 5일</option></select></label></div>
+  <div class="row"><label>인원 <input type="number" id="people" min="1" max="6"></label><label>환율 (100엔 = ? 원) <input type="number" id="rate" min="500" max="1500"></label></div>
+  <p class="small" style="margin:0">바꾸면 함께 보는 사람 화면도 같이 바뀌어요.</p>
+  <div class="btns"><button value="ok" class="primary">완료</button></div>
+</form></dialog>
 
 <dialog id="idlg"><form method="dialog" id="iform">
   <h3 id="idlgt">일정 고치기</h3>
@@ -597,6 +603,7 @@
   <label>메모 <textarea name="memo" maxlength="2000" placeholder="장점, 단점, 위치, 취소 규정 등"></textarea></label>
   <div class="btns"><button value="cancel" formnovalidate>닫기</button><button value="ok" class="primary">저장</button></div>
 </form></dialog>
+
 
 <script>
 const $ = (s) => document.querySelector(s);
@@ -1035,36 +1042,42 @@ function renderMap() {
   </svg>`;
 }
 
+// ---------- booking checklist ----------
+function dueInfo(x) {
+  const start = dayOf(0), off = !!x.only4 && Number(store.nights) !== 4, done = !!store.booked[x.k];
+  const due = x.due > 0 ? new Date(start.getTime() - x.due * DAY) : null;
+  const late = !done && !off && !!due && today() > due;
+  const label = off ? '4박일 때만' : done ? '예약함' : x.due === 0 ? '지금' : x.due < 0 ? '현지에서' : late ? `${md(due)} 지남` : `${md(due)}까지`;
+  return { off, done, due, late, label, now: !done && !off && x.due === 0 };
+}
+function renderBooking() {
+  const bl = bookList(), booked = bl.filter((x) => store.booked[x.k]).length;
+  $('#bprog').innerHTML = `<span><b>${booked} / ${bl.length}</b> 완료</span><div class="meter"><i style="width:${(booked / bl.length) * 100}%"></i></div>`;
+  $('#booking').innerHTML = BOOK.map((x) => { const d = dueInfo(x);
+    return `<details class="brow${d.done ? ' done' : ''}${d.off ? ' off' : ''}" data-bk="${x.k}"${ui.openBook.has(x.k) ? ' open' : ''}>
+      <summary><button type="button" class="bcheck" data-book="${x.k}" aria-pressed="${d.done}" aria-label="${x.t} 예약 완료 표시">${d.done ? '✓' : ''}</button><span class="bi">${x.i}</span><span class="bt">${x.t}</span><span class="bdue${d.late ? ' late' : d.now ? ' now' : ''}">${d.label}</span><span class="chev">›</span></summary>
+      <div class="bbody"><p>${x.when}</p><div class="links">${x.links}</div><p class="small">${x.foot}</p></div></details>`; }).join('');
+  // the one thing to do next, shown on the plan tab
+  const next = bl.filter((x) => x.due >= 0 && !store.booked[x.k]).sort((a, b) => (b.due === 0 ? 1e9 : b.due) - (a.due === 0 ? 1e9 : a.due))[0];   // 'now' items first, then the earliest deadline
+  const el = $('#nudge');
+  el.hidden = !next;
+  if (next) { const d = dueInfo(next);
+    el.innerHTML = `<span class="ne">${next.i}</span><div><b>다음 할 일 · ${next.t} 예약</b><div class="nd">${d.late ? '기한이 지났어요 (' + d.label + ')' : d.now ? '지금 하는 게 좋아요' : d.label}</div></div><button type="button" data-tab="book">예약 보기</button>`; }
+}
+
 function render() {
   const n = Number(store.nights), p = Number(store.people);
   const start = dayOf(0), end = dayOf(n), dd = Math.round((start - today()) / DAY);
   const b = budget();
   const bl = bookList(), booked = bl.filter((x) => store.booked[x.k]).length;
   $('#dday').textContent = dd > 0 ? `D-${dd}` : dd === 0 ? 'D-DAY' : '다녀옴';
-  $('#ddaycap').textContent = `${fmt(start)} ~ ${fmt(end)} · ${n}박 ${n + 1}일`;
-
-  $('#tiles').innerHTML = [
-    ['🗓️', '기간', `${n}박 ${n + 1}일`, `${fmt(start)} 출발`],
-    ['💰', `예상 경비 (${p}명)`, man(b.total), `1인당 약 ${man(b.total / p)}`],
-    ['✅', '예약 진행', `${booked} / ${bl.length}`, `<div class="meter"><i style="width:${(booked / bl.length) * 100}%"></i></div>`],
-    ['🌡️', '1월 기온', '-7 ~ -1℃', '거의 매일 눈'],
-    ['🌇', '해 지는 시각', '16시 반', '17시면 어두움'],
-  ].map((t) => `<div class="tile"><div class="ico">${t[0]}</div><div style="flex:1;min-width:0"><div class="k">${t[1]}</div><div class="v">${t[2]}</div><div class="s">${t[3]}</div></div></div>`).join('');
+  $('#ddaycap').textContent = `${fmt(start)} – ${fmt(end)} · ${n}박 ${n + 1}일 · ${p}명`;
 
   renderGantt(); renderFlights(); renderTemps(); renderMap();
 
   renderPlan();
 
-  const t0 = today();
-  $('#steps').innerHTML = BOOK.map((x) => {
-    const off = x.only4 && n !== 4, done = !!store.booked[x.k];
-    const due = x.due > 0 ? new Date(start.getTime() - x.due * DAY) : null;
-    const late = !done && !off && (x.due === 0 || (due && t0 > due));
-    const w = x.due === 0 ? '지금' : x.due < 0 ? '현지에서' : `${md(due)}까지`;
-    return `<div class="step${done ? ' done' : ''}${late && x.due > 0 ? ' late' : ''}${off ? ' off' : ''}"><div class="dot">${done ? '✓' : x.i}</div><div class="n">${x.t}</div><div class="w">${off ? '4박일 때만' : done ? '예약함' : late && x.due > 0 ? '⚠ ' + w : w}</div></div>`;
-  }).join('');
-  $('#booking').innerHTML = BOOK.map((x) => `<div class="card book"${x.only4 && n !== 4 ? ' style="opacity:.5"' : ''}><h3><span>${x.i}</span>${x.t}</h3><div class="when">${x.when}</div><div class="links">${x.links}</div>
-    <p class="small" style="margin:10px 0 0">${x.foot}</p><label class="done-l"><input type="checkbox" data-book="${x.k}" ${store.booked[x.k] ? 'checked' : ''}> ${store.booked[x.k] ? '✓ 예약함' : '예약했으면 체크'}</label></div>`).join('');
+  renderBooking();
 
   const cats = CATS.map((c, i) => ({ c, i, v: b.rows.filter((r) => r.cat === c).reduce((s, r) => s + r.sum, 0) }));
   $('#bcap').textContent = `${p}명 · ${n}박 ${n + 1}일 예상 경비`;
@@ -1106,7 +1119,6 @@ document.addEventListener('click', (e) => {
   if (c) { put('checks/' + c.dataset.check, !store.checks[c.dataset.check] || null); render(); }
 });
 $('#reset').onclick = (e) => { e.preventDefault(); put('amounts', null); store.amounts = {}; render(); };
-$('#rows').closest('.card').querySelector('.small').lastChild.textContent = ' · 고친 값은 함께 보는 사람에게도 저장됩니다.';
 
 // ---------- our finds ----------
 const FTYPES = { stay: ['🏨', '숙소'], flight: ['✈️', '항공'], ticket: ['🎫', '투어·티켓'], food: ['🍽️', '식당·카페'], move: ['🚆', '교통'], etc: ['📌', '기타'] };
@@ -1182,7 +1194,7 @@ document.addEventListener('mousemove', (e) => {
 
 // falling snow in the header
 const hero = $('#hero');
-for (let i = 0; i < 46; i++) {
+for (let i = 0; i < 26; i++) {
   const f = document.createElement('span'); f.className = 'flake';
   const s = 2 + Math.random() * 4;
   f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;opacity:${0.35 + Math.random() * 0.55};animation-duration:${7 + Math.random() * 9}s;animation-delay:${-Math.random() * 16}s`;
@@ -1190,7 +1202,7 @@ for (let i = 0; i < 46; i++) {
 }
 // ---------- itinerary editor ----------
 const EMOJIS = ['✈️', '🚆', '🚌', '🚶', '🏨', '♨️', '🍛', '🍜', '🍣', '🍖', '🦀', '🐟', '🍨', '☕', '🍰', '🍺', '🗼', '🌉', '🚡', '🏮', '⛄', '🧊', '🛍️', '🎁', '📷', '🌳', '⛩️', '⛷️', '🐧', '🌋', '🎿', '📌'];
-const ui = { day: Number(sessionStorage.getItem('sap_day') || 0), rec: sessionStorage.getItem('sap_rec') || 'courses', cat: 'all', gap: null, edit: null, course: null };
+const ui = { day: Number(sessionStorage.getItem('sap_day') || 0), rec: sessionStorage.getItem('sap_rec') || 'courses', cat: 'all', gap: null, edit: null, course: null, openBook: new Set() };
 let gotSnapshot = false;
 const josa = (w, a, b) => { const c = String(w).trim().slice(-1).charCodeAt(0); if (c < 0xac00 || c > 0xd7a3) return a + '(' + b + ')'; return (c - 0xac00) % 28 ? a : b; };
 const hhmm = (h) => { const hh = Math.floor(h + 1e-6), mm = Math.round((h - hh) * 60); return String(hh).padStart(2, '0') + ':' + String(mm === 60 ? 0 : mm).padStart(2, '0'); };
@@ -1282,6 +1294,8 @@ function renderPlan() {
     Array.from({ length: n }, (_, i) => { const d = dayOf(i), r = dayRec(i);
       return `<button type="button" class="dtab${ui.day === i ? ' on' : ''}" data-day="${i}"><b>${i + 1}일째 · ${md(d)} ${WD[d.getDay()]}</b><span>${esc(r?.title || '비어 있음')}</span></button>`; }).join('');
   $('#namebar').hidden = !!me();
+  $('#planwrap').classList.toggle('all', ui.day === 'all');
+  $('#recs').hidden = ui.day === 'all';
   if (ui.day === 'all') { renderOverview(); return; }
   renderDay(ui.day);
   renderRecs(ui.day);
@@ -1297,26 +1311,26 @@ function renderDay(i) {
   const its = dayItems(i), r = dayRec(i), d = dayOf(i), gaps = gapsOf(its);
   const hp = (h) => Math.max(0, Math.min(100, ((h - 6) / 17) * 100));
   let rows = '';
-  const gapRow = (g) => `<button type="button" class="gaprow${ui.gap && ui.gap.from === g.from && ui.gap.day === i ? ' on' : ''}" data-gap="${g.from}|${g.to}"><span>${hhmm(g.from)} ~ ${hhmm(g.to)} 비어 있어요</span><b>이 시간 추천 보기</b></button>`;
-  if (!its.length) rows = `<div class="emptyday"><div class="e">🗓️</div><b>아직 일정이 없어요</b><span>오른쪽 <b>추천 코스</b>로 하루를 한 번에 채우거나, 아래에서 하나씩 넣어 보세요.</span></div>`;
+  const gapRow = (g) => `<button type="button" class="gaprow${ui.gap && ui.gap.from === g.from && ui.gap.day === i ? ' on' : ''}" data-gap="${g.from}|${g.to}">＋ ${hhmm(g.from)} ~ ${hhmm(g.to)} 비는 시간 채우기</button>`;
+  if (!its.length) rows = `<div class="emptyday"><div class="e">🗓️</div><b>아직 일정이 없어요</b><span><b>추천 코스</b>로 하루를 한 번에 채우거나, 하나씩 넣어 보세요.</span></div>`;
   its.forEach((x, k) => {
+    if (k > 0 && its[k - 1].h < 16.5 && x.h >= 16.5) rows += '<div class="sunrow">🌇 16:30쯤 해가 져요</div>';
     rows += `<div class="tlrow" data-item="${x.id}" tabindex="0" role="button" aria-label="${esc(hhmm(x.h) + ' ' + x.title)} 고치기">
       <div class="tltime">${hhmm(x.h)}${(x.dur || 1) >= 1.5 ? `<small>~${hhmm(x.h + x.dur)}</small>` : ''}</div><div class="tldot">${esc(x.e)}</div>
       <div class="tlbody"><div class="tltitle">${esc(x.title)}</div>${x.note ? `<div class="tlnote">${esc(x.note)}</div>` : ''}
         <div class="tllinks">${x.place ? `<a href="${mapUrl(x.place)}" target="_blank" rel="noopener" data-stop>📍 지도</a>` : ''}${/^https?:\/\//.test(x.url || '') ? `<a href="${esc(x.url)}" target="_blank" rel="noopener" data-stop>🔗 링크</a>` : ''}${x.by ? `<span class="by">${esc(x.by)}</span>` : ''}</div></div>
-      <div class="tledit" aria-hidden="true">✎</div></div>`;
+      <div class="tledit" aria-hidden="true">›</div></div>`;
     const g = gaps.find((gg) => gg.after === x.id);
     if (g) rows += gapRow(g);
   });
   if (!its.length && gaps[0]) rows += gapRow(gaps[0]);
-  $('#dayview').className = 'dayview';
+  $('#dayview').className = 'card dayview';
   $('#dayview').innerHTML = `<div class="dayhead">
       <div><div class="date">${i + 1}일째 · ${fmt(d)}</div>
         <h3 class="daytitle"><span id="dtitle">${esc(r?.title || '새 일정')}</span><button type="button" class="ibtn" id="dtitleedit" aria-label="날 제목 고치기">✎</button></h3></div>
       <div class="dayacts"><button type="button" class="ghost" id="dayreset">기본 일정으로</button><button type="button" class="ghost" id="dayclear">비우기</button></div></div>
-    <div class="ruler">${its.map((x) => `<button type="button" class="pin" style="left:${hp(x.h)}%" data-item="${x.id}" title="${hhmm(x.h)} ${esc(x.title)}">${esc(x.e)}</button>`).join('')}${[6, 9, 12, 15, 18, 21].map((h) => `<div class="hr" style="left:${hp(h)}%">${h}시</div>`).join('')}</div>
     <div class="tl">${rows}</div>
-    <button type="button" class="addrow" id="additem">＋ 일정 추가</button>`;
+    <div class="dayfoot"><button type="button" class="addrow" id="additem">＋ 직접 추가</button><button type="button" class="addrow" id="recopen">✨ 추천에서 고르기</button></div>`;
 }
 function renderRecs(i) {
   const its = dayItems(i), has = (s) => its.some((x) => (s.place && x.place === s.place) || x.title.includes(s.name));
@@ -1392,18 +1406,20 @@ $('#cdlg').addEventListener('close', () => {
 // ---------- clicks ----------
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-stop]')) return;                       // map / link inside a row
-  const t = e.target.closest('[data-day],[data-item],[data-gap],[data-rec],[data-cat],[data-spot],[data-course],#gapclear,#additem,#dtitleedit,#dayreset,#dayclear');
+  const t = e.target.closest('[data-day],[data-item],[data-gap],[data-rec],[data-cat],[data-spot],[data-course],#gapclear,#additem,#dtitleedit,#dayreset,#dayclear,#recopen,#recclose,#recback');
   if (!t) return;
   const d = t.dataset, i = ui.day;
-  if (d.day !== undefined) { ui.day = d.day === 'all' ? 'all' : Number(d.day); ui.gap = null; sessionStorage.setItem('sap_day', ui.day); renderPlan(); if (t.classList.contains('ovday')) $('#plan').scrollIntoView({ behavior: 'smooth' }); }
+  if (d.day !== undefined) { ui.day = d.day === 'all' ? 'all' : Number(d.day); ui.gap = null; sessionStorage.setItem('sap_day', ui.day); renderPlan(); if (t.classList.contains('ovday')) window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (d.item) openItem(i, d.item);
-  else if (d.gap) { const [a, b] = d.gap.split('|').map(Number); ui.gap = { day: i, from: a, to: b }; ui.rec = 'spots'; ui.cat = 'all'; renderPlan(); if (innerWidth < 900) $('#recs').scrollIntoView({ behavior: 'smooth' }); }
+  else if (d.gap) { const [a, b] = d.gap.split('|').map(Number); ui.gap = { day: i, from: a, to: b }; ui.rec = 'spots'; ui.cat = 'all'; renderPlan(); openRecs(); }
   else if (d.rec) { ui.rec = d.rec; sessionStorage.setItem('sap_rec', d.rec); renderRecs(i); }
   else if (d.cat) { ui.cat = d.cat; renderRecs(i); }
-  else if (d.spot) { const s = SPOTS[Number(d.spot)]; const h = ui.gap && ui.gap.day === i ? freeHour(i, Math.max(ui.gap.from, Math.min(s.h, ui.gap.to - s.dur)), s.dur) : freeHour(i, s.h, s.dur); addItem(i, { h, dur: s.dur, e: s.e, title: s.name, place: s.place, note: s.note }); ui.gap = null; renderPlan(); }
-  else if (d.course) openCourse(d.course);
+  else if (d.spot) { const s = SPOTS[Number(d.spot)]; const h = ui.gap && ui.gap.day === i ? freeHour(i, Math.max(ui.gap.from, Math.min(s.h, ui.gap.to - s.dur)), s.dur) : freeHour(i, s.h, s.dur); addItem(i, { h, dur: s.dur, e: s.e, title: s.name, place: s.place, note: s.note }); ui.gap = null; closeRecs(); renderPlan(); }
+  else if (d.course) { closeRecs(); openCourse(d.course); }
   else if (t.id === 'gapclear') { ui.gap = null; renderRecs(i); }
   else if (t.id === 'additem') openItem(i, null);
+  else if (t.id === 'recopen') openRecs();
+  else if (t.id === 'recclose' || t.id === 'recback') closeRecs();
   else if (t.id === 'dayreset') { const cid = defaultCourses(Number(store.nights))[i]; if (cid) applyCourse(i, cid, 'replace'); }
   else if (t.id === 'dayclear') { const prev = dayRec(i); put('plan/days/d' + i, { title: prev?.title || '새 일정', items: {} }); render(); toast(`${i + 1}일째를 비웠어요`, '되돌리기', () => { put('plan/days/d' + i, prev); render(); }, 7000); }
   else if (t.id === 'dtitleedit') {
@@ -1417,6 +1433,32 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches && e.target.matches('.tlrow')) openItem(ui.day, e.target.dataset.item); });
 $('#namesave').onclick = () => { const v = $('#namein').value.trim(); if (!v) return; localStorage.setItem('sapporo_me', v); toast(`반가워요, <b>${esc(v)}</b>님. 고친 내용에 이름이 표시돼요`); renderPlan(); };
 $('#namein').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#namesave').click(); });
+
+// ---------- tabs, settings, recommendation sheet ----------
+const TABS = ['plan', 'book', 'prep', 'guide'];
+function showTab(t, user) {
+  if (!TABS.includes(t)) t = 'plan';
+  for (const k of TABS) $('#tab-' + k).hidden = k !== t;
+  for (const b of document.querySelectorAll('[data-tab]')) { b.classList.toggle('on', b.dataset.tab === t); if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', b.dataset.tab === t); }
+  if (user) { history.replaceState(null, '', '#' + t); window.scrollTo({ top: 0 }); closeRecs(); }
+}
+function openRecs() { $('#recs').classList.add('open'); $('#recback').classList.add('open'); if (innerWidth <= 900) document.body.style.overflow = 'hidden'; }
+function closeRecs() { $('#recs').classList.remove('open'); $('#recback').classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('click', (e) => {
+  const bc = e.target.closest('.bcheck');
+  if (bc) { e.preventDefault(); const k = bc.dataset.book; put('booked/' + k, !store.booked[k] || null); render(); return; }
+  const tb = e.target.closest('[data-tab]');
+  if (tb) { showTab(tb.dataset.tab, true); return; }
+  if (e.target.closest('#sopen')) $('#sdlg').showModal();
+});
+document.addEventListener('toggle', (e) => {
+  const d = e.target;
+  if (d.matches && d.matches('.brow')) { if (d.open) ui.openBook.add(d.dataset.bk); else ui.openBook.delete(d.dataset.bk); }
+}, true);
+window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+// dialogs close when the dark area around them is tapped
+for (const dlg of document.querySelectorAll('dialog')) dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close('cancel'); });
+showTab(location.hash.slice(1));
 
 render();
 syncLabel();
