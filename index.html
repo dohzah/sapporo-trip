@@ -285,17 +285,17 @@
   <section id="air">
     <div class="eyebrow">FLIGHT</div>
     <h2>항공권 추천</h2>
-    <p class="lead">2026년 12월 4일 17시 45분에 조회한 실제 가격입니다. 인천–신치토세 직항, 1인 왕복, 위탁 수하물 15kg 포함 요금 기준.</p>
+    <p class="lead">2026년 12월 15일 13시 50분에 조회한 실제 가격입니다. 인천–신치토세 직항, 1인 왕복, 위탁 수하물 15kg 포함 요금 기준.</p>
     <div class="card">
-      <div class="gtitle" style="margin-top:0">출발일별 3박 왕복 최저가 (1인) <span class="small" style="font-weight:400">· 막대를 누르면 그 날짜로 바뀝니다</span></div>
+      <div class="gtitle" style="margin-top:0">출발일별 4박 왕복 최저가 (1인) <span class="small" style="font-weight:400">· 막대를 누르면 그 날짜로 바뀝니다</span></div>
       <div class="cols" id="fare"></div><div class="colx" id="farex"></div>
       <p class="small" style="margin:10px 0 0" id="farenote"></p>
     </div>
     <div class="g3" id="flights" style="margin-top:14px"></div>
     <div class="card" style="margin-top:14px"><div class="see" style="margin-top:0">
       <span class="pill caution">⚠ 가격은 계속 바뀝니다. 예약 직전에 다시 확인하세요</span>
-      <span class="pill">가는 편과 오는 편의 항공사가 달라 편도 두 장을 따로 삽니다</span>
-      <span class="pill">같은 항공사로 맞추려면 오는 편을 트리니티 18:20으로 (1인 약 5만 원 더)</span>
+      <span class="pill">"가장 쌈" 안은 항공사가 달라 편도 두 장을 따로 삽니다</span>
+      <span class="pill">추천안은 가는 편·오는 편 모두 트리니티항공이라 한 항공사에서 왕복으로 살 수 있습니다</span>
       <span class="pill">트리니티항공 = 옛 티웨이항공</span>
     </div></div>
   </section>
@@ -396,8 +396,12 @@
 
 <script>
 const $ = (s) => document.querySelector(s);
-const KEY = 'sapporo2027';
-const store = Object.assign({ start: '2027-01-20', nights: 3, people: 2, rate: 900, amounts: {}, checks: {}, booked: {} }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+const KEY = 'sapporo2027_0131';
+const old = JSON.parse(localStorage.getItem('sapporo2027') || '{}');
+if (old.amounts) delete old.amounts.air;
+const store = Object.assign({ start: '2027-01-31', nights: 4, people: 2, rate: 900, amounts: {}, checks: {}, booked: {} },
+  { checks: old.checks || {}, booked: old.booked || {}, amounts: old.amounts || {}, people: old.people || 2, rate: old.rate || 900 },
+  JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(store));
 // a link like index.html?start=2027-01-28&nights=4 opens with those values
 const qs = new URLSearchParams(location.search);
@@ -452,27 +456,28 @@ const D_LEAVE = { title: '마지막 하루 · 저녁 비행기', items: [
   [12.4, '🛍️', '점심', `${map('JRタワー 札幌ステラプレイス', 'JR 타워')} · ${map('狸小路商店街', '다누키코지 상점가')}`, '점심과 드럭스토어·과자 쇼핑.'],
   [15, '🚆', '15시', '삿포로역 → 신치토세 공항', '눈으로 JR이 늦을 수 있습니다. 16시까지 공항 도착이 목표.'],
   [16.4, '🍫', '공항', '라멘 도장 · 로이스 초콜릿 월드', '국내선 터미널 3층. 국제선과 이어져 있습니다.'],
-  [18.5, '✈️', '18:30 출발', '신치토세 → 인천 (21:55 도착)', '공항철도 막차 전에 도착합니다.'],
+  [18.3, '✈️', '18:20 출발', '신치토세 → 인천 (21:40 도착)', '공항철도 막차 전에 도착합니다.'],
 ] };
-const D_LEAVE_ONSEN = { title: '아침 온천 · 귀국', items: [
+const D_LEAVE_ONSEN = { title: '아침 온천 · 눈축제 첫날 · 귀국', items: [
   [7.5, '♨️', '아침', '아침 온천 · 료칸 조식', '눈 내리는 노천탕은 아침이 가장 좋습니다.'],
   [10, '🚌', '오전 10시경', '조잔케이 → 삿포로역', '버스 60분. 짐은 역 코인로커에.'],
-  [11.8, '🛍️', '점심', `${map('JRタワー 札幌ステラプレイス', 'JR 타워')} 쇼핑 · 점심`, `전망대 ${map('JRタワー展望室 T38', 'T38')}에서 마지막으로 시내를 한 번.`],
+  [11.6, '⛄', '11시~14시', `${map('さっぽろ雪まつり 大通会場', '삿포로 눈축제 첫날 (오도리 공원)')}`, '2/4가 눈축제 개막일입니다. 대형 눈 조각과 포장마차 점심. 오도리역에서 바로입니다.'],
+  [14.2, '🛍️', '오후', `${map('JRタワー 札幌ステラプレイス', 'JR 타워')} 쇼핑`, '선물 쇼핑 후 짐을 찾습니다.'],
   [15, '🚆', '15시', '삿포로역 → 신치토세 공항', '눈으로 JR이 늦을 수 있습니다. 16시까지 공항 도착이 목표.'],
-  [18.5, '✈️', '18:30 출발', '신치토세 → 인천 (21:55 도착)', ''],
+  [18.3, '✈️', '18:20 출발', '신치토세 → 인천 (21:40 도착)', ''],
 ] };
 const plan = () => (Number(store.nights) === 4 ? [D_ARRIVE, D_OTARU, D_BIEI, D_ONSEN, D_LEAVE_ONSEN] : [D_ARRIVE, D_OTARU, D_BIEI, D_LEAVE]);
 
 // ---------- flights (trip.com, checked 2026-12-04 17:45, per adult, nonstop, 15kg bag) ----------
-const FARES = [['2027-01-13', 529900], ['2027-01-14', 623100], ['2027-01-15', 0], ['2027-01-16', 502900], ['2027-01-17', 516200], ['2027-01-18', 512400], ['2027-01-19', 502300], ['2027-01-20', 473700],
-  ['2027-01-21', 535400], ['2027-01-22', 542600], ['2027-01-23', 513000], ['2027-01-24', 492200], ['2027-01-25', 522900], ['2027-01-26', 516200], ['2027-01-27', 560600], ['2027-01-28', 556900]];
+const FARES = [['2027-01-24', 507100], ['2027-01-25', 562600], ['2027-01-26', 570400], ['2027-01-27', 557200], ['2027-01-28', 535500], ['2027-01-29', 512300], ['2027-01-30', 476300], ['2027-01-31', 482400],
+  ['2027-02-01', 433700], ['2027-02-02', 430700], ['2027-02-03', 468400], ['2027-02-04', 624700], ['2027-02-05', 769000], ['2027-02-06', 675800], ['2027-02-07', 570800]];
 const FLIGHTS = [
-  { best: true, tag: '추천', title: '수~토 · 오전 출발', start: '2027-01-20', out: ['트리니티항공', '10:20', '13:10', 264700], back: ['제주항공', '18:30', '21:55', 272100],
-    why: '목~일 최저가와 같은 값인데 첫날 오후를 통째로 씁니다. 마지막 날도 저녁 비행기라 하루를 다 쓰고, 토요일에 돌아와 일요일은 쉽니다.' },
-  { tag: '가장 쌈', title: '수~토 · 오후 출발', start: '2027-01-20', out: ['트리니티항공', '14:40', '17:20', 201500], back: ['제주항공', '18:30', '21:55', 272100],
-    why: '1인 6만 원쯤 더 쌉니다. 대신 첫날은 17시 20분 도착이라 저녁 식사만 할 수 있습니다.' },
-  { tag: '평일 이틀만 쉴 때', title: '목~일 · 오전 출발', start: '2027-01-21', out: ['트리니티항공', '10:20', '13:10', 322300], back: ['제주항공', '18:30', '21:55', 295000],
-    why: '목·금 이틀만 쉬면 됩니다. 일요일 귀국편이 비싸 추천안보다 1인 8만 원쯤 더 듭니다.' },
+  { best: true, tag: '추천', title: '일~목 4박 · 같은 항공사 왕복', start: '2027-01-31', nights: 4, out: ['트리니티항공', '10:20', '13:10', 249700], back: ['트리니티항공', '18:20', '21:40', 298500],
+    why: '첫날 오후부터 쓰고, 마지막 날(2/4)이 삿포로 눈축제 첫날이라 오후 늦게까지 눈축제를 보고 떠납니다. 왕복 같은 항공사라 결항 때 처리도 쉽습니다.' },
+  { tag: '가장 쌈', title: '일~목 4박 · 오후 출발', start: '2027-01-31', nights: 4, out: ['제주항공', '14:45', '17:30', 238900], back: ['파라타항공', '14:05', '17:30', 264700],
+    why: '1인 약 4.5만 원 쌉니다. 대신 첫날은 17시 30분 도착, 마지막 날은 14시 출발이라 눈축제를 거의 못 봅니다.' },
+  { tag: '3박만 할 때', title: '일~수 3박', start: '2027-01-31', nights: 3, out: ['트리니티항공', '10:20', '13:10', 249700], back: ['트리니티항공', '18:20', '21:40', 300500],
+    why: '4박과 가격이 거의 같습니다(1인 약 2천 원 차이). 하루가 줄고 눈축제는 못 봅니다.' },
 ];
 
 // ---------- events ----------
@@ -507,7 +512,7 @@ const bookList = () => BOOK.filter((x) => !x.only4 || Number(store.nights) === 4
 // ---------- budget ----------
 const CATS = ['항공', '숙소', '식비', '투어·입장', '교통', '쇼핑', '기타'];      // fixed order = fixed colour
 const ROWS = [
-  { k: 'air', cat: '항공', label: '왕복 항공권', amt: 536800, cur: 'KRW', per: 'person' },
+  { k: 'air', cat: '항공', label: '왕복 항공권', amt: 548200, cur: 'KRW', per: 'person' },
   { k: 'hotel', cat: '숙소', label: '호텔 (2인 1실)', amt: 16000, cur: 'JPY', per: 'hotelnight' },
   { k: 'ryokan', cat: '숙소', label: '조잔케이 료칸 (2식 포함)', amt: 45000, cur: 'JPY', per: 'ryokan' },
   { k: 'tax', cat: '숙소', label: '숙박세', amt: 300, cur: 'JPY', per: 'personnight' },
@@ -617,8 +622,8 @@ function renderFlights() {
     return `<div class="col${sel ? ' sel' : ''}${v ? '' : ' none'}" data-start="${d}" data-tip="${fmt(dt)} 출발 · 3박: ${v ? won(v) + ' (1인)' : '조회 값 없음'}">${v && (sel || v === min) ? `<b>${(v / 10000).toFixed(1)}만${v === min ? ' 최저' : ''}</b>` : ''}<i style="height:${v ? (v / max) * 100 : 30}%"></i></div>`; }).join('');
   $('#farex').innerHTML = FARES.map(([d]) => { const dt = new Date(d + 'T00:00:00'); return `<span class="${d === store.start ? 'sel' : ''}">${md(dt)}<br>${WD[dt.getDay()]}</span>`; }).join('');
   const cur = FARES.find((f) => f[0] === store.start);
-  $('#farenote').textContent = n !== 3 ? '이 그래프는 3박 기준입니다. 4박(목~월)은 최저 약 51.6만 원으로 조회됐습니다.' : cur && cur[1] ? `지금 고른 ${fmt(dayOf(0))} 출발은 1인 ${won(cur[1])}부터입니다. ${cur[1] === min ? '조회한 날짜 중 가장 쌉니다.' : `가장 싼 날(${(min / 10000).toFixed(1)}만 원)보다 ${won(cur[1] - min)} 비쌉니다.`}` : '지금 고른 출발일은 조회한 범위(1/13~1/28) 밖입니다.';
-  $('#flights').innerHTML = FLIGHTS.map((f, i) => { const s = new Date(f.start + 'T00:00:00'), e = new Date(s.getTime() + 3 * DAY), pp = f.out[3] + f.back[3];
+  $('#farenote').textContent = n !== 4 ? '이 그래프는 4박 기준입니다. 3박(1/31~2/3)은 최저 약 51.4만 원으로 조회됐습니다.' : cur && cur[1] ? `지금 고른 ${fmt(dayOf(0))} 출발은 1인 ${won(cur[1])}부터입니다. ${cur[1] === min ? '조회한 날짜 중 가장 쌉니다.' : `가장 싼 날(${(min / 10000).toFixed(1)}만 원)보다 ${won(cur[1] - min)} 비쌉니다.`}` : '지금 고른 출발일은 조회한 범위(1/24~2/7) 밖입니다.';
+  $('#flights').innerHTML = FLIGHTS.map((f, i) => { const s = new Date(f.start + 'T00:00:00'), e = new Date(s.getTime() + f.nights * DAY), pp = f.out[3] + f.back[3];
     const leg = (hd, x, a, b) => `<div class="leg2"><div class="hd">${hd} · <b>${x[0]}</b> · ${won(x[3])}</div><div><div class="tm">${x[1]}</div><div class="ap">${a}</div></div><div class="mid"></div><div style="text-align:right"><div class="tm">${x[2]}</div><div class="ap">${b}</div></div></div>`;
     return `<div class="card fl${f.best ? ' best' : ''}"><span class="tag">${f.best ? '★ ' : ''}${f.tag}</span><h3>${f.title}</h3>${leg('가는 편 ' + fmt(s), f.out, '인천', '신치토세')}${leg('오는 편 ' + fmt(e), f.back, '신치토세', '인천')}
       <div class="price"><b>${man(pp)}</b> <span>1인 왕복 · ${p}명 ${man(pp * p)}</span></div><p>${f.why}</p><button class="btn" data-plan="${i}">이 일정으로 맞추기</button></div>`; }).join('');
@@ -715,7 +720,7 @@ document.addEventListener('change', (e) => {
 const sync = () => { $('#start').value = store.start; $('#nights').value = store.nights; save(); render(); };
 document.addEventListener('click', (e) => {
   const pl = e.target.closest('[data-plan]'), col = e.target.closest('[data-start]');
-  if (pl) { const f = FLIGHTS[pl.dataset.plan]; store.start = f.start; store.nights = 3; store.amounts.air = f.out[3] + f.back[3]; sync(); return; }
+  if (pl) { const f = FLIGHTS[pl.dataset.plan]; store.start = f.start; store.nights = f.nights; store.amounts.air = f.out[3] + f.back[3]; sync(); return; }
   if (col) { store.start = col.dataset.start; sync(); return; }
   const c = e.target.closest('[data-check]');
   if (c) { store.checks[c.dataset.check] = !store.checks[c.dataset.check]; save(); render(); }
