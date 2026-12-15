@@ -471,7 +471,7 @@ const save = () => localStorage.setItem(KEY, JSON.stringify(store));
 // Everyone who opens the page reads and writes the same record, and sees each other's changes live.
 // Without a database URL the page still works, saving to this device only.
 const DEFAULTS = { start: '2027-01-31', nights: 4, people: 2, rate: 900, amounts: {}, checks: {}, booked: {}, items: {}, memo: '' };
-const DB_URL = 'https://REPLACE-ME.firebasedatabase.app';
+const DB_URL = 'https://sapporo-trip-f2e62-default-rtdb.asia-southeast1.firebasedatabase.app';
 const TRIP = 'trips/sapporo-2027-q8x4m2k7';
 const dbParam = new URLSearchParams(location.search).get('db');
 const DB = (dbParam || (DB_URL.includes('REPLACE-ME') ? '' : DB_URL)).replace(/\/$/, '');
