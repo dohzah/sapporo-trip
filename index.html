@@ -197,6 +197,43 @@
   .chipb.on { background: var(--accent); border-color: var(--accent); color: #fff; }
   .chipb.on::before { content: "✓ "; }
 
+  /* shared finds */
+  .sync { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink2); margin-left: auto; align-self: center; }
+  .sync i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+  .sync.on i { background: var(--good); } .sync.bad i { background: var(--critical); }
+  .fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .fbar .grow { flex: 1; }
+  .primary { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 16px; border-radius: 10px; border: none; background: var(--accent); color: #fff; cursor: pointer; }
+  .finds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 12px; }
+  .find { display: flex; flex-direction: column; gap: 6px; }
+  .find.done { border-left: 4px solid var(--good); } .find.cancel { opacity: .5; }
+  .find .top { display: flex; gap: 10px; align-items: flex-start; }
+  .find .e { font-size: 26px; line-height: 1.1; }
+  .find h3 { margin: 0; font-size: 16px; word-break: break-word; }
+  .find .meta { font-size: 13px; color: var(--ink2); }
+  .find .price { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+  .find .memo { font-size: 13.5px; white-space: pre-wrap; word-break: break-word; background: var(--surface2); border-radius: 8px; padding: 6px 10px; }
+  .find .acts { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
+  .find .acts { flex-wrap: wrap; align-items: center; }
+  .find .acts .small { white-space: nowrap; }
+  .find .acts button { white-space: nowrap; font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); cursor: pointer; }
+  .st { font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 10px; margin-left: auto; white-space: nowrap; }
+  .st.cand { background: var(--surface2); color: var(--ink2); } .st.done { background: var(--good-bg); color: var(--ink); } .st.cancel { background: var(--surface2); color: var(--muted); text-decoration: line-through; }
+  .empty { text-align: center; color: var(--ink2); padding: 26px 10px; border: 2px dashed var(--line); border-radius: 14px; }
+  dialog { border: none; border-radius: 16px; padding: 0; width: min(520px, 94vw); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px #0007; }
+  dialog::backdrop { background: #0008; }
+  dialog form { padding: 20px 22px; display: grid; gap: 10px; }
+  dialog h3 { margin: 0 0 4px; }
+  dialog label { display: grid; gap: 3px; font-size: 12.5px; color: var(--ink2); }
+  dialog input, dialog select, dialog textarea { font: inherit; font-size: 14.5px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); width: 100%; }
+  dialog textarea { min-height: 70px; resize: vertical; }
+  dialog .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  dialog .row3 { display: grid; grid-template-columns: 1.4fr .8fr 1fr; gap: 10px; }
+  dialog .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+  dialog .btns button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); cursor: pointer; }
+  dialog .btns .primary { border: none; background: var(--accent); color: #fff; }
+  .memo-all { width: 100%; min-height: 90px; font: inherit; font-size: 14.5px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); resize: vertical; }
+
   /* places & tips */
   .place { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; }
   .place .e { font-size: 30px; line-height: 1.1; } .place b { display: block; } .place span { font-size: 13px; color: var(--ink2); }
@@ -247,15 +284,28 @@
     <label>기간 <select id="nights"><option value="3">3박 4일</option><option value="4">4박 5일 (온천 료칸 1박)</option></select></label>
     <label>인원 <input type="number" id="people" min="1" max="6" style="width:70px"></label>
     <label>환율 (100엔 = ? 원) <input type="number" id="rate" min="500" max="1500" style="width:110px"></label>
-    <span class="hint">바꾸면 아래 그림과 숫자가 함께 바뀝니다</span>
+    <span class="sync" id="syncst"><i></i><span>이 기기에만 저장</span></span>
   </div>
 </div>
 <nav><div class="wrap">
-  <a href="#when">언제 갈까</a><a href="#air">항공권</a><a href="#map">이동 약도</a><a href="#plan">일정</a><a href="#book">예약</a><a href="#budget">예산</a><a href="#pack">준비물</a><a href="#food">맛집·스폿</a><a href="#tips">겨울 팁</a>
+  <a href="#finds">찾은 것</a><a href="#when">언제 갈까</a><a href="#air">항공권</a><a href="#map">이동 약도</a><a href="#plan">일정</a><a href="#book">예약</a><a href="#budget">예산</a><a href="#pack">준비물</a><a href="#food">맛집·스폿</a><a href="#tips">겨울 팁</a>
 </div></nav>
 
 <div class="wrap">
   <div class="tiles" id="tiles"></div>
+
+  <section id="finds">
+    <div class="eyebrow">OUR FINDS</div>
+    <h2>우리가 찾은 숙소 · 티켓</h2>
+    <p class="lead">찾은 숙소, 항공권, 투어·티켓, 식당을 여기 모아 두세요. 둘이 함께 고칠 수 있고, 고치면 상대 화면에도 바로 바뀝니다.</p>
+    <div class="fbar"><div class="see" id="ffilter" style="margin:0"></div><span class="grow"></span><span class="small" id="fsum"></span><button class="primary" id="fadd">+ 추가</button></div>
+    <div class="finds" id="flist"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="gtitle" style="margin-top:0">📝 함께 쓰는 메모</div>
+      <textarea class="memo-all" id="memo" placeholder="정할 것, 물어볼 것, 아무거나 적어 두세요."></textarea>
+      <div class="small" id="memost" style="margin-top:4px"></div>
+    </div>
+  </section>
 
   <section id="when">
     <div class="eyebrow">WHEN</div>
@@ -394,15 +444,97 @@
   </footer>
 </div>
 
+<dialog id="fdlg"><form method="dialog" id="fform">
+  <h3 id="fdlgt">찾은 것 추가</h3>
+  <div class="row"><label>종류 <select name="type"></select></label><label>상태 <select name="status"><option value="cand">후보</option><option value="done">예약함</option><option value="cancel">취소·탈락</option></select></label></div>
+  <label>이름 <input name="title" required maxlength="120" placeholder="예: 호텔 그레이서리 삿포로"></label>
+  <label>링크 <input name="url" type="url" maxlength="600" placeholder="https:// (예약 페이지, 지도 등)"></label>
+  <div class="row"><label>날짜 (시작) <input name="d1" type="date"></label><label>날짜 (끝, 선택) <input name="d2" type="date"></label></div>
+  <div class="row3"><label>가격 <input name="price" type="number" min="0" step="any" placeholder="0"></label><label>통화 <select name="cur"><option value="KRW">원</option><option value="JPY">엔</option></select></label><label>기준 <select name="per"><option value="all">전체 금액</option><option value="person">1인당</option></select></label></div>
+  <div class="row"><label>예약 번호 (선택) <input name="conf" maxlength="80"></label><label>적은 사람 <input name="by" maxlength="20" placeholder="이름"></label></div>
+  <label>메모 <textarea name="memo" maxlength="2000" placeholder="장점, 단점, 위치, 취소 규정 등"></textarea></label>
+  <div class="btns"><button value="cancel" formnovalidate>닫기</button><button value="ok" class="primary">저장</button></div>
+</form></dialog>
+
 <script>
 const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'sapporo2027_0131';
 const old = JSON.parse(localStorage.getItem('sapporo2027') || '{}');
 if (old.amounts) delete old.amounts.air;
-const store = Object.assign({ start: '2027-01-31', nights: 4, people: 2, rate: 900, amounts: {}, checks: {}, booked: {} },
+const store = Object.assign({ start: '2027-01-31', nights: 4, people: 2, rate: 900, amounts: {}, checks: {}, booked: {}, items: {}, memo: '' },
   { checks: old.checks || {}, booked: old.booked || {}, amounts: old.amounts || {}, people: old.people || 2, rate: old.rate || 900 },
   JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(store));
+
+// ---------- shared storage (Firebase Realtime Database over plain REST, no SDK) ----------
+// Everyone who opens the page reads and writes the same record, and sees each other's changes live.
+// Without a database URL the page still works, saving to this device only.
+const DEFAULTS = { start: '2027-01-31', nights: 4, people: 2, rate: 900, amounts: {}, checks: {}, booked: {}, items: {}, memo: '' };
+const DB_URL = 'https://REPLACE-ME.firebasedatabase.app';
+const TRIP = 'trips/sapporo-2027-q8x4m2k7';
+const dbParam = new URLSearchParams(location.search).get('db');
+const DB = (dbParam || (DB_URL.includes('REPLACE-ME') ? '' : DB_URL)).replace(/\/$/, '');
+const BASE = DB ? DB + '/' + TRIP : '';
+let online = false, pending = 0, lastErr = '';
+function syncLabel() {
+  const el = $('#syncst'); if (!el) return;
+  el.className = 'sync' + (online ? ' on' : BASE ? ' bad' : '');
+  el.lastChild.textContent = !BASE ? '이 기기에만 저장' : online ? (pending ? '저장 중…' : '함께 보기 연결됨') : '연결 끊김 · 다시 연결 중';
+  el.title = lastErr;
+}
+function getAt(obj, path) { return path.split('/').reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+function setAt(obj, path, value) {
+  const ks = path.split('/'); let o = obj;
+  for (let i = 0; i < ks.length - 1; i++) { if (o[ks[i]] == null || typeof o[ks[i]] !== 'object') o[ks[i]] = {}; o = o[ks[i]]; }
+  if (value === null || value === undefined) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = value;
+}
+const outbox = [];
+async function flush() {
+  while (outbox.length) {
+    const [path, value] = outbox[0];
+    try {
+      const r = await fetch(BASE + '/' + path + '.json', { method: value === null ? 'DELETE' : 'PUT', headers: { 'Content-Type': 'application/json' }, body: value === null ? undefined : JSON.stringify(value) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      outbox.shift(); pending = outbox.length; lastErr = '';
+    } catch (e) { lastErr = String(e); syncLabel(); setTimeout(flush, 4000); return; }
+  }
+  syncLabel();
+}
+// every change goes through here: local copy, this device's cache, and the shared record
+function put(path, value) {
+  setAt(store, path, value);
+  save();
+  if (BASE) { outbox.push([path, value === undefined ? null : value]); pending = outbox.length; syncLabel(); if (outbox.length === 1) flush(); }
+}
+function applyRemote(path, data, patch) {
+  const p = path.replace(/^\/+|\/+$/g, '');
+  if (!p) {
+    if (data == null) { seedRemote(); return; }
+    const keep = JSON.parse(JSON.stringify(DEFAULTS));
+    if (patch) Object.assign(store, data); else { for (const k of Object.keys(store)) delete store[k]; Object.assign(store, keep, data); }
+  } else if (patch) { for (const [k, v] of Object.entries(data || {})) setAt(store, p + '/' + k, v); }
+  else setAt(store, p, data);
+  for (const k of ['amounts', 'checks', 'booked', 'items']) if (!store[k] || typeof store[k] !== 'object') store[k] = {};
+  save();
+  refreshFromStore();
+}
+let seeded = false;
+function seedRemote() {
+  // empty shared record: start it from what this device has
+  if (seeded) return; seeded = true;
+  fetch(BASE + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(store) }).catch(() => {});
+}
+function connect() {
+  if (!BASE || !window.EventSource) { syncLabel(); return; }
+  const es = new EventSource(BASE + '.json');
+  const onEv = (patch) => (ev) => { try { const m = JSON.parse(ev.data); online = true; syncLabel(); applyRemote(m.path || '/', m.data, patch); } catch (e) { lastErr = String(e); } };
+  es.addEventListener('put', onEv(false));
+  es.addEventListener('patch', onEv(true));
+  es.addEventListener('open', () => { online = true; syncLabel(); });
+  es.addEventListener('error', () => { online = false; syncLabel(); });
+  for (const t of ['cancel', 'auth_revoked']) es.addEventListener(t, () => { online = false; lastErr = t; syncLabel(); });
+}
 // a link like index.html?start=2027-01-28&nights=4 opens with those values
 const qs = new URLSearchParams(location.search);
 if (/^\d{4}-\d{2}-\d{2}$/.test(qs.get('start') || '')) store.start = qs.get('start');
@@ -705,27 +837,97 @@ function render() {
     return `<div class="card pack"><h3>${title}<span>${on} / ${items.length}</span></h3><div class="meter"><i style="width:${(on / items.length) * 100}%"></i></div><div class="chips">` + items.map((t, i) => `<button class="chipb${store.checks[`${gi}-${i}`] ? ' on' : ''}" data-check="${gi}-${i}">${t}</button>`).join('') + '</div></div>'; }).join('');
 
   $('#places').innerHTML = PLACES.map(([title, items]) => `<div class="gtitle">${title}</div><div class="g3">` + items.map((x) => `<div class="card place"><div class="e">${x[0]}</div><div><b>${map(x[2], x[1])}</b><span>${x[3]}</span></div></div>`).join('') + '</div>').join('');
+  renderFinds();
   $('#tipcards').innerHTML = TIPS.map((x) => `<div class="card place"><div class="e">${x[0]}</div><div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('');
 }
 
 $('#start').value = store.start; $('#nights').value = store.nights; $('#people').value = store.people; $('#rate').value = store.rate;
-for (const id of ['start', 'nights', 'people', 'rate']) $('#' + id).addEventListener('change', (e) => { if (!e.target.value) return; store[id] = id === 'start' ? e.target.value : Number(e.target.value); save(); render(); });
+for (const id of ['start', 'nights', 'people', 'rate']) $('#' + id).addEventListener('change', (e) => { if (!e.target.value) return; put(id, id === 'start' ? e.target.value : Number(e.target.value)); render(); });
+function refreshFromStore() {
+  // a change came from the other person: update the form fields unless someone is typing in them
+  for (const id of ['start', 'nights', 'people', 'rate']) { const el = $('#' + id); if (document.activeElement !== el) el.value = store[id]; }
+  const m = $('#memo'); if (document.activeElement !== m && !memoTimer) m.value = store.memo || '';   // never wipe unsaved typing
+  render();
+}
 document.addEventListener('change', (e) => {
   const d = e.target.dataset;
-  if (d.book) store.booked[d.book] = e.target.checked;
-  else if (d.amt) store.amounts[d.amt] = Math.max(0, Number(e.target.value) || 0);
+  if (d.book) put('booked/' + d.book, e.target.checked);
+  else if (d.amt) put('amounts/' + d.amt, Math.max(0, Number(e.target.value) || 0));
   else return;
-  save(); render();
+  render();
 });
-const sync = () => { $('#start').value = store.start; $('#nights').value = store.nights; save(); render(); };
+const sync = () => { $('#start').value = store.start; $('#nights').value = store.nights; render(); };
 document.addEventListener('click', (e) => {
   const pl = e.target.closest('[data-plan]'), col = e.target.closest('[data-start]');
-  if (pl) { const f = FLIGHTS[pl.dataset.plan]; store.start = f.start; store.nights = f.nights; store.amounts.air = f.out[3] + f.back[3]; sync(); return; }
-  if (col) { store.start = col.dataset.start; sync(); return; }
+  if (pl) { const f = FLIGHTS[pl.dataset.plan]; put('start', f.start); put('nights', f.nights); put('amounts/air', f.out[3] + f.back[3]); sync(); return; }
+  if (col) { put('start', col.dataset.start); sync(); return; }
   const c = e.target.closest('[data-check]');
-  if (c) { store.checks[c.dataset.check] = !store.checks[c.dataset.check]; save(); render(); }
+  if (c) { put('checks/' + c.dataset.check, !store.checks[c.dataset.check] || null); render(); }
 });
-$('#reset').onclick = (e) => { e.preventDefault(); store.amounts = {}; save(); render(); };
+$('#reset').onclick = (e) => { e.preventDefault(); put('amounts', null); store.amounts = {}; render(); };
+$('#rows').closest('.card').querySelector('.small').lastChild.textContent = ' · 고친 값은 함께 보는 사람에게도 저장됩니다.';
+
+// ---------- our finds ----------
+const FTYPES = { stay: ['🏨', '숙소'], flight: ['✈️', '항공'], ticket: ['🎫', '투어·티켓'], food: ['🍽️', '식당·카페'], move: ['🚆', '교통'], etc: ['📌', '기타'] };
+const FSTATUS = { cand: '후보', done: '예약함', cancel: '취소·탈락' };
+let ffilter = 'all', editing = null, memoTimer = null;
+const fform = $('#fform');
+fform.type.innerHTML = Object.entries(FTYPES).map(([k, [e, n]]) => `<option value="${k}">${e} ${n}</option>`).join('');
+const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+function wonOf(it) {
+  const n = Number(it.price) || 0; if (!n) return 0;
+  const krw = it.cur === 'JPY' ? n * Number(store.rate) / 100 : n;
+  return it.per === 'person' ? krw * Number(store.people) : krw;
+}
+function renderFinds() {
+  const items = Object.entries(store.items || {}).map(([id, v]) => ({ id, ...v })).sort((a, b) => (a.status === 'cancel') - (b.status === 'cancel') || (b.at || 0) - (a.at || 0));
+  const count = (t) => items.filter((x) => t === 'all' || x.type === t).length;
+  $('#ffilter').innerHTML = [['all', '전체']].concat(Object.entries(FTYPES).map(([k, [e, n]]) => [k, e + ' ' + n])).filter(([k]) => k === 'all' || count(k))
+    .map(([k, n]) => `<button class="chipb${ffilter === k ? ' on' : ''}" data-ff="${k}">${n} ${count(k)}</button>`).join('');
+  const done = items.filter((x) => x.status === 'done'), sum = done.reduce((s, x) => s + wonOf(x), 0);
+  $('#fsum').textContent = items.length ? `예약함 ${done.length}건${sum ? ' · ' + man(sum) : ''} · 후보 ${items.filter((x) => x.status === 'cand').length}건` : '';
+  const shown = items.filter((x) => ffilter === 'all' || x.type === ffilter);
+  $('#flist').innerHTML = shown.length ? shown.map((x) => {
+    const [ico, tname] = FTYPES[x.type] || FTYPES.etc, url = safeUrl(x.url);
+    const dates = x.d1 ? (x.d2 && x.d2 !== x.d1 ? `${md(new Date(x.d1 + 'T00:00:00'))} ~ ${md(new Date(x.d2 + 'T00:00:00'))}` : fmt(new Date(x.d1 + 'T00:00:00'))) : '';
+    const p = Number(x.price) || 0;
+    const price = p ? `${x.cur === 'JPY' ? '¥' + p.toLocaleString('ko-KR') : won(p)}${x.per === 'person' ? ' (1인)' : ''}${x.cur === 'JPY' || x.per === 'person' ? ` <span class="meta">≈ ${man(wonOf(x))}${x.per === 'person' ? ' · ' + store.people + '명' : ''}</span>` : ''}` : '';
+    return `<div class="card find ${x.status}"><div class="top"><div class="e">${ico}</div><div style="flex:1;min-width:0"><h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</h3>
+      <div class="meta">${tname}${dates ? ' · ' + dates : ''}${x.conf ? ' · <span style="white-space:nowrap">예약번호 ' + esc(x.conf) + '</span>' : ''}</div></div><span class="st ${x.status}">${FSTATUS[x.status] || '후보'}</span></div>
+      ${price ? `<div class="price">${price}</div>` : ''}${x.memo ? `<div class="memo">${esc(x.memo)}</div>` : ''}
+      <div class="acts">${x.status !== 'done' ? `<button data-fdone="${x.id}">✓ 예약함으로</button>` : ''}<button data-fedit="${x.id}">고치기</button><button data-fdel="${x.id}">지우기</button><span class="small" style="margin-left:auto;align-self:center">${x.by ? esc(x.by) + ' · ' : ''}${x.at ? new Date(x.at).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }) : ''}</span></div></div>`;
+  }).join('') : `<div class="empty">아직 없습니다. <b>+ 추가</b>를 눌러 찾은 숙소나 티켓을 넣어 보세요.</div>`;
+}
+function openFind(id) {
+  editing = id || null;
+  const x = id ? store.items[id] : { type: ffilter !== 'all' ? ffilter : 'stay', status: 'cand', cur: 'KRW', per: 'all', by: localStorage.getItem('sapporo_me') || '' };
+  $('#fdlgt').textContent = id ? '고치기' : '찾은 것 추가';
+  for (const k of ['type', 'status', 'title', 'url', 'd1', 'd2', 'price', 'cur', 'per', 'conf', 'by', 'memo']) fform[k].value = x[k] ?? (k === 'cur' ? 'KRW' : k === 'per' ? 'all' : '');
+  $('#fdlg').showModal();
+}
+$('#fadd').onclick = () => openFind(null);
+$('#fdlg').addEventListener('close', () => {
+  if ($('#fdlg').returnValue !== 'ok') return;
+  const v = {}; for (const k of ['type', 'status', 'title', 'url', 'd1', 'd2', 'cur', 'per', 'conf', 'by', 'memo']) v[k] = fform[k].value.trim();
+  v.price = fform.price.value === '' ? 0 : Number(fform.price.value);
+  if (!v.title) return;
+  if (v.by) localStorage.setItem('sapporo_me', v.by);
+  v.at = editing ? store.items[editing]?.at || Date.now() : Date.now();
+  const id = editing || Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  put('items/' + id, v); render();
+});
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-ff],[data-fedit],[data-fdel],[data-fdone]'); if (!t) return;
+  const d = t.dataset;
+  if (d.ff) { ffilter = d.ff; renderFinds(); }
+  else if (d.fedit) openFind(d.fedit);
+  else if (d.fdone) { put('items/' + d.fdone + '/status', 'done'); render(); }
+  else if (d.fdel && confirm('"' + (store.items[d.fdel]?.title || '') + '" 을(를) 지울까요? 상대방 화면에서도 지워집니다.')) { put('items/' + d.fdel, null); render(); }
+});
+$('#memo').value = store.memo || '';
+function saveMemo() { clearTimeout(memoTimer); memoTimer = null; if (($('#memo').value) !== (store.memo || '')) put('memo', $('#memo').value); $('#memost').textContent = '저장했습니다'; }
+$('#memo').addEventListener('input', () => { $('#memost').textContent = '입력 중…'; clearTimeout(memoTimer); memoTimer = setTimeout(saveMemo, 700); });
+$('#memo').addEventListener('blur', () => { if (memoTimer) saveMemo(); });
 
 // hover tooltip (budget segments, calendar rows, temperature rows)
 const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
@@ -746,6 +948,8 @@ for (let i = 0; i < 46; i++) {
   hero.appendChild(f);
 }
 render();
+syncLabel();
+connect();
 </script>
 </body>
 </html>
